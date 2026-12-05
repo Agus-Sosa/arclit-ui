@@ -1,0 +1,87 @@
+/* Progreso. Se carga desde src/index.css con @import, para que quede dentro de la misma capa de Tailwind. */
+@layer components {
+  .progress {
+    --h: 0.5rem;
+    display: grid;
+    gap: 0.55rem;
+    width: 100%;
+  }
+  .progress[data-size="sm"] {
+    --h: 0.3rem;
+  }
+  .progress-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    color: #c3ccd5;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .progress-value {
+    color: #fff;
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+
+  .progress-track {
+    position: relative;
+    overflow: hidden;
+    height: var(--h);
+    border-radius: var(--h);
+    background-color: rgb(255 255 255 / 0.1);
+  }
+
+  /* El tramo lleno: una luz que va del color del sistema al celeste, con la punta más brillante. */
+  .progress-fill {
+    position: relative;
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: var(--h);
+    background: linear-gradient(90deg, rgb(var(--glow)), rgb(190 228 255));
+    box-shadow: 0 0 10px rgb(var(--glow) / 0.7);
+    transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .progress-fill::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: calc(var(--h) * 2);
+    height: calc(var(--h) * 2);
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.9);
+    filter: blur(3px);
+    transform: translate(35%, -50%);
+  }
+  /* Al llegar al 100 %, la punta se apaga: ya no hay a dónde viajar. */
+  .progress-track[data-complete="true"] .progress-fill::after {
+    opacity: 0;
+    transition: opacity 0.5s ease 0.5s;
+  }
+
+  /* Indeterminado: un tramo de luz que va y viene sobre la pista. */
+  .progress-track[data-indeterminate="true"] .progress-fill {
+    width: 38%;
+    animation: progress-sweep 1.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+  @keyframes progress-sweep {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(265%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .progress-fill {
+      transition: none;
+    }
+    .progress-track[data-indeterminate="true"] .progress-fill {
+      animation: none;
+      transform: none;
+    }
+  }
+}

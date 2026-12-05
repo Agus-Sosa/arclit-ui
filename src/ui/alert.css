@@ -1,0 +1,87 @@
+/* Alerta en línea. Se carga desde src/index.css con @import, para que quede dentro de la misma capa de Tailwind.
+   El borde lleva el arco de luz (clase `arc-ring`, definida en index.css). La encendida suma la luz subiendo
+   desde abajo y un ícono luminoso. */
+@layer components {
+  .alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    width: 100%;
+    padding: 1rem 1rem 1rem 1.1rem;
+    border: 1px solid rgb(255 255 255 / 0.06);
+    border-radius: 20px;
+    background-color: var(--btn-base);
+    box-shadow: inset 0 -34px 44px -32px rgb(var(--glow) / 0);
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease;
+    animation: alert-in 0.5s cubic-bezier(0.34, 1.35, 0.64, 1) both;
+  }
+  .alert[data-tone="lit"] {
+    box-shadow: inset 0 -34px 44px -32px rgb(var(--glow) / 0.45);
+  }
+  .alert[data-leaving] {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  @keyframes alert-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .alert-icon {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background-color: #1a2027;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+    color: #b8c2cc;
+  }
+  /* Encendida: el ícono lleva la luz y el borde del círculo luminoso. */
+  .alert[data-tone="lit"] .alert-icon {
+    border: 1.5px solid transparent;
+    background:
+      var(--fill-strong) padding-box,
+      linear-gradient(var(--btn-base-strong), var(--btn-base-strong)) padding-box,
+      var(--arc-strong) border-box;
+    box-shadow: 0 0 10px rgb(var(--glow) / 0.4);
+    color: #fff;
+  }
+
+  .alert-body {
+    flex: 1;
+    min-width: 0;
+    padding-top: 0.2rem;
+  }
+  .alert-title {
+    margin: 0;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .alert-text {
+    margin-top: 0.3rem;
+    color: #9aa4ae;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .alert-action {
+    margin: 0.5rem 0 0 -0.35rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .alert {
+      animation: none;
+      transition: none;
+    }
+  }
+}

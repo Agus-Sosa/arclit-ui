@@ -1,0 +1,122 @@
+/* Menú desplegable. Se carga desde src/index.css con @import, para que quede dentro de la misma capa de Tailwind.
+   La luz (.menu-light) es una sola pieza que se mueve: Menu.jsx mide la opción activa y le pasa su posición
+   (--top) y su alto (--height); acá solo se anima el cambio, igual que en las pestañas. */
+@layer components {
+  .menu-root {
+    position: relative;
+    display: inline-block;
+  }
+  .menu-chevron {
+    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .menu-root:has(.menu[data-open="true"]) .menu-chevron {
+    transform: rotate(180deg);
+  }
+
+  .menu {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    z-index: 60;
+    isolation: isolate;
+    display: grid;
+    gap: 2px;
+    min-width: 12.5rem;
+    padding: 0.35rem;
+    border: 1px solid transparent;
+    border-radius: 18px;
+    background:
+      linear-gradient(var(--btn-base-strong), var(--btn-base-strong)) padding-box,
+      var(--arc) border-box;
+    box-shadow:
+      0 20px 40px -16px rgb(0 0 0 / 0.65),
+      0 0 12px rgb(var(--glow) / 0.15);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px) scale(0.97);
+    transform-origin: top;
+    transition:
+      opacity 0.2s ease,
+      transform 0.4s cubic-bezier(0.34, 1.4, 0.64, 1),
+      visibility 0s linear 0.2s;
+  }
+  .menu[data-align="start"] {
+    left: 0;
+  }
+  .menu[data-align="end"] {
+    right: 0;
+  }
+  .menu[data-open="true"] {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  /* La luz: el mismo relleno y el mismo arco de un botón seleccionado, pero viajando de opción en opción. */
+  .menu-light {
+    position: absolute;
+    z-index: 0;
+    top: 0;
+    right: 0.35rem;
+    left: 0.35rem;
+    height: var(--height, 0);
+    transform: translateY(var(--top, 0));
+    border: 1.5px solid transparent;
+    border-radius: 12px;
+    background:
+      var(--fill-strong) padding-box,
+      linear-gradient(var(--btn-base-strong), var(--btn-base-strong)) padding-box,
+      var(--arc-strong) border-box;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      transform 0.45s cubic-bezier(0.34, 1.35, 0.64, 1),
+      height 0.45s cubic-bezier(0.34, 1.35, 0.64, 1),
+      opacity 0.25s ease;
+  }
+  .menu-light[data-on="true"] {
+    opacity: 1;
+  }
+
+  .menu-item {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    width: 100%;
+    padding: 0.55rem 0.75rem;
+    border: 0;
+    border-radius: 12px;
+    background: none;
+    color: #b8c2cc;
+    font: inherit;
+    font-size: 14px;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.3s ease;
+  }
+  .menu-item:hover,
+  .menu-item:focus-visible {
+    outline: none;
+    color: #fff;
+  }
+  .menu-item:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  .menu-separator {
+    height: 1px;
+    margin: 0.25rem 0.5rem;
+    background-color: rgb(255 255 255 / 0.1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu,
+    .menu-light,
+    .menu-chevron {
+      transition: none;
+    }
+  }
+}

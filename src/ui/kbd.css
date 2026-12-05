@@ -1,0 +1,37 @@
+/* Tecla. Se carga desde src/index.css con @import, para que quede dentro de la misma capa de Tailwind.
+   El canto de abajo, más grueso, hace que parezca una tecla que se puede apretar. */
+@layer components {
+  .kbd {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.7rem;
+    height: 1.7rem;
+    padding: 0 0.45rem;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background:
+      linear-gradient(var(--btn-base-strong), var(--btn-base-strong)) padding-box,
+      var(--arc) border-box;
+    box-shadow: 0 2px 0 rgb(255 255 255 / 0.12);
+    color: #dbe3ea;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .kbd-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .kbd-part {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .kbd-plus {
+    color: #6f7a85;
+    font-size: 12px;
+  }
+}

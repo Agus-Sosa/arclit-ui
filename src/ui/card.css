@@ -1,0 +1,149 @@
+/* Tarjeta. Se carga desde src/index.css con @import, para que quede dentro de la misma capa de Tailwind.
+   El arco de luz del borde viene de la clase `arc-ring` (ver index.css); acá va todo lo demás.
+   La luz que sube desde abajo es una sombra interior, porque las sombras se pueden animar con un fundido. */
+@layer components {
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.25rem;
+    border: 1px solid rgb(255 255 255 / 0.06);
+    border-radius: 20px;
+    background-color: var(--btn-base);
+    box-shadow:
+      inset 0 -34px 44px -32px rgb(var(--glow) / 0),
+      0 14px 30px -18px rgb(0 0 0 / 0.55);
+    color: #c3ccd5;
+    text-align: left;
+    text-decoration: none;
+    transition:
+      box-shadow 0.5s ease,
+      transform 0.4s cubic-bezier(0.34, 1.4, 0.64, 1);
+  }
+
+  /* Encendida: la luz ya está arriba, sin hacer nada. */
+  .card[data-tone="lit"] {
+    box-shadow:
+      inset 0 -34px 44px -32px rgb(var(--glow) / 0.4),
+      0 14px 30px -18px rgb(0 0 0 / 0.55);
+  }
+
+  /* Interactiva: se levanta un poco y la luz sube. */
+  .card[data-interactive] {
+    cursor: pointer;
+  }
+  .card[data-interactive]:hover,
+  .card[data-interactive]:focus-visible {
+    outline: none;
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 -38px 48px -30px rgb(var(--glow) / 0.55),
+      0 18px 34px -18px rgb(0 0 0 / 0.6);
+  }
+  .card[data-interactive]:active {
+    transform: translateY(0) scale(0.99);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .card-heading {
+    min-width: 0;
+  }
+  .card-title {
+    margin: 0;
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .card-description {
+    margin: 0.3rem 0 0;
+    color: #9aa4ae;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .card-action {
+    flex-shrink: 0;
+  }
+  .card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid rgb(255 255 255 / 0.08);
+  }
+
+  /* Con imagen: pegada a los bordes de arriba (compensa el relleno de la tarjeta). */
+  .card-media {
+    position: relative;
+    overflow: hidden;
+    margin: -1.25rem -1.25rem 0;
+    border-radius: 19px 19px 0 0;
+    background-color: #0a0d11;
+  }
+  .card-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .card[data-interactive]:hover .card-media img,
+  .card[data-interactive]:focus-visible .card-media img {
+    transform: scale(1.05);
+  }
+  /* La luz de reemplazo, cuando no hay imagen: la misma luz que sube desde abajo en todo el sistema. */
+  .card-media-fallback {
+    width: 100%;
+    height: 100%;
+    background:
+      radial-gradient(70% 90% at 50% 125%, rgb(var(--glow) / 0.85), transparent 70%),
+      radial-gradient(50% 60% at 15% 10%, rgb(190 228 255 / 0.18), transparent 70%),
+      linear-gradient(160deg, #141a22, #0b0e12);
+  }
+  /* El fundido de abajo, entre la imagen y el color de la tarjeta. Suave por defecto; fuerte la deja casi perdida. */
+  .card-media-shade {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    pointer-events: none;
+  }
+  .card-media-shade[data-fade="soft"] {
+    height: 32%;
+    background: linear-gradient(to top, color-mix(in srgb, var(--btn-base) 55%, transparent), transparent);
+  }
+  .card-media-shade[data-fade="strong"] {
+    height: 45%;
+    background: linear-gradient(to top, var(--btn-base), transparent);
+  }
+  .card-media-overlay {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card-media img {
+      transition: none;
+    }
+    .card[data-interactive]:hover .card-media img {
+      transform: none;
+    }
+    .card,
+    .card[data-interactive]:hover,
+    .card[data-interactive]:active {
+      transition: none;
+      transform: none;
+    }
+  }
+}

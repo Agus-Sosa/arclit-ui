@@ -1,0 +1,73 @@
+/* Separador. Se carga desde src/index.css con @import, para que quede dentro de la misma capa de Tailwind.
+   La línea son dos mitades que se desvanecen hacia las puntas; con luz, el centro se enciende. */
+@layer components {
+  .divider {
+    --line: rgb(255 255 255 / 0.14);
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    width: 100%;
+    color: #8a949e;
+    font-size: 13px;
+  }
+  .divider::before,
+  .divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+  }
+  .divider::before {
+    background: linear-gradient(90deg, transparent, var(--line));
+  }
+  .divider::after {
+    background: linear-gradient(90deg, var(--line), transparent);
+  }
+  .divider-label {
+    font-family: var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Sin texto, las dos mitades se tocan; con luz, el punto de encuentro se enciende. */
+  .divider:not(:has(.divider-label)) {
+    gap: 0;
+  }
+  .divider[data-lit]::before {
+    background: linear-gradient(90deg, transparent, rgb(var(--glow) / 0.8));
+  }
+  .divider[data-lit]::after {
+    background: linear-gradient(90deg, rgb(var(--glow) / 0.8), transparent);
+  }
+  .divider[data-lit]:not(:has(.divider-label))::after {
+    box-shadow: -2px 0 12px rgb(var(--glow) / 0.7);
+  }
+  .divider[data-lit] .divider-label {
+    color: rgb(190 228 255);
+  }
+
+  /* En vertical, las mitades se apilan. */
+  .divider[data-orientation="vertical"] {
+    flex-direction: column;
+    width: auto;
+    height: 100%;
+    min-height: 2rem;
+  }
+  .divider[data-orientation="vertical"]::before,
+  .divider[data-orientation="vertical"]::after {
+    width: 1px;
+    height: auto;
+  }
+  .divider[data-orientation="vertical"]::before {
+    background: linear-gradient(0deg, var(--line), transparent);
+  }
+  .divider[data-orientation="vertical"]::after {
+    background: linear-gradient(0deg, transparent, var(--line));
+  }
+  .divider[data-orientation="vertical"][data-lit]::before {
+    background: linear-gradient(0deg, rgb(var(--glow) / 0.8), transparent);
+  }
+  .divider[data-orientation="vertical"][data-lit]::after {
+    background: linear-gradient(0deg, transparent, rgb(var(--glow) / 0.8));
+  }
+}

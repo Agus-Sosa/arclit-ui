@@ -1,0 +1,40 @@
+/* Dock inferior: la isla anclada abajo. Reusa las clases `island-*` (ver ../island/island.css), así que acá
+   solo van las diferencias. Se carga desde src/index.css DESPUÉS de island.css, porque algunas reglas
+   tienen la misma especificidad y tiene que ganar la de este archivo. */
+@layer components {
+  /* La cabecera queda abajo y el menú crece hacia arriba (el DOM sigue siendo cabecera primero, así el
+     orden del teclado es el mismo que en la isla). */
+  .island.dock {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  /* La flecha apunta hacia arriba cuando está cerrado (el menú se abre hacia arriba) y hacia abajo abierto. */
+  .island.dock .island-chevron {
+    transform: rotate(180deg);
+  }
+  .island.dock[data-open="true"] .island-chevron {
+    transform: rotate(0deg);
+  }
+
+  /* El menú aparece desde abajo (cerca de la cabecera) y no desde arriba. */
+  .island.dock[data-open="true"] .island-view[data-active="true"] .island-item {
+    animation-name: dock-rise;
+  }
+  @keyframes dock-rise {
+    from {
+      opacity: 0;
+      transform: translateY(-10px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .island.dock[data-open="true"] .island-view[data-active="true"] .island-item {
+      animation: none;
+    }
+  }
+}

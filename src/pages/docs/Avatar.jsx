@@ -1,0 +1,110 @@
+import { Avatar, AvatarGroup } from '../../ui.jsx'
+// El hash del sello es el de los dos archivos del paquete del avatar, uno detrás del otro.
+import avatarCode from '../../ui/Avatar.jsx?raw'
+import avatarStyles from '../../ui/avatar.css?raw'
+import { PageHeader, Preview, Section } from './parts.jsx'
+
+const avatarSource = avatarCode + avatarStyles
+
+// Una imagen de ejemplo dibujada acá mismo (no depende de ninguna dirección externa).
+const photo = `data:image/svg+xml,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8c7bff"/><stop offset="1" stop-color="#3dd6c8"/></linearGradient></defs><rect width="64" height="64" fill="url(#g)"/><circle cx="32" cy="26" r="11" fill="rgba(255,255,255,.88)"/><path d="M10 64c2-14 12-22 22-22s20 8 22 22z" fill="rgba(255,255,255,.88)"/></svg>',
+)}`
+
+const team = [
+  { name: 'Ana Pérez', src: photo, status: 'online' },
+  { name: 'Luis Gómez' },
+  { name: 'Marta Díaz', status: 'away' },
+  { name: 'Tomás Ruiz' },
+  { name: 'Sofía Vega' },
+  { name: 'Iván Sosa' },
+  { name: 'Lucía Paz' },
+]
+
+const behaviors = [
+  ['Imagen o iniciales', 'Con `src` muestra la imagen. Sin imagen, o si no carga, muestra las iniciales de las dos primeras palabras del nombre.'],
+  ['Estado', 'En línea es un punto de luz encendido; ausente, un anillo medio apagado; sin estado (o "offline"), nada. La luz significa presencia.'],
+  ['Grupo', 'Los círculos se pisan un poco, cada uno con un aro del color del fondo. Si hay más que `max`, el último cuenta los que faltan.'],
+  ['Tamaño', 'Sale de una sola variable (--size). El texto, el punto de estado y el solapamiento del grupo son proporcionales.'],
+  ['Accesibilidad', 'Cada avatar es una imagen con el nombre como etiqueta, más el estado en palabras ("Ana Pérez, en línea"). El grupo anuncia cuántos faltan.'],
+]
+
+export default function AvatarPage() {
+  return (
+    <>
+      <PageHeader
+        title="Avatar"
+        stamp={{ version: 'v1', name: 'avatar', file: 'src/ui/ (Avatar.jsx + avatar.css)', source: avatarSource }}
+      >
+        Un círculo con el arco de luz para representar a una persona. La luz de la esquina dice si está en línea.
+      </PageHeader>
+
+      <Section n="01" title="Tamaños" layout="stack">
+        <Preview className="py-10">
+          <div className="flex flex-wrap items-end justify-center gap-6">
+            {['xs', 'sm', 'md', 'lg', 'xl'].map((size) => (
+              <div key={size} className="flex flex-col items-center gap-3">
+                <Avatar name="Ana Pérez" size={size} />
+                <span className="font-mono text-[10px] tracking-[0.1em] text-muted uppercase">{size}</span>
+              </div>
+            ))}
+          </div>
+        </Preview>
+      </Section>
+
+      <Section n="02" title="Con imagen y con iniciales" layout="stack">
+        <Preview className="py-10">
+          <div className="flex flex-wrap items-center justify-center gap-8">
+            <div className="flex flex-col items-center gap-3">
+              <Avatar name="Ana Pérez" src={photo} size="lg" />
+              <span className="font-mono text-[10px] tracking-[0.1em] text-muted uppercase">Imagen</span>
+            </div>
+            <div className="flex flex-col items-center gap-3">
+              <Avatar name="Luis Gómez" size="lg" />
+              <span className="font-mono text-[10px] tracking-[0.1em] text-muted uppercase">Iniciales</span>
+            </div>
+            <div className="flex flex-col items-center gap-3">
+              <Avatar name="Marta Díaz" src="/esta-imagen-no-existe.png" size="lg" />
+              <span className="font-mono text-[10px] tracking-[0.1em] text-muted uppercase">No carga</span>
+            </div>
+          </div>
+        </Preview>
+      </Section>
+
+      <Section n="03" title="Estado" layout="stack">
+        <Preview className="py-10">
+          <div className="flex flex-wrap items-center justify-center gap-8">
+            {[
+              ['online', 'En línea', 'Ana Pérez'],
+              ['away', 'Ausente', 'Marta Díaz'],
+              ['offline', 'Sin estado', 'Luis Gómez'],
+            ].map(([status, caption, name]) => (
+              <div key={status} className="flex flex-col items-center gap-3">
+                <Avatar name={name} size="lg" status={status} />
+                <span className="font-mono text-[10px] tracking-[0.1em] text-muted uppercase">{caption}</span>
+              </div>
+            ))}
+          </div>
+        </Preview>
+      </Section>
+
+      <Section n="04" title="Grupo" note="Pasá el mouse por un círculo." layout="stack">
+        <Preview className="flex-col gap-8 py-10">
+          <AvatarGroup people={team} max={4} label="Equipo" />
+          <AvatarGroup people={team.slice(0, 3)} size="sm" label="Equipo chico" />
+        </Preview>
+      </Section>
+
+      <Section n="05" title="Cómo se comporta" layout="stack">
+        <dl className="grid w-full max-w-2xl gap-x-8 gap-y-4 sm:grid-cols-[10rem_1fr]">
+          {behaviors.map(([term, text]) => (
+            <div key={term} className="contents">
+              <dt className="font-medium text-fg">{term}</dt>
+              <dd className="text-muted">{text}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
+    </>
+  )
+}

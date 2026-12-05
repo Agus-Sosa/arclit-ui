@@ -1,0 +1,87 @@
+import { useState } from 'react'
+import { RadioGroup } from '../../ui.jsx'
+// El hash del sello es el de los dos archivos del paquete de las opciones, uno detrás del otro.
+import radioCode from '../../ui/Radio.jsx?raw'
+import radioStyles from '../../ui/radio.css?raw'
+import { PageHeader, Preview, Section } from './parts.jsx'
+
+const radioSource = radioCode + radioStyles
+
+const plans = [
+  { value: 'libre', label: 'Libre', description: 'Para probar. Un proyecto.' },
+  { value: 'equipo', label: 'Equipo', description: 'Hasta diez personas, con todos los componentes.' },
+  { value: 'empresa', label: 'Empresa', description: 'Sin límite, con ayuda cuando la necesites.' },
+]
+
+const behaviors = [
+  ['Nativas', 'Están hechas sobre los <input type="radio"> del navegador, dentro de un <fieldset>: las flechas cambian de opción, Tab entra y sale del grupo, y el lector de pantalla anuncia la pregunta y la posición.'],
+  ['La luz', 'La opción elegida se enciende por dentro y un punto de luz crece en el centro, con un poco de elasticidad.'],
+  ['Una sola', 'Se elige una sola opción por grupo. Para elegir varias, usá casillas.'],
+  ['Descripción', 'Cada opción puede llevar una línea debajo, apagada, para explicarla mejor.'],
+  ['Disposición', 'orientation="vertical" (por defecto) o "horizontal". Se puede desactivar el grupo entero (`disabled`) o una sola opción.'],
+]
+
+export default function Opciones() {
+  const [plan, setPlan] = useState('equipo')
+
+  return (
+    <>
+      <PageHeader
+        title="Opciones"
+        stamp={{ version: 'v1', name: 'opciones', file: 'src/ui/ (Radio.jsx + radio.css)', source: radioSource }}
+      >
+        Un grupo donde se elige una sola. La elegida se enciende y un punto de luz crece adentro.
+      </PageHeader>
+
+      <Section n="01" title="Con descripción" note="Usá las flechas del teclado." layout="stack">
+        <Preview className="py-10">
+          <div className="w-full max-w-sm">
+            <RadioGroup label="¿Qué plan querés?" options={plans} value={plan} onChange={setPlan} />
+            <p className="mt-5 font-mono text-xs text-muted" aria-live="polite">
+              value = {plan}
+            </p>
+          </div>
+        </Preview>
+      </Section>
+
+      <Section n="02" title="En horizontal" layout="stack">
+        <Preview className="py-10">
+          <RadioGroup
+            label="Orden"
+            orientation="horizontal"
+            defaultValue="fecha"
+            options={[
+              { value: 'fecha', label: 'Fecha' },
+              { value: 'nombre', label: 'Nombre' },
+              { value: 'tamano', label: 'Tamaño' },
+            ]}
+          />
+        </Preview>
+      </Section>
+
+      <Section n="03" title="Con una opción deshabilitada" layout="stack">
+        <Preview className="py-10">
+          <RadioGroup
+            label="Entrega"
+            defaultValue="retiro"
+            options={[
+              { value: 'retiro', label: 'Retiro en el local' },
+              { value: 'envio', label: 'Envío a domicilio', description: 'No disponible en tu zona.', disabled: true },
+            ]}
+          />
+        </Preview>
+      </Section>
+
+      <Section n="04" title="Cómo se comporta" layout="stack">
+        <dl className="grid w-full max-w-2xl gap-x-8 gap-y-4 sm:grid-cols-[10rem_1fr]">
+          {behaviors.map(([term, text]) => (
+            <div key={term} className="contents">
+              <dt className="font-medium text-fg">{term}</dt>
+              <dd className="text-muted">{text}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
+    </>
+  )
+}

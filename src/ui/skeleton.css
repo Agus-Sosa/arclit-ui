@@ -1,0 +1,45 @@
+/* Esqueleto. Se carga desde src/index.css con @import, para que quede dentro de la misma capa de Tailwind.
+   La luz (::after) cruza el bloque de izquierda a derecha una y otra vez. */
+@layer components {
+  .skeleton {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 8px;
+    background-color: rgb(255 255 255 / 0.06);
+  }
+  .skeleton[data-rounded="full"] {
+    border-radius: 999px;
+  }
+  .skeleton[data-rounded="none"] {
+    border-radius: 0;
+  }
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgb(var(--glow) / 0.22), transparent);
+    transform: translateX(-100%);
+    animation: skeleton-sweep 1.7s ease-in-out infinite;
+  }
+  @keyframes skeleton-sweep {
+    to {
+      transform: translateX(100%);
+    }
+  }
+
+  .skeleton-text {
+    display: grid;
+    gap: 0.6rem;
+    width: 100%;
+  }
+
+  /* Con "movimiento reducido", queda quieto: un bloque apagado con un tinte suave. */
+  @media (prefers-reduced-motion: reduce) {
+    .skeleton::after {
+      animation: none;
+      transform: none;
+      opacity: 0.5;
+    }
+  }
+}

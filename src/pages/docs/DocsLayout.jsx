@@ -1,0 +1,167 @@
+import { useEffect, useState } from 'react'
+import { AlignLeft } from 'lucide-react'
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
+
+// Un ítem con `subtitle` es un rótulo de subcategoría (no un enlace); los ítems con `indent` quedan debajo de él.
+const groups = [
+  {
+    title: 'Empezar',
+    items: [
+      { to: '/componentes', end: true, label: 'Resumen' },
+      { to: '/componentes/instalacion', label: 'Instalación' },
+    ],
+  },
+  {
+    title: 'Componentes',
+    items: [
+      { subtitle: 'Entrada' },
+      { to: '/componentes/boton', label: 'Botón', indent: true },
+      { to: '/componentes/campo', label: 'Campo', indent: true },
+      { to: '/componentes/area-de-texto', label: 'Área de texto', indent: true },
+      { to: '/componentes/casilla', label: 'Casilla', indent: true },
+      { to: '/componentes/opciones', label: 'Opciones', indent: true },
+      { to: '/componentes/interruptor', label: 'Interruptor', indent: true },
+      { to: '/componentes/deslizador', label: 'Deslizador', indent: true },
+      { to: '/componentes/menu', label: 'Menú desplegable', indent: true },
+      { subtitle: 'Contenido' },
+      { to: '/componentes/acordeon', label: 'Acordeón', indent: true },
+      { to: '/componentes/alerta', label: 'Alerta', indent: true },
+      { to: '/componentes/avatar', label: 'Avatar', indent: true },
+      { to: '/componentes/esqueleto', label: 'Esqueleto', indent: true },
+      { to: '/componentes/separador', label: 'Separador', indent: true },
+      { to: '/componentes/tabla', label: 'Tabla', indent: true },
+      { to: '/componentes/tecla', label: 'Tecla', indent: true },
+      { to: '/componentes/insignia', label: 'Insignia', indent: true },
+      { to: '/componentes/tarjeta', label: 'Tarjeta', indent: true },
+      { to: '/componentes/progreso', label: 'Progreso', indent: true },
+      { subtitle: 'Superposiciones' },
+      { to: '/componentes/modal', label: 'Modal', indent: true },
+      { to: '/componentes/panel', label: 'Panel lateral', indent: true },
+      { to: '/componentes/tooltip', label: 'Tooltip', indent: true },
+      { to: '/componentes/aviso', label: 'Aviso', indent: true },
+      { subtitle: 'Navegación' },
+      { to: '/componentes/navegacion/isla', label: 'Isla dinámica', indent: true },
+      { to: '/componentes/navegacion/dock', label: 'Dock inferior', indent: true },
+      { to: '/componentes/navegacion/pestanas', label: 'Pestañas con luz', indent: true },
+      { to: '/componentes/navegacion/migas', label: 'Migas de luz', indent: true },
+      { to: '/componentes/navegacion/paginacion', label: 'Paginación', indent: true },
+      { to: '/componentes/navegacion/pasos', label: 'Pasos', indent: true },
+    ],
+  },
+]
+
+/** Índice "En esta página": lista las secciones de la pantalla y marca la que estás leyendo. */
+function PageIndex() {
+  const { pathname } = useLocation()
+  const [heads, setHeads] = useState([])
+  const [active, setActive] = useState('')
+
+  useEffect(() => {
+    const els = [...document.querySelectorAll('main section[id]')]
+    setHeads(els.map((el) => ({ id: el.id, label: el.querySelector('h2')?.textContent ?? el.id })))
+    setActive(els[0]?.id ?? '')
+    const obs = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
+        if (visible[0]) setActive(visible[0].target.id)
+      },
+      { rootMargin: '-96px 0px -60% 0px' },
+    )
+    els.forEach((el) => obs.observe(el))
+    return () => obs.disconnect()
+  }, [pathname])
+
+  if (heads.length < 2) return null
+
+  // Botones y no enlaces con "#": la dirección de esta página ya usa el "#" para la ruta.
+  return (
+    <nav aria-label="En esta página" className="fixed top-24 right-0 hidden w-60 pr-6 xl:block">
+      <p className="mb-3 flex items-center gap-2 text-sm font-medium text-fg">
+        <AlignLeft size={16} className="text-muted" />
+        En esta página
+      </p>
+      <ul className="border-l border-line">
+        {heads.map((h) => (
+          <li key={h.id}>
+            <button
+              type="button"
+              onClick={() => document.getElementById(h.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+              className={`-ml-px block w-full border-l py-1.5 pl-4 text-left text-sm transition-colors ${
+                active === h.id ? 'border-glow text-glow' : 'border-transparent text-muted hover:text-fg'
+              }`}
+            >
+              {h.label}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
+
+/**
+ * Documentación: menú lateral a todo el alto de la pantalla, pegado a la izquierda; el contenido ocupa el
+ * ancho que queda y, a la derecha, el índice de la pantalla. Sin barra superior: la navegación entre
+ * pantallas la hace la isla. En pantallas angostas el menú pasa a una fila deslizable arriba.
+ */
+export default function DocsLayout() {
+  return (
+    <div className="lg:pl-64">
+      <aside className="docs-aside px-6 pt-24 pb-2 lg:fixed lg:inset-y-0 lg:left-0 lg:z-40 lg:w-64 lg:overflow-y-auto lg:p-0">
+        <NavLink
+          to="/"
+          aria-label="Arclit, inicio"
+          className="hidden h-16 items-center px-7 font-display text-lg font-bold tracking-tight lg:flex"
+        >
+          ui<span className="text-glow">/</span>lab
+        </NavLink>
+
+        <nav
+          aria-label="Documentación"
+          className="flex gap-2 overflow-x-auto pb-2 lg:block lg:overflow-visible lg:px-4 lg:pt-3 lg:pb-8"
+        >
+          {groups.map((g, i) => (
+            <div
+              key={g.title}
+              className={`contents lg:block ${i > 0 ? 'lg:mt-6 lg:border-t lg:border-dashed lg:border-line lg:pt-6' : ''}`}
+            >
+              <p className="mb-2 hidden px-3 text-xs font-medium tracking-wide text-muted lg:block">{g.title}</p>
+              {g.items.map((item) =>
+                item.subtitle ? (
+                  <p
+                    key={item.subtitle}
+                    className="mt-4 mb-1 hidden px-3 text-[11px] font-medium tracking-[0.14em] text-muted/70 uppercase lg:block"
+                  >
+                    {item.subtitle}
+                  </p>
+                ) : (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.end}
+                  className={`arc-current inline-flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2 text-[15px] whitespace-nowrap text-muted transition-colors hover:bg-white/5 hover:text-fg aria-[current=page]:bg-white/10 aria-[current=page]:text-white lg:flex ${item.indent ? 'lg:ml-3' : ''}`}
+                >
+                  {({ isActive }) => (
+                    <>
+                      <span className={`size-1.5 shrink-0 rounded-full ${isActive ? 'bg-glow' : 'bg-white/15'}`} />
+                      {item.label}
+                    </>
+                  )}
+                </NavLink>
+              ))}
+            </div>
+          ))}
+        </nav>
+      </aside>
+
+      <PageIndex />
+
+      {/* El contenido va centrado en el espacio entre el menú y el índice (arriba queda lugar para la isla, que flota encima). */}
+      <main className="px-6 pt-6 pb-20 lg:px-10 lg:pt-24 xl:pr-72">
+        <div className="mx-auto max-w-5xl">
+          <Outlet />
+        </div>
+      </main>
+    </div>
+  )
+}

@@ -1,0 +1,25 @@
+/* Paginación. Se carga desde src/index.css con @import, para que quede dentro de la misma capa de Tailwind.
+   Los botones son los del sistema (Button): acá solo va la lista que los acomoda. */
+@layer components {
+  .pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pagination li {
+    display: flex;
+  }
+  .pagination-gap {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    color: #6f7a85;
+    letter-spacing: 0.1em;
+    user-select: none;
+  }
+}

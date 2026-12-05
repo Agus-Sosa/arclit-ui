@@ -1,0 +1,90 @@
+import { useEffect, useId, useRef, useState } from 'react'
+import { X } from 'lucide-react'
+import { Button } from './Button.jsx'
+
+// Lo que dura la animación de salida (tiene que ser un poco más que la transición del CSS).
+const EXIT_MS = 360
+
+/**
+ * Panel lateral: una ventana que entra desde un costado de la pantalla y ocupa todo el alto. Sirve para detalles,
+ * filtros o formularios que no justifican una pantalla nueva. Como el Modal, usa el <dialog> nativo del
+ * navegador: atrapa el foco adentro, deja inerte el resto de la página y cierra con Escape.
+ *
+ * Props:
+ * - open:        si está abierto (el que lo usa guarda ese estado)
+ * - onClose:     se llama al pedir cerrar: la cruz, Escape o un clic en el fondo
+ * - title:       el título (obligatorio: es el nombre accesible del panel)
+ * - description: una línea debajo del título (opcional)
+ * - footer:      los botones de abajo, siempre a la vista (opcional)
+ * - side:        'right' (por defecto) | 'left'
+ * - size:        'md' (por defecto) | 'lg'
+ *
+ * El cuerpo se desplaza solo si el contenido es largo; el título y los botones quedan fijos.
+ */
+export function Drawer({ open, onClose, title, description, footer, side = 'right', size = 'md', children }) {
+  const ref = useRef(null)
+  const titleId = useId()
+  const descId = useId()
+  const [shown, setShown] = useState(false)
+
+  useEffect(() => {
+    const dialog = ref.current
+    if (!dialog) return undefined
+
+    if (open) {
+      if (!dialog.open) dialog.showModal()
+      const frame = requestAnimationFrame(() => setShown(true))
+      const previous = document.documentElement.style.overflow
+      document.documentElement.style.overflow = 'hidden'
+      return () => {
+        cancelAnimationFrame(frame)
+        document.documentElement.style.overflow = previous
+      }
+    }
+
+    setShown(false)
+    const timer = setTimeout(() => {
+      if (dialog.open) dialog.close()
+    }, EXIT_MS)
+    return () => clearTimeout(timer)
+  }, [open])
+
+  return (
+    <dialog
+      ref={ref}
+      className="drawer"
+      data-side={side}
+      data-size={size}
+      data-shown={shown}
+      aria-labelledby={titleId}
+      aria-describedby={description ? descId : undefined}
+      onCancel={(e) => {
+        e.preventDefault()
+        onClose?.()
+      }}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose?.()
+      }}
+    >
+      <div className="drawer-panel arc-ring">
+        <header className="drawer-header">
+          <div className="drawer-heading">
+            <h2 id={titleId} className="drawer-title">
+              {title}
+            </h2>
+            {description && (
+              <p id={descId} className="drawer-description">
+                {description}
+              </p>
+            )}
+          </div>
+          <Button variant="off" shape="circle" size="xs" aria-label="Cerrar" onClick={() => onClose?.()}>
+            <X size={16} aria-hidden="true" />
+          </Button>
+        </header>
+        {children && <div className="drawer-body">{children}</div>}
+        {footer && <footer className="drawer-footer">{footer}</footer>}
+      </div>
+    </dialog>
+  )
+}

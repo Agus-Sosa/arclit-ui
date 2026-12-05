@@ -1,0 +1,101 @@
+/* Migas de luz. Se carga desde src/index.css con @import, para que quede dentro de la misma capa de Tailwind.
+   Los eslabones anteriores son botones o enlaces apagados, unidos por un hilo de luz; el último, donde estás,
+   lleva el relleno y el arco de un botón seleccionado. */
+@layer components {
+  .crumbs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 0;
+    padding: 0.3rem 0.4rem;
+    list-style: none;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background:
+      linear-gradient(var(--btn-base), var(--btn-base)) padding-box,
+      var(--arc) border-box;
+    box-shadow: 0 14px 30px -18px rgb(0 0 0 / 0.55);
+  }
+  .crumb-item {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* El hilo entre dos eslabones: cuanto más cerca del actual, más encendido (--k lo pone el componente). */
+  .crumb-thread {
+    flex-shrink: 0;
+    width: 1.1rem;
+    height: 2px;
+    margin: 0 0.1rem;
+    border-radius: 2px;
+    background-color: rgb(var(--glow));
+    box-shadow: 0 0 6px rgb(var(--glow) / 0.6);
+    opacity: calc(0.28 + var(--k, 0) * 0.14);
+  }
+
+  .crumb {
+    display: inline-flex;
+    align-items: center;
+    height: 1.9rem;
+    padding: 0 0.75rem;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: #9aa4ae;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      color 0.3s ease,
+      background-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+  .crumb:hover {
+    color: #fff;
+    background-color: rgb(255 255 255 / 0.06);
+  }
+  .crumb:focus-visible {
+    outline: none;
+    color: #fff;
+    box-shadow: inset 0 0 0 1.5px rgb(190 228 255);
+  }
+
+  /* Donde estás: encendido, y entra con un poco de elasticidad cada vez que cambia. */
+  .crumb-current {
+    border: 1.5px solid transparent;
+    background:
+      var(--fill-strong) padding-box,
+      linear-gradient(var(--btn-base-strong), var(--btn-base-strong)) padding-box,
+      var(--arc-strong) border-box;
+    color: #fff;
+    cursor: default;
+    animation: crumb-in 0.55s cubic-bezier(0.34, 1.5, 0.64, 1) both;
+  }
+  .crumb-current:hover {
+    background:
+      var(--fill-strong) padding-box,
+      linear-gradient(var(--btn-base-strong), var(--btn-base-strong)) padding-box,
+      var(--arc-strong) border-box;
+  }
+  @keyframes crumb-in {
+    from {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .crumb,
+    .crumb-current {
+      animation: none;
+      transition: none;
+    }
+  }
+}

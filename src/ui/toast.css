@@ -1,0 +1,145 @@
+/* Avisos. Se carga desde src/index.css con @import, para que quede dentro de la misma capa de Tailwind.
+   El tiempo lo marca la línea de luz (.toast-timer): cuando su animación termina, el aviso se cierra.
+   Se detiene con el mouse o el foco encima porque la animación se pausa. */
+@layer components {
+  /* El lugar donde se apilan: abajo a la derecha (abajo al centro en pantallas angostas). No tapa clics. */
+  .toast-viewport {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    left: 1rem;
+    z-index: 55;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.6rem;
+    pointer-events: none;
+  }
+  @media (max-width: 40rem) {
+    .toast-viewport {
+      align-items: center;
+    }
+  }
+
+  .toast {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: min(24rem, 100%);
+    border: 1px solid transparent;
+    border-radius: 22px;
+    background:
+      linear-gradient(var(--btn-base), var(--btn-base)) padding-box,
+      var(--arc) border-box;
+    box-shadow: 0 18px 40px -16px rgb(0 0 0 / 0.65);
+    pointer-events: auto;
+    animation: toast-in 0.55s cubic-bezier(0.34, 1.35, 0.64, 1) both;
+  }
+  .toast[data-tone="lit"] {
+    background:
+      radial-gradient(90% 150% at 50% 160%, rgb(var(--glow) / 0.42), transparent 70%) padding-box,
+      linear-gradient(var(--btn-base), var(--btn-base)) padding-box,
+      var(--arc-strong) border-box;
+  }
+  .toast[data-leaving="true"] {
+    animation: toast-out 0.3s ease both;
+  }
+
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(18px) scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes toast-out {
+    to {
+      opacity: 0;
+      transform: translateX(14px) scale(0.96);
+    }
+  }
+
+  .toast-main {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.7rem 0.7rem 0.7rem 1.1rem;
+  }
+  .toast-title {
+    flex: 1;
+    margin: 0;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  /* El resto del aviso crece animando el alto real, cuando la píldora se expande. */
+  .toast-more {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .toast[data-expanded="true"] .toast-more {
+    grid-template-rows: 1fr;
+  }
+  .toast-more-inner {
+    min-height: 0;
+    overflow: hidden;
+    overflow: clip;
+  }
+  .toast-description {
+    margin: 0;
+    padding: 0 1.1rem 0.9rem;
+    color: #9aa4ae;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .toast-actions {
+    padding: 0 0.6rem 0.7rem 0.6rem;
+  }
+
+  /* La línea de luz que se consume. */
+  .toast-timer {
+    position: absolute;
+    right: 1.1rem;
+    bottom: 0;
+    left: 1.1rem;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, rgb(var(--glow)), rgb(190 228 255));
+    box-shadow: 0 0 8px rgb(var(--glow) / 0.8);
+    transform-origin: left;
+    animation: toast-timer var(--duration, 5000ms) linear forwards;
+  }
+  .toast:hover .toast-timer,
+  .toast:focus-within .toast-timer {
+    animation-play-state: paused;
+  }
+  @keyframes toast-timer {
+    from {
+      transform: scaleX(1);
+    }
+    to {
+      transform: scaleX(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .toast,
+    .toast[data-leaving="true"] {
+      animation: none;
+    }
+    .toast-more {
+      transition: none;
+    }
+    .toast-timer {
+      animation: none;
+    }
+    .toast[data-leaving="true"] {
+      opacity: 0;
+    }
+  }
+}

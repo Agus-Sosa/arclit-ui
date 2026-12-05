@@ -1,0 +1,101 @@
+import { useEffect } from 'react'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import Island from './nav/island/Island.jsx'
+import Home from './pages/Home.jsx'
+import DocsLayout from './pages/docs/DocsLayout.jsx'
+import Resumen from './pages/docs/Resumen.jsx'
+import Instalacion from './pages/docs/Instalacion.jsx'
+import Boton from './pages/docs/Boton.jsx'
+import Campo from './pages/docs/Campo.jsx'
+import Acordeon from './pages/docs/Acordeon.jsx'
+import AvatarPage from './pages/docs/Avatar.jsx'
+import ModalPage from './pages/docs/Modal.jsx'
+import Insignia from './pages/docs/Insignia.jsx'
+import TooltipPage from './pages/docs/Tooltip.jsx'
+import Aviso from './pages/docs/Aviso.jsx'
+import Interruptor from './pages/docs/Interruptor.jsx'
+import Deslizador from './pages/docs/Deslizador.jsx'
+import Progreso from './pages/docs/Progreso.jsx'
+import Tarjeta from './pages/docs/Tarjeta.jsx'
+import Desplegable from './pages/docs/Desplegable.jsx'
+import Casilla from './pages/docs/Casilla.jsx'
+import Opciones from './pages/docs/Opciones.jsx'
+import AreaDeTexto from './pages/docs/AreaDeTexto.jsx'
+import Alerta from './pages/docs/Alerta.jsx'
+import Esqueleto from './pages/docs/Esqueleto.jsx'
+import Migas from './pages/docs/Migas.jsx'
+import Tabla from './pages/docs/Tabla.jsx'
+import Panel from './pages/docs/Panel.jsx'
+import Paginacion from './pages/docs/Paginacion.jsx'
+import Pasos from './pages/docs/Pasos.jsx'
+import Separador from './pages/docs/Separador.jsx'
+import Tecla from './pages/docs/Tecla.jsx'
+import { ToastProvider } from './ui.jsx'
+import Isla from './pages/docs/Isla.jsx'
+import Dock from './pages/docs/Dock.jsx'
+import Pestanas from './pages/docs/Pestanas.jsx'
+
+export default function App() {
+  const { pathname } = useLocation()
+
+  // Título por pantalla y vuelta arriba al cambiar.
+  useEffect(() => {
+    document.title = pathname.startsWith('/componentes') ? 'Componentes · Arclit' : 'Arclit'
+    window.scrollTo(0, 0)
+  }, [pathname])
+
+  return (
+    <ToastProvider>
+      {/* Capa que difumina y oscurece la página mientras la isla está abierta (solo se ve, no recibe clics). */}
+      <div className="island-backdrop" aria-hidden="true" />
+      <Island />
+      <Routes>
+        {/* La documentación usa toda la pantalla (menú lateral pegado a la izquierda). */}
+        <Route path="/componentes" element={<DocsLayout />}>
+          <Route index element={<Resumen />} />
+          <Route path="instalacion" element={<Instalacion />} />
+          <Route path="boton" element={<Boton />} />
+          <Route path="campo" element={<Campo />} />
+          <Route path="acordeon" element={<Acordeon />} />
+          <Route path="avatar" element={<AvatarPage />} />
+          <Route path="modal" element={<ModalPage />} />
+          <Route path="insignia" element={<Insignia />} />
+          <Route path="tooltip" element={<TooltipPage />} />
+          <Route path="aviso" element={<Aviso />} />
+          <Route path="interruptor" element={<Interruptor />} />
+          <Route path="deslizador" element={<Deslizador />} />
+          <Route path="progreso" element={<Progreso />} />
+          <Route path="tarjeta" element={<Tarjeta />} />
+          <Route path="menu" element={<Desplegable />} />
+          <Route path="casilla" element={<Casilla />} />
+          <Route path="opciones" element={<Opciones />} />
+          <Route path="area-de-texto" element={<AreaDeTexto />} />
+          <Route path="alerta" element={<Alerta />} />
+          <Route path="esqueleto" element={<Esqueleto />} />
+          <Route path="tabla" element={<Tabla />} />
+          <Route path="panel" element={<Panel />} />
+          <Route path="separador" element={<Separador />} />
+          <Route path="tecla" element={<Tecla />} />
+          {/* Navegación: una categoría de componentes con varias formas de navegar (hoy, la isla dinámica). */}
+          <Route path="navegacion">
+            <Route index element={<Navigate to="isla" replace />} />
+            <Route path="isla" element={<Isla />} />
+            <Route path="dock" element={<Dock />} />
+            <Route path="pestanas" element={<Pestanas />} />
+            <Route path="migas" element={<Migas />} />
+            <Route path="paginacion" element={<Paginacion />} />
+            <Route path="pasos" element={<Pasos />} />
+          </Route>
+        </Route>
+        <Route
+          path="*"
+          element={
+            <div className="mx-auto max-w-7xl px-6 pt-24 pb-20">
+              <Home />
+            </div>
+          }
+        />
+      </Routes>
+    </ToastProvider>
+  )
+}

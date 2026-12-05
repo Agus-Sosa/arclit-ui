@@ -1,0 +1,106 @@
+/* Tooltip. Se carga desde src/index.css con @import, para que quede dentro de la misma capa de Tailwind.
+   Se posiciona con CSS (sin medir la pantalla): `data-side` dice de qué lado del elemento aparece. */
+@layer components {
+  .tooltip-wrap {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .tooltip {
+    position: absolute;
+    z-index: 60;
+    width: max-content;
+    max-width: 16rem;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background:
+      linear-gradient(var(--btn-base-strong), var(--btn-base-strong)) padding-box,
+      var(--arc) border-box;
+    box-shadow:
+      0 10px 24px -10px rgb(0 0 0 / 0.6),
+      0 0 12px rgb(var(--glow) / 0.18);
+    color: #fff;
+    font-size: 13px;
+    line-height: 1.35;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.2s ease,
+      transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1),
+      visibility 0s linear 0.2s;
+  }
+  .tooltip[data-open="true"] {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  /* Un puente invisible hacia el elemento: así se puede llevar el mouse hasta el texto sin que se cierre. */
+  .tooltip::before {
+    content: "";
+    position: absolute;
+  }
+
+  .tooltip[data-side="top"] {
+    bottom: calc(100% + 0.6rem);
+    left: 50%;
+    transform: translate(-50%, 6px);
+  }
+  .tooltip[data-side="top"]::before {
+    top: 100%;
+    right: 0;
+    left: 0;
+    height: 0.7rem;
+  }
+  .tooltip[data-side="bottom"] {
+    top: calc(100% + 0.6rem);
+    left: 50%;
+    transform: translate(-50%, -6px);
+  }
+  .tooltip[data-side="bottom"]::before {
+    right: 0;
+    bottom: 100%;
+    left: 0;
+    height: 0.7rem;
+  }
+  .tooltip[data-side="left"] {
+    top: 50%;
+    right: calc(100% + 0.6rem);
+    transform: translate(6px, -50%);
+  }
+  .tooltip[data-side="left"]::before {
+    top: 0;
+    bottom: 0;
+    left: 100%;
+    width: 0.7rem;
+  }
+  .tooltip[data-side="right"] {
+    top: 50%;
+    left: calc(100% + 0.6rem);
+    transform: translate(-6px, -50%);
+  }
+  .tooltip[data-side="right"]::before {
+    top: 0;
+    right: 100%;
+    bottom: 0;
+    width: 0.7rem;
+  }
+
+  /* Abierto, vuelve a su lugar (con un poco de elasticidad). */
+  .tooltip[data-open="true"][data-side="top"],
+  .tooltip[data-open="true"][data-side="bottom"] {
+    transform: translate(-50%, 0);
+  }
+  .tooltip[data-open="true"][data-side="left"],
+  .tooltip[data-open="true"][data-side="right"] {
+    transform: translate(0, -50%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tooltip {
+      transition: none;
+    }
+  }
+}

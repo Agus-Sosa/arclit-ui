@@ -1,0 +1,87 @@
+/* Insignia. Se carga desde src/index.css con @import, para que quede dentro de la misma capa de Tailwind. */
+@layer components {
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    height: 1.5rem;
+    padding: 0 0.65rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background:
+      linear-gradient(var(--btn-off), var(--btn-off)) padding-box,
+      linear-gradient(rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.12)) border-box;
+    color: #b8c2cc;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  .badge[data-size="md"] {
+    height: 1.75rem;
+    padding: 0 0.85rem;
+    font-size: 13px;
+  }
+
+  /* Encendida: el mismo relleno y el mismo arco de un botón seleccionado. */
+  .badge[data-tone="lit"] {
+    background:
+      var(--fill-strong) padding-box,
+      linear-gradient(var(--btn-base-strong), var(--btn-base-strong)) padding-box,
+      var(--arc-strong) border-box;
+    box-shadow: 0 0 10px rgb(var(--glow) / 0.25);
+    color: #fff;
+  }
+  .badge[data-tone="outline"] {
+    background:
+      transparent padding-box,
+      linear-gradient(rgb(255 255 255 / 0.22), rgb(255 255 255 / 0.22)) border-box;
+    color: #c3ccd5;
+  }
+
+  .badge-dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background-color: currentColor;
+    opacity: 0.7;
+  }
+  .badge[data-tone="lit"] .badge-dot {
+    background-color: rgb(190 228 255);
+    box-shadow: 0 0 8px rgb(var(--glow) / 0.9);
+    opacity: 1;
+  }
+  .badge-dot[data-pulse="true"] {
+    animation: badge-pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes badge-pulse {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.45;
+      transform: scale(0.8);
+    }
+  }
+
+  /* La marca en la esquina de otro elemento. */
+  .badge-anchor {
+    position: relative;
+    display: inline-flex;
+  }
+  .badge-anchor-mark {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 1;
+    transform: translate(35%, -35%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .badge-dot[data-pulse="true"] {
+      animation: none;
+    }
+  }
+}

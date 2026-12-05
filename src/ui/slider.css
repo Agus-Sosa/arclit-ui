@@ -1,0 +1,132 @@
+/* Deslizador. Se carga desde src/index.css con @import, para que quede dentro de la misma capa de Tailwind.
+   Slider.jsx le pasa el porcentaje actual en --p; el tramo encendido se dibuja con eso. Los navegadores usan
+   nombres distintos para las mismas piezas (-webkit-… y -moz-…), por eso cada regla va dos veces. */
+@layer components {
+  .slider-field {
+    display: grid;
+    gap: 0.6rem;
+    width: 100%;
+  }
+  .slider-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    color: #c3ccd5;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .slider-value {
+    color: #fff;
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+
+  .slider {
+    --track: 6px;
+    --thumb: 1.4rem;
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 1.6rem;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  .slider:focus-visible {
+    outline: none;
+  }
+
+  /* La pista, con el tramo encendido hasta --p. */
+  .slider::-webkit-slider-runnable-track {
+    height: var(--track);
+    border-radius: var(--track);
+    background:
+      linear-gradient(90deg, rgb(var(--glow)), rgb(190 228 255)) 0 / var(--p, 50%) 100% no-repeat,
+      rgb(255 255 255 / 0.1);
+  }
+  .slider::-moz-range-track {
+    height: var(--track);
+    border-radius: var(--track);
+    background: rgb(255 255 255 / 0.1);
+  }
+  .slider::-moz-range-progress {
+    height: var(--track);
+    border-radius: var(--track);
+    background: linear-gradient(90deg, rgb(var(--glow)), rgb(190 228 255));
+  }
+
+  /* La perilla: el mismo relleno y el mismo arco de un botón seleccionado. */
+  .slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: var(--thumb);
+    height: var(--thumb);
+    margin-top: calc((var(--track) - var(--thumb)) / 2);
+    border: 1.5px solid transparent;
+    border-radius: 50%;
+    background:
+      var(--fill-strong) padding-box,
+      linear-gradient(var(--btn-base-strong), var(--btn-base-strong)) padding-box,
+      var(--arc-strong) border-box;
+    box-shadow: 0 0 12px rgb(var(--glow) / 0.5);
+    transition:
+      transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+      box-shadow 0.3s ease;
+  }
+  .slider::-moz-range-thumb {
+    box-sizing: border-box;
+    width: var(--thumb);
+    height: var(--thumb);
+    border: 1.5px solid transparent;
+    border-radius: 50%;
+    background:
+      var(--fill-strong) padding-box,
+      linear-gradient(var(--btn-base-strong), var(--btn-base-strong)) padding-box,
+      var(--arc-strong) border-box;
+    box-shadow: 0 0 12px rgb(var(--glow) / 0.5);
+    transition:
+      transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+      box-shadow 0.3s ease;
+  }
+  .slider:not(:disabled):hover::-webkit-slider-thumb {
+    transform: scale(1.1);
+  }
+  .slider:not(:disabled):hover::-moz-range-thumb {
+    transform: scale(1.1);
+  }
+  .slider:not(:disabled):active::-webkit-slider-thumb {
+    transform: scale(0.94);
+  }
+  .slider:not(:disabled):active::-moz-range-thumb {
+    transform: scale(0.94);
+  }
+
+  /* Foco de teclado: el borde de la perilla se ilumina entero y brilla más. */
+  .slider:focus-visible::-webkit-slider-thumb {
+    background:
+      var(--fill-strong) padding-box,
+      linear-gradient(var(--btn-base-strong), var(--btn-base-strong)) padding-box,
+      var(--arc-full) border-box;
+    box-shadow: 0 0 18px rgb(var(--glow) / 0.85);
+  }
+  .slider:focus-visible::-moz-range-thumb {
+    background:
+      var(--fill-strong) padding-box,
+      linear-gradient(var(--btn-base-strong), var(--btn-base-strong)) padding-box,
+      var(--arc-full) border-box;
+    box-shadow: 0 0 18px rgb(var(--glow) / 0.85);
+  }
+  .slider:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .slider::-webkit-slider-thumb {
+      transition: none;
+    }
+    .slider::-moz-range-thumb {
+      transition: none;
+    }
+  }
+}

@@ -1,0 +1,136 @@
+/* Grupo de opciones. Se carga desde src/index.css con @import, para que quede dentro de la misma capa de
+   Tailwind. Igual que la casilla: el <input> real queda invisible y enfocable, y se dibuja el círculo. */
+@layer components {
+  .radios {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .radios-legend {
+    margin-bottom: 0.75rem;
+    padding: 0;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .radios-list {
+    display: grid;
+    gap: 0.85rem;
+  }
+  .radios[data-orientation="horizontal"] .radios-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem 1.75rem;
+  }
+
+  .radio {
+    position: relative;
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    color: #c3ccd5;
+    font-size: 15px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .radio[data-disabled="true"] {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .radio-input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1.4rem;
+    height: 1.4rem;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  .radio-dot {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    flex-shrink: 0;
+    width: 1.4rem;
+    height: 1.4rem;
+    border: 1.5px solid transparent;
+    border-radius: 50%;
+    background:
+      linear-gradient(var(--btn-base), var(--btn-base)) padding-box,
+      linear-gradient(rgb(255 255 255 / 0.18), rgb(255 255 255 / 0.18)) border-box;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .radio-dot::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--fill), var(--btn-base-strong);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  /* El punto de adentro: crece desde nada con un poco de elasticidad cuando se elige. */
+  .radio-dot::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin: -0.25rem 0 0 -0.25rem;
+    border-radius: 50%;
+    background-color: #fff;
+    box-shadow: 0 0 8px rgb(190 228 255 / 0.9);
+    transform: scale(0);
+    transition: transform 0.4s cubic-bezier(0.34, 1.7, 0.64, 1);
+  }
+  .radio-input:hover:not(:disabled) + .radio-dot {
+    background:
+      linear-gradient(var(--btn-base), var(--btn-base)) padding-box,
+      linear-gradient(rgb(255 255 255 / 0.32), rgb(255 255 255 / 0.32)) border-box;
+  }
+  .radio-input:active:not(:disabled) + .radio-dot {
+    transform: scale(0.9);
+  }
+  .radio-input:checked + .radio-dot {
+    background:
+      linear-gradient(var(--btn-base), var(--btn-base)) padding-box,
+      var(--arc-strong) border-box;
+  }
+  .radio-input:checked + .radio-dot::before {
+    opacity: 1;
+  }
+  .radio-input:checked + .radio-dot::after {
+    transform: scale(1);
+  }
+  .radio-input:focus-visible + .radio-dot {
+    background:
+      linear-gradient(var(--btn-base), var(--btn-base)) padding-box,
+      var(--arc-full) border-box;
+  }
+
+  .radio-text {
+    display: grid;
+    gap: 0.15rem;
+    padding-top: 0.05rem;
+  }
+  .radio-label {
+    color: #e3e9ef;
+  }
+  .radio-description {
+    color: #8a949e;
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .radio-dot,
+    .radio-dot::before,
+    .radio-dot::after {
+      transition: none;
+    }
+  }
+}

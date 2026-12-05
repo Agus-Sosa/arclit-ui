@@ -1,0 +1,129 @@
+/* Tabla. Se carga desde src/index.css con @import, para que quede dentro de la misma capa de Tailwind.
+   El borde lleva el arco de luz (clase `arc-ring`). La luz de cada fila es un riel de 2 px a la izquierda de
+   su primera celda: se enciende al pasar el mouse y queda encendido si la fila está elegida. */
+@layer components {
+  .table-wrap {
+    overflow-x: auto;
+    width: 100%;
+    border: 1px solid rgb(255 255 255 / 0.06);
+    border-radius: 20px;
+    background-color: var(--btn-base);
+    box-shadow: 0 14px 30px -18px rgb(0 0 0 / 0.55);
+  }
+  .table-wrap:focus-visible {
+    outline: none;
+  }
+
+  .table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: #c3ccd5;
+    font-size: 14px;
+  }
+
+  .table th {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+    color: #8a949e;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .table td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid rgb(255 255 255 / 0.05);
+    transition:
+      background-color 0.35s ease,
+      box-shadow 0.35s ease;
+  }
+  .table [data-align="right"] {
+    text-align: right;
+  }
+  .table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  .table-check {
+    width: 1%;
+    padding-right: 0.25rem;
+  }
+
+  /* El título que se puede ordenar: un botón con flechitas que se encienden según el sentido. */
+  .table-sort {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.2rem 0.4rem;
+    margin: -0.2rem -0.4rem;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    cursor: pointer;
+    transition:
+      color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+  .table-sort:hover,
+  .table-sort[data-active="true"] {
+    color: #fff;
+  }
+  .table-sort:focus-visible {
+    outline: none;
+    color: #fff;
+    box-shadow: inset 0 0 0 1.5px rgb(190 228 255);
+  }
+  .table-sort-icons {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 1px;
+    opacity: 0.55;
+  }
+  .table-sort-icons svg {
+    margin: -2px 0;
+    color: #6f7a85;
+    transition: color 0.3s ease;
+  }
+  .table-sort-icons svg[data-on="true"] {
+    color: rgb(190 228 255);
+    filter: drop-shadow(0 0 4px rgb(var(--glow) / 0.9));
+  }
+  .table-sort[data-active="true"] .table-sort-icons {
+    opacity: 1;
+  }
+
+  /* Las filas: un velo claro y el riel de luz a la izquierda. */
+  .table tbody tr:hover td {
+    background-color: rgb(255 255 255 / 0.035);
+  }
+  .table tbody tr:hover td:first-child {
+    box-shadow: inset 2px 0 0 rgb(var(--glow) / 0.8);
+  }
+  .table tbody tr[data-selected="true"] td {
+    background-color: rgb(var(--glow) / 0.14);
+  }
+  .table tbody tr[data-selected="true"] td:first-child {
+    box-shadow: inset 2px 0 0 rgb(190 228 255);
+  }
+
+  .table-empty {
+    padding: 2rem 1rem;
+    color: #8a949e;
+    text-align: center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .table td,
+    .table-sort,
+    .table-sort-icons svg {
+      transition: none;
+    }
+  }
+}
