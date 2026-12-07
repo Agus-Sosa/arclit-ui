@@ -27,6 +27,7 @@ const behaviors = [
   ['La luz', 'Es un solo elemento, no un fondo por pestaña: al elegir otra, se desliza y cambia de ancho hasta ocupar la nueva, con un poco de elasticidad (se pasa apenas y se asienta).'],
   ['Medida', 'El componente mide la pestaña activa y le pasa a la luz su posición y su ancho. Si cambia el tamaño (por ejemplo al cargar la tipografía), se reajusta sola.'],
   ['Primer dibujo', 'La primera vez no se anima, para que la luz no aparezca volando desde la izquierda.'],
+  ['Variantes', 'La normal es una píldora con la luz de fondo. La de línea (variant="line") no lleva contorno ni fondo, ocupa todo el ancho y la luz es una línea bajo la pestaña activa: así no queda una píldora dentro de otra píldora.'],
   ['Teclado', 'Flechas izquierda y derecha cambian de pestaña (la última salta a la primera), Inicio y Fin van a los extremos. Solo la pestaña activa recibe el foco con Tab.'],
   ['Accesibilidad', 'Usa los roles tablist, tab y tabpanel. Pasándole idPrefix, cada pestaña queda conectada con su panel.'],
   ['Movimiento reducido', 'Si el sistema lo pide, la luz salta de una pestaña a otra sin viajar.'],
@@ -36,6 +37,7 @@ export default function Pestanas() {
   const [value, setValue] = useState('resumen')
   const [place, setPlace] = useState('botón')
   const [small, setSmall] = useState('b')
+  const [line, setLine] = useState('b')
 
   return (
     <>
@@ -83,7 +85,23 @@ export default function Pestanas() {
         </Preview>
       </Section>
 
-      <Section n="04" title="Cómo se comporta" layout="stack">
+      <Section n="04" title="Con línea" note="Para ir dentro de otra superficie, como la isla." layout="stack">
+        <Preview className="flex-col gap-6 py-12">
+          <div className="w-full max-w-md">
+            <Tabs
+              items={[{ id: 'a', label: 'Entrada' }, { id: 'b', label: 'Contenido' }, { id: 'c', label: 'Navegación' }]}
+              value={line}
+              onChange={setLine}
+              label="Ejemplo con línea"
+              size="sm"
+              variant="line"
+            />
+          </div>
+          <p className="font-mono text-xs text-muted">variant="line"</p>
+        </Preview>
+      </Section>
+
+      <Section n="05" title="Cómo se comporta" layout="stack">
         <dl className="grid w-full max-w-2xl gap-x-8 gap-y-4 sm:grid-cols-[9rem_1fr]">
           {behaviors.map(([term, text]) => (
             <div key={term} className="contents">

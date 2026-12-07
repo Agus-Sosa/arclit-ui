@@ -183,7 +183,7 @@ export default function Dock({ placement = 'fixed', scrollRef, label = 'Principa
             aria-label="Arclit, inicio"
             className="font-display text-base font-bold tracking-tight text-white"
           >
-            ui<span className="text-glow">/</span>lab
+            arc<span className="text-glow">lit</span>
           </NavLink>
 
           <button

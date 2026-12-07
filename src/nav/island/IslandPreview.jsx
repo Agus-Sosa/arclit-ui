@@ -1,4 +1,5 @@
 import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react'
+import Tabs from '../tabs/Tabs.jsx'
 import { home, sections } from './islandData.js'
 
 // Versión quieta de la isla, solo para mostrarla (la real flota arriba de la página y se anima).
@@ -6,9 +7,13 @@ import { home, sections } from './islandData.js'
 // - open={false}: cerrada, una píldora.
 // - view="menu": abierta, con el menú principal.
 // - view="<clave de una sección>" (por ejemplo "components"): abierta, con las tarjetas de esa sección.
-export default function IslandPreview({ open = true, view = 'menu', label = 'Componentes' }) {
+// - group: la pestaña que se muestra (la clave de un grupo); si no se indica, la primera.
+export default function IslandPreview({ open = true, view = 'menu', label = 'Componentes', group }) {
   const section = sections.find((s) => s.key === view)
   const wide = open && Boolean(section)
+  const activeGroup = group ?? section?.groups?.[0]?.key
+  const shown = section?.groups ? section.items.filter((item) => item.group === activeGroup) : section?.items
+  const loose = section?.groups ? section.items.filter((item) => !item.group) : []
   return (
     <div
       className="island"
@@ -19,7 +24,7 @@ export default function IslandPreview({ open = true, view = 'menu', label = 'Com
     >
       <div className="island-head">
         <span className="font-display text-base font-bold tracking-tight text-white">
-          ui<span className="text-glow">/</span>lab
+          arc<span className="text-glow">lit</span>
         </span>
         <span className="island-trigger">
           <span className="island-dot mr-2.5 ml-3 size-1.5 shrink-0 rounded-full bg-glow" />
@@ -57,15 +62,35 @@ export default function IslandPreview({ open = true, view = 'menu', label = 'Com
               <ChevronLeft size={18} />
               {section.label}
             </span>
-            {section.overview && (
-              <span className="btn-ghost inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium">
-                Ver todo
-                <ArrowRight size={15} />
-              </span>
-            )}
+            <div className="flex items-center">
+              {loose.map((item) => (
+                <span key={item.to} className="btn-ghost inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium">
+                  <item.icon size={15} />
+                  {item.label}
+                </span>
+              ))}
+              {section.overview && (
+                <span className="btn-ghost inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium">
+                  Ver todo
+                  <ArrowRight size={15} />
+                </span>
+              )}
+            </div>
           </div>
+          {section.groups && (
+            <div className="flex justify-center pb-3">
+              <Tabs
+                preview
+                size="sm"
+                variant="line"
+                label={`Grupos de ${section.label.toLowerCase()}`}
+                items={section.groups.map((g) => ({ id: g.key, label: g.label }))}
+                value={activeGroup}
+              />
+            </div>
+          )}
           <div className="grid grid-cols-[repeat(auto-fill,minmax(11.5rem,1fr))] gap-2">
-            {section.items.map((item) => (
+            {shown.map((item) => (
               <div key={item.to} className="island-link island-card flex items-start gap-3 rounded-2xl px-3 py-3">
                 <span className="island-card-icon">
                   <item.icon size={18} />

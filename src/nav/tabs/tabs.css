@@ -40,9 +40,10 @@
   .tabs-light[data-visible="true"] {
     opacity: 1;
   }
-  /* Recién con la primera medida hecha se anima: así la luz no aparece "volando" desde la izquierda. La
-     curva se pasa un poco de largo antes de asentarse, lo que da la elasticidad. */
-  .tabs[data-ready="true"] .tabs-light {
+  /* La luz solo viaja justo después de elegir otra pestaña (Tabs.jsx pone data-moving unos instantes). Cuando
+     cambia el tamaño de la barra se reacomoda sin transición. La curva se pasa un poco de largo antes de
+     asentarse, lo que da la elasticidad. */
+  .tabs[data-moving="true"] .tabs-light {
     transition:
       transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1),
       width 0.6s cubic-bezier(0.34, 1.4, 0.64, 1);
@@ -88,8 +89,35 @@
     font-size: 13px;
   }
 
+  /* Variante "línea": sin contorno ni fondo propios, a todo el ancho, y la luz es una línea fina bajo la
+     pestaña activa (la misma de la barra superior). Está pensada para ir dentro de otra superficie. */
+  .tabs[data-variant="line"] {
+    --pad: 0px;
+    display: flex;
+    width: 100%;
+    gap: 0;
+    border: 0;
+    border-bottom: 1px solid rgb(255 255 255 / 0.1);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .tabs[data-variant="line"] .tab {
+    flex: 1;
+    border-radius: 10px 10px 0 0;
+  }
+  .tabs[data-variant="line"] .tabs-light {
+    top: auto;
+    bottom: -1px;
+    height: 2px;
+    border: 0;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, rgb(190 228 255), transparent);
+    box-shadow: 0 0 14px 2px rgb(var(--glow) / 0.65);
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .tabs[data-ready="true"] .tabs-light,
+    .tabs[data-moving="true"] .tabs-light,
     .tab {
       transition: none;
     }

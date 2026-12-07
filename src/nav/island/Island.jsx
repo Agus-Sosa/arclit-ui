@@ -1,7 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react'
 import { NavLink, useLocation } from 'react-router-dom'
-import { home, sectionFor, sections } from './islandData.js'
+import Tabs, { panelId, tabId } from '../tabs/Tabs.jsx'
+import { groupFor, home, sectionFor, sections } from './islandData.js'
 
 // Tiempo de gracia antes de cerrar al sacar el mouse: corto, pero evita que se cierre por rozar el borde.
 const CLOSE_DELAY_MS = 120
@@ -37,9 +38,17 @@ export default function Island() {
   const [view, setView] = useState('menu')
   const [away, setAway] = useState(false) // escondida arriba porque se está bajando con el scroll
   const [heights, setHeights] = useState({})
+  const [picked, setPicked] = useState({}) // la pestaña elegida de cada sección: { components: 'entrada' }
 
   const activeSection = sectionFor(pathname)
   const current = activeSection ?? home
+
+  // La pestaña de una sección: la que elegiste; si no, la del grupo de la página donde estás; si no, la primera.
+  const groupOf = (s) => picked[s.key] ?? groupFor(s, pathname) ?? s.groups?.[0]?.key
+  // Las páginas que se muestran: solo las del grupo activo (con muchas páginas, la lista entera haría scrollear).
+  const itemsOf = (s) => (s.groups ? s.items.filter((item) => item.group === groupOf(s)) : s.items)
+  // Las páginas sin grupo (como Instalación) van arriba, junto a "Ver todo".
+  const looseOf = (s) => (s.groups ? s.items.filter((item) => !item.group) : [])
 
   const openNow = () => {
     clearTimeout(timer.current)
@@ -73,10 +82,14 @@ export default function Island() {
 
   useEffect(() => () => clearTimeout(timer.current), [])
 
-  // Al cerrarse, vuelve al menú, pero recién cuando terminó de encogerse (así no se ve el salto).
+  // Al cerrarse, vuelve al menú (y olvida la pestaña elegida), pero recién cuando terminó de encogerse
+  // (así no se ve el salto).
   useEffect(() => {
     if (open) return undefined
-    const t = setTimeout(() => setView('menu'), 600)
+    const t = setTimeout(() => {
+      setView('menu')
+      setPicked({})
+    }, 600)
     return () => clearTimeout(t)
   }, [open])
 
@@ -178,7 +191,7 @@ export default function Island() {
             aria-label="Arclit, inicio"
             className="font-display text-base font-bold tracking-tight text-white"
           >
-            ui<span className="text-glow">/</span>lab
+            arc<span className="text-glow">lit</span>
           </NavLink>
 
           {/* Todo este bloque es un solo botón grande: tocar el nombre de la pantalla abre y cierra. */}
@@ -271,20 +284,52 @@ export default function Island() {
                         <ChevronLeft size={18} aria-hidden="true" />
                         {s.label}
                       </button>
-                      {s.overview && (
-                        <NavLink
-                          to={s.overview}
-                          end
-                          onClick={onNavigate}
-                          className="btn-ghost inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium"
-                        >
-                          Ver todo
-                          <ArrowRight size={15} aria-hidden="true" />
-                        </NavLink>
-                      )}
+                      <div className="flex items-center">
+                        {looseOf(s).map((item) => (
+                          <NavLink
+                            key={item.to}
+                            to={item.to}
+                            onClick={onNavigate}
+                            className="btn-ghost inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium"
+                          >
+                            <item.icon size={15} aria-hidden="true" />
+                            {item.label}
+                          </NavLink>
+                        ))}
+                        {s.overview && (
+                          <NavLink
+                            to={s.overview}
+                            end
+                            onClick={onNavigate}
+                            className="btn-ghost inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium"
+                          >
+                            Ver todo
+                            <ArrowRight size={15} aria-hidden="true" />
+                          </NavLink>
+                        )}
+                      </div>
                     </div>
-                    <ul className="grid max-h-[min(26rem,60dvh)] grid-cols-[repeat(auto-fill,minmax(11.5rem,1fr))] gap-2 overflow-y-auto">
-                      {s.items.map((item, i) => (
+                    {/* Pestañas por grupo: la isla muestra solo un grupo a la vez y no hace falta scrollear. */}
+                    {s.groups && (
+                      <div className="island-item flex justify-center pb-3" style={{ '--i': 1 }}>
+                        <Tabs
+                          items={s.groups.map((g) => ({ id: g.key, label: g.label }))}
+                          value={groupOf(s)}
+                          onChange={(id) => setPicked((prev) => ({ ...prev, [s.key]: id }))}
+                          label={`Grupos de ${s.label.toLowerCase()}`}
+                          idPrefix={`island-${s.key}`}
+                          size="sm"
+                          variant="line"
+                        />
+                      </div>
+                    )}
+                    <ul
+                      role={s.groups ? 'tabpanel' : undefined}
+                      id={s.groups ? panelId(`island-${s.key}`, groupOf(s)) : undefined}
+                      aria-labelledby={s.groups ? tabId(`island-${s.key}`, groupOf(s)) : undefined}
+                      className="grid max-h-[min(26rem,60dvh)] grid-cols-[repeat(auto-fill,minmax(11.5rem,1fr))] gap-2 overflow-y-auto"
+                    >
+                      {itemsOf(s).map((item, i) => (
                         <li key={item.to} className="island-item" style={{ '--i': i + 1 }}>
                           <NavLink
                             to={item.to}

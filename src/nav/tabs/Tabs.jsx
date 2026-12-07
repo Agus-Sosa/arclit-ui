@@ -16,23 +16,39 @@ export const panelId = (prefix, id) => `${prefix}-panel-${id}`
  * - idPrefix: para conectar cada pestaña con su panel; el panel lleva `id={panelId(idPrefix, id)}` y
  *             `aria-labelledby={tabId(idPrefix, id)}`
  * - size:     'md' (por defecto) | 'sm'
+ * - variant:  'pill' (por defecto: una píldora con la luz como fondo de la pestaña activa) | 'line' (sin
+ *             contorno propio, ocupa todo el ancho y la luz es una línea bajo la pestaña activa; sirve dentro
+ *             de otra superficie, como la isla)
  * - preview:  versión quieta, sin foco ni clics, para mostrarla dentro de una tarjeta
  *
  * Teclado: Tab llega a la pestaña activa; las flechas izquierda y derecha cambian de pestaña, y Inicio y
  * Fin van a la primera y a la última.
  */
-export default function Tabs({ items, value, onChange, label, idPrefix, size = 'md', preview = false, className = '' }) {
+export default function Tabs({ items, value, onChange, label, idPrefix, size = 'md', variant = 'pill', preview = false, className = '' }) {
   const generated = useId()
   const prefix = idPrefix ?? generated
   const listRef = useRef(null)
   const tabEls = useRef({})
   const [box, setBox] = useState(null) // posición y ancho de la pestaña activa, para la luz
-  const [ready, setReady] = useState(false) // recién después de la primera medida se anima
+  // La luz solo viaja (con transición) un rato después de elegir otra pestaña. Si cambia el tamaño de la barra
+  // (por ejemplo, la isla que se está abriendo) se reacomoda al instante: si no, se vería barrer de un lado a otro.
+  const [moving, setMoving] = useState(false)
+  const lastValue = useRef(null)
+  const settle = useRef(null)
 
   const measure = () => {
     const el = tabEls.current[value]
-    if (el) setBox({ x: el.offsetLeft, w: el.offsetWidth })
+    if (!el) return
+    if (lastValue.current !== null && lastValue.current !== value) {
+      setMoving(true)
+      clearTimeout(settle.current)
+      settle.current = setTimeout(() => setMoving(false), 800)
+    }
+    lastValue.current = value
+    setBox((prev) => (prev && prev.x === el.offsetLeft && prev.w === el.offsetWidth ? prev : { x: el.offsetLeft, w: el.offsetWidth }))
   }
+
+  useEffect(() => () => clearTimeout(settle.current), [])
 
   useLayoutEffect(() => {
     measure()
@@ -45,12 +61,6 @@ export default function Tabs({ items, value, onChange, label, idPrefix, size = '
     Object.values(tabEls.current).forEach((el) => el && ro.observe(el))
     return () => ro.disconnect()
   }, [value, items])
-
-  useEffect(() => {
-    if (!box || ready) return undefined
-    const frame = requestAnimationFrame(() => setReady(true))
-    return () => cancelAnimationFrame(frame)
-  }, [box, ready])
 
   const onKeyDown = (e) => {
     const ids = items.map((item) => item.id)
@@ -74,7 +84,8 @@ export default function Tabs({ items, value, onChange, label, idPrefix, size = '
       aria-hidden={preview || undefined}
       inert={preview}
       data-size={size}
-      data-ready={ready}
+      data-variant={variant}
+      data-moving={moving}
       className={`tabs ${className}`}
       onKeyDown={onKeyDown}
       style={box ? { '--x': `${box.x}px`, '--w': `${box.w}px` } : undefined}
