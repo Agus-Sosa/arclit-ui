@@ -18,6 +18,7 @@
 @import "./ui/textarea.css";
 @import "./ui/alert.css";
 @import "./ui/skeleton.css";
+@import "./ui/spinner.css";
 @import "./nav/breadcrumbs/breadcrumbs.css";
 @import "./ui/table.css";
 @import "./ui/drawer.css";
@@ -28,6 +29,8 @@
 @import "./nav/island/island.css";
 @import "./nav/dock/dock.css";
 @import "./nav/tabs/tabs.css";
+@import "./nav/navbar/navbar.css";
+@import "./nav/sidebar/sidebar.css";
 
 /* Tailwind lee colores y tipografías desde variables: cambiar de tema = cambiar variables. */
 @theme inline {
@@ -83,6 +86,50 @@
   --arc-full: linear-gradient(rgb(221 214 254), rgb(221 214 254));
 
   /* Luz que sube desde abajo. */
+  --fill: radial-gradient(100% 120% at 50% 130%, rgb(var(--glow)), rgb(var(--glow) / 0.25) 70%);
+  --fill-strong: radial-gradient(
+    140% 160% at 50% 125%,
+    rgb(var(--glow)),
+    rgb(var(--glow) / 0.75) 55%,
+    rgb(var(--glow) / 0.45)
+  );
+}
+
+/* La barra de scroll reserva siempre su lugar. Sin esto, al abrir un modal o un panel (que bloquean el scroll
+   de la página) la barra desaparece, la página gana esos píxeles de ancho y todo se corre hacia un costado. */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* Tonos: cambian el color de la luz adentro de un componente (por ejemplo, un modal de peligro con luz roja).
+   Se usa con data-tone="danger" o data-tone="success". Hay que volver a declarar las variables que se
+   calcularon en :root (--fill y --arc), porque los elementos las heredan ya resueltas, con la luz original. */
+[data-tone="danger"] {
+  --glow: 236 98 108;
+}
+[data-tone="success"] {
+  --glow: 86 212 160;
+}
+[data-tone="danger"],
+[data-tone="success"] {
+  --tone-bright: color-mix(in srgb, rgb(var(--glow)) 55%, white);
+  --arc: conic-gradient(
+    from 0deg,
+    rgb(255 255 255 / 0.07) 0deg,
+    rgb(255 255 255 / 0.07) 105deg,
+    var(--tone-bright) 180deg,
+    rgb(255 255 255 / 0.07) 255deg,
+    rgb(255 255 255 / 0.07) 360deg
+  );
+  --arc-strong: conic-gradient(
+    from 0deg,
+    rgb(255 255 255 / 0.1) 0deg,
+    rgb(255 255 255 / 0.1) 70deg,
+    var(--tone-bright) 180deg,
+    rgb(255 255 255 / 0.1) 290deg,
+    rgb(255 255 255 / 0.1) 360deg
+  );
+  --arc-full: linear-gradient(var(--tone-bright), var(--tone-bright));
   --fill: radial-gradient(100% 120% at 50% 130%, rgb(var(--glow)), rgb(var(--glow) / 0.25) 70%);
   --fill-strong: radial-gradient(
     140% 160% at 50% 125%,
@@ -176,6 +223,13 @@ body {
   }
   .btn-glow[data-state="focus"]::before {
     opacity: 1;
+  }
+  /* Un botón cargando está inactivo pero no "apagado": se ve entero, con su ícono girando. */
+  .btn-glow[aria-busy="true"]:disabled,
+  .btn-off[aria-busy="true"]:disabled {
+    opacity: 1;
+    filter: none;
+    cursor: progress;
   }
   .btn-glow:disabled {
     opacity: 0.4;

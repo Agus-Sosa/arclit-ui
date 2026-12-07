@@ -16,6 +16,7 @@ import Aviso from './pages/docs/Aviso.jsx'
 import Interruptor from './pages/docs/Interruptor.jsx'
 import Deslizador from './pages/docs/Deslizador.jsx'
 import Progreso from './pages/docs/Progreso.jsx'
+import Cargando from './pages/docs/Cargando.jsx'
 import Tarjeta from './pages/docs/Tarjeta.jsx'
 import Desplegable from './pages/docs/Desplegable.jsx'
 import Casilla from './pages/docs/Casilla.jsx'
@@ -34,6 +35,8 @@ import { ToastProvider } from './ui.jsx'
 import Isla from './pages/docs/Isla.jsx'
 import Dock from './pages/docs/Dock.jsx'
 import Pestanas from './pages/docs/Pestanas.jsx'
+import BarraSuperior from './pages/docs/BarraSuperior.jsx'
+import BarraLateral from './pages/docs/BarraLateral.jsx'
 
 export default function App() {
   const { pathname } = useLocation()
@@ -65,6 +68,7 @@ export default function App() {
           <Route path="interruptor" element={<Interruptor />} />
           <Route path="deslizador" element={<Deslizador />} />
           <Route path="progreso" element={<Progreso />} />
+          <Route path="cargando" element={<Cargando />} />
           <Route path="tarjeta" element={<Tarjeta />} />
           <Route path="menu" element={<Desplegable />} />
           <Route path="casilla" element={<Casilla />} />
@@ -81,6 +85,8 @@ export default function App() {
             <Route index element={<Navigate to="isla" replace />} />
             <Route path="isla" element={<Isla />} />
             <Route path="dock" element={<Dock />} />
+            <Route path="barra-superior" element={<BarraSuperior />} />
+            <Route path="barra-lateral" element={<BarraLateral />} />
             <Route path="pestanas" element={<Pestanas />} />
             <Route path="migas" element={<Migas />} />
             <Route path="paginacion" element={<Paginacion />} />

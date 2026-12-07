@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "description": "Laboratorio de componentes con temas por variables de diseño.",
+  "description": "Componentes de interfaz para React donde la luz marca lo que importa.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

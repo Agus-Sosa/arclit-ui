@@ -17,11 +17,15 @@ const EXIT_MS = 360
  * - description: una línea debajo del título (opcional)
  * - footer:      los botones de abajo, siempre a la vista (opcional)
  * - side:        'right' (por defecto) | 'left'
- * - size:        'md' (por defecto) | 'lg'
+ * - size:        'md' (por defecto) | 'lg' | 'nav' (angosto, del ancho de una barra lateral)
+ * - bare:        sin cabecera, cuerpo ni pie: lo que se pasa como contenido ocupa todo el panel. Sirve para meter
+ *                un menú (una <Sidebar embedded onClose={...} />), que trae su propio botón de cerrar. El `title`
+ *                sigue siendo obligatorio: pasa a ser el nombre accesible del panel, aunque no se vea.
  *
- * El cuerpo se desplaza solo si el contenido es largo; el título y los botones quedan fijos.
+ * El panel flota: tiene aire alrededor y todas las esquinas redondeadas. El cuerpo se desplaza solo si el
+ * contenido es largo; el título y los botones quedan fijos.
  */
-export function Drawer({ open, onClose, title, description, footer, side = 'right', size = 'md', children }) {
+export function Drawer({ open, onClose, title, description, footer, side = 'right', size = 'md', bare = false, children }) {
   const ref = useRef(null)
   const titleId = useId()
   const descId = useId()
@@ -56,8 +60,9 @@ export function Drawer({ open, onClose, title, description, footer, side = 'righ
       data-side={side}
       data-size={size}
       data-shown={shown}
-      aria-labelledby={titleId}
-      aria-describedby={description ? descId : undefined}
+      aria-labelledby={bare ? undefined : titleId}
+      aria-label={bare ? title : undefined}
+      aria-describedby={description && !bare ? descId : undefined}
       onCancel={(e) => {
         e.preventDefault()
         onClose?.()
@@ -66,24 +71,30 @@ export function Drawer({ open, onClose, title, description, footer, side = 'righ
         if (e.target === e.currentTarget) onClose?.()
       }}
     >
-      <div className="drawer-panel arc-ring">
-        <header className="drawer-header">
-          <div className="drawer-heading">
-            <h2 id={titleId} className="drawer-title">
-              {title}
-            </h2>
-            {description && (
-              <p id={descId} className="drawer-description">
-                {description}
-              </p>
-            )}
-          </div>
-          <Button variant="off" shape="circle" size="xs" aria-label="Cerrar" onClick={() => onClose?.()}>
-            <X size={16} aria-hidden="true" />
-          </Button>
-        </header>
-        {children && <div className="drawer-body">{children}</div>}
-        {footer && <footer className="drawer-footer">{footer}</footer>}
+      <div className="drawer-panel arc-ring" data-bare={bare || undefined}>
+        {bare ? (
+          children
+        ) : (
+          <>
+            <header className="drawer-header">
+              <div className="drawer-heading">
+                <h2 id={titleId} className="drawer-title">
+                  {title}
+                </h2>
+                {description && (
+                  <p id={descId} className="drawer-description">
+                    {description}
+                  </p>
+                )}
+              </div>
+              <Button variant="off" shape="circle" size="xs" aria-label="Cerrar" onClick={() => onClose?.()}>
+                <X size={16} aria-hidden="true" />
+              </Button>
+            </header>
+            {children && <div className="drawer-body">{children}</div>}
+            {footer && <footer className="drawer-footer">{footer}</footer>}
+          </>
+        )}
       </div>
     </dialog>
   )

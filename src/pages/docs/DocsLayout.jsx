@@ -34,6 +34,7 @@ const groups = [
       { to: '/componentes/insignia', label: 'Insignia', indent: true },
       { to: '/componentes/tarjeta', label: 'Tarjeta', indent: true },
       { to: '/componentes/progreso', label: 'Progreso', indent: true },
+      { to: '/componentes/cargando', label: 'Cargando', indent: true },
       { subtitle: 'Superposiciones' },
       { to: '/componentes/modal', label: 'Modal', indent: true },
       { to: '/componentes/panel', label: 'Panel lateral', indent: true },
@@ -42,6 +43,8 @@ const groups = [
       { subtitle: 'Navegación' },
       { to: '/componentes/navegacion/isla', label: 'Isla dinámica', indent: true },
       { to: '/componentes/navegacion/dock', label: 'Dock inferior', indent: true },
+      { to: '/componentes/navegacion/barra-superior', label: 'Barra superior', indent: true },
+      { to: '/componentes/navegacion/barra-lateral', label: 'Barra lateral', indent: true },
       { to: '/componentes/navegacion/pestanas', label: 'Pestañas con luz', indent: true },
       { to: '/componentes/navegacion/migas', label: 'Migas de luz', indent: true },
       { to: '/componentes/navegacion/paginacion', label: 'Paginación', indent: true },
@@ -113,7 +116,7 @@ export default function DocsLayout() {
           aria-label="Arclit, inicio"
           className="hidden h-16 items-center px-7 font-display text-lg font-bold tracking-tight lg:flex"
         >
-          ui<span className="text-glow">/</span>lab
+          arc<span className="text-glow">lit</span>
         </NavLink>
 
         <nav

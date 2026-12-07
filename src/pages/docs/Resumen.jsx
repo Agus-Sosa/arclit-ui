@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Copy, Plus } from 'lucide-react'
+import { ArrowRight, ClipboardCheck, Copy, House, Plus, Users } from 'lucide-react'
 import IslandPreview from '../../nav/island/IslandPreview.jsx'
 import DockPreview from '../../nav/dock/DockPreview.jsx'
+import Navbar from '../../nav/navbar/Navbar.jsx'
+import { Sidebar } from '../../nav/sidebar/Sidebar.jsx'
 import Tabs from '../../nav/tabs/Tabs.jsx'
 import {
   Accordion,
@@ -18,6 +20,7 @@ import {
   Progress,
   RadioGroup,
   Skeleton,
+  Spinner,
   SkeletonText,
   Slider,
   Switch,
@@ -187,7 +190,7 @@ export default function Resumen() {
           </Card>
 
           <Card to="/componentes/menu" title="Menú desplegable" meta="Una sola luz que viaja de opción en opción">
-            <div className="menu" data-open="true" style={{ position: 'static', transform: 'none', visibility: 'visible', opacity: 1, minWidth: '11rem' }}>
+            <div className="menu" data-open="true" style={{ position: 'relative', top: 'auto', transform: 'none', visibility: 'visible', opacity: 1, minWidth: '11rem' }}>
               <span className="menu-light" data-on="true" style={{ '--top': '0.35rem', '--height': '2.3rem' }} />
               <span className="menu-item">Editar</span>
               <span className="menu-item">Duplicar</span>
@@ -272,6 +275,15 @@ export default function Resumen() {
               <Progress label="Buscando…" size="sm" />
             </div>
           </Card>
+
+          <Card to="/componentes/cargando" title="Cargando" meta="Arco · puntos · barras · pulso">
+            <div className="flex items-center gap-7">
+              <Spinner label="Cargando" />
+              <Spinner variant="dots" label="Cargando" />
+              <Spinner variant="bars" label="Cargando" />
+              <Spinner variant="pulse" label="Cargando" />
+            </div>
+          </Card>
         </div>
       </Section>
 
@@ -283,6 +295,32 @@ export default function Resumen() {
 
           <Card to="/componentes/navegacion/dock" title="Dock inferior" meta="1 navegación · abre hacia arriba">
             <DockPreview />
+          </Card>
+
+          <Card to="/componentes/navegacion/barra-superior" title="Barra superior" meta="1 navegación · la luz bajo la página actual">
+            <div className="w-full max-w-[17rem]">
+              <Navbar
+                preview
+                layout="wide"
+                label="Ejemplo de barra superior"
+                brand={<>arc<span className="text-glow">lit</span></>}
+                value="botón"
+                items={[{ id: 'inicio', label: 'Inicio' }, { id: 'botón', label: 'Botón' }]}
+              />
+            </div>
+          </Card>
+
+          <Card to="/componentes/navegacion/barra-lateral" title="Barra lateral" meta="1 navegación · abierta o colapsada">
+            <div className="pointer-events-none h-44 select-none" aria-hidden="true">
+              <Sidebar
+                collapsible={false}
+                defaultCollapsed
+                label="Ejemplo de barra lateral"
+                mark={<span className="text-lg font-bold text-white">a<span className="text-glow">·</span></span>}
+                value="b"
+                groups={[{ items: [{ id: 'a', label: 'Inicio', icon: House }, { id: 'b', label: 'Tareas', icon: ClipboardCheck, badge: 3 }, { id: 'c', label: 'Equipo', icon: Users }] }]}
+              />
+            </div>
           </Card>
 
           <Card to="/componentes/navegacion/pestanas" title="Pestañas con luz" meta="1 navegación · la luz se desliza">

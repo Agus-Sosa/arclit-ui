@@ -1,0 +1,366 @@
+/* Barra lateral. Se carga desde src/index.css con @import, para que quede dentro de la misma capa de Tailwind.
+   Usa las variables de la luz del sistema.
+
+   Expandida mide 16 rem; colapsada, 4,75 rem. Los íconos NO se mueven al colapsar: tienen siempre el mismo
+   relleno a la izquierda, y lo que cambia es que los textos se desvanecen y su ancho baja a cero. Así la barra
+   se achica por el costado sin que nada salte. */
+@layer components {
+  .sidebar {
+    --sb-pad: 0.5rem;
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    width: 16rem;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid transparent;
+    border-radius: 24px;
+    background:
+      linear-gradient(var(--btn-base), var(--btn-base)) padding-box,
+      var(--arc) border-box;
+    box-shadow: 0 24px 50px -24px rgb(0 0 0 / 0.7);
+    transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .sidebar[data-collapsed="true"] {
+    width: 4.75rem;
+  }
+  /* Con expandOnHover: el riel reserva el ancho de la colapsada y la barra, al abrirse, se extiende por encima. */
+  .sidebar-rail {
+    position: relative;
+    z-index: 5;
+    flex-shrink: 0;
+    width: 4.75rem;
+    height: 100%;
+  }
+  .sidebar-rail > .sidebar {
+    position: absolute;
+    inset: 0 auto 0 0;
+  }
+  .sidebar[data-hover][data-collapsed="false"] {
+    box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.85);
+  }
+
+  /* Sin superficie propia: la pone quien la contiene (por ejemplo, un Panel lateral). */
+  .sidebar[data-embedded] {
+    width: 100%;
+    border: 0;
+    border-radius: inherit;
+    background: none;
+    box-shadow: none;
+  }
+
+  /* Encabezado: el logo, el nombre y el botón de colapsar. */
+  .sidebar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: 4rem;
+    padding: 1rem 0.75rem 0.5rem 1.15rem;
+  }
+  .sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-width: 0;
+    overflow: hidden;
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .sidebar-mark {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+  }
+  .sidebar-brand-text {
+    max-width: 9rem;
+    overflow: hidden;
+    transition:
+      opacity 0.3s ease,
+      max-width 0.5s ease;
+  }
+  .sidebar-toggle {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    color: #9aa4ae;
+    cursor: pointer;
+    transition:
+      color 0.35s ease,
+      background-color 0.35s ease,
+      box-shadow 0.35s ease;
+  }
+  .sidebar-toggle:hover {
+    color: #fff;
+    background-color: rgb(255 255 255 / 0.07);
+  }
+  .sidebar-toggle:focus-visible {
+    outline: none;
+    color: #fff;
+    box-shadow: inset 0 0 0 1.5px rgb(190 228 255);
+  }
+  /* Colapsada: el logo y, debajo, el botón, los dos centrados en la columna. */
+  .sidebar[data-collapsed="true"] .sidebar-head {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: 1rem 0 0.5rem;
+  }
+  .sidebar[data-collapsed="true"] .sidebar-brand-text {
+    max-width: 0;
+    opacity: 0;
+  }
+
+  /* Los ítems. */
+  .sidebar-nav {
+    flex: 1;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 0.25rem var(--sb-pad) 0.5rem;
+    scrollbar-width: none;
+  }
+  .sidebar-group + .sidebar-group {
+    margin-top: 0.6rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid rgb(255 255 255 / 0.08);
+  }
+  .sidebar-group ul {
+    display: grid;
+    gap: 0.15rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sidebar-group-title {
+    max-height: 1.6rem;
+    margin: 0 0 0.35rem;
+    padding: 0 1.15rem;
+    overflow: hidden;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition:
+      opacity 0.3s ease,
+      max-height 0.4s ease,
+      margin 0.4s ease;
+  }
+  .sidebar[data-collapsed="true"] .sidebar-group-title {
+    max-height: 0;
+    margin: 0;
+    opacity: 0;
+  }
+
+  .sidebar-item {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 2.75rem;
+    padding: 0 1.15rem;
+    overflow: hidden;
+    border: 0;
+    border-radius: 14px;
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1px transparent;
+    color: #9aa4ae;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    text-align: left;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      color 0.45s ease,
+      background-color 0.45s ease,
+      box-shadow 0.45s ease,
+      transform 0.25s ease;
+  }
+  /* La luz del ítem activo: el mismo relleno de los botones seleccionados. Aparece y se apaga con un fundido. */
+  .sidebar-item::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--fill-strong), var(--btn-base-strong);
+    opacity: 0;
+    transition: opacity 0.55s ease;
+  }
+  .sidebar-item:hover {
+    color: #fff;
+    background-color: rgb(255 255 255 / 0.06);
+  }
+  .sidebar-item:hover::before {
+    opacity: 0.18;
+  }
+  .sidebar-item[aria-current="page"] {
+    color: #fff;
+    box-shadow: inset 0 0 0 1px rgb(190 228 255 / 0.5);
+  }
+  .sidebar-item[aria-current="page"]::before {
+    opacity: 1;
+  }
+  /* Foco de teclado: el borde del propio ítem se enciende entero. */
+  .sidebar-item:focus-visible {
+    outline: none;
+    color: #fff;
+    box-shadow: inset 0 0 0 1.5px rgb(190 228 255);
+  }
+  .sidebar-item:active {
+    transform: scale(0.985);
+  }
+
+  .sidebar-icon {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .sidebar-label {
+    max-width: 11rem;
+    margin-left: 0.9rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition:
+      opacity 0.3s ease,
+      max-width 0.5s ease,
+      margin 0.5s ease;
+  }
+  .sidebar[data-collapsed="true"] .sidebar-label {
+    max-width: 0;
+    margin-left: 0;
+    opacity: 0;
+  }
+
+  /* El contador: una píldora con luz a la derecha. Colapsada, pasa a ser un puntito sobre el ícono. */
+  .sidebar-badge {
+    display: inline-grid;
+    flex-shrink: 0;
+    place-items: center;
+    min-width: 1.4rem;
+    height: 1.4rem;
+    margin-left: auto;
+    padding: 0 0.4rem;
+    border-radius: 999px;
+    background: var(--fill), var(--btn-base-strong);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3);
+    color: #fff;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .sidebar[data-collapsed="true"] .sidebar-badge {
+    position: absolute;
+    top: 0.3rem;
+    right: 0.55rem;
+    min-width: 1rem;
+    height: 1rem;
+    margin: 0;
+    padding: 0 0.25rem;
+    font-size: 9px;
+  }
+
+  /* Pie: el usuario. */
+  .sidebar-footer {
+    padding: 0.5rem var(--sb-pad) var(--sb-pad);
+    border-top: 1px solid rgb(255 255 255 / 0.08);
+  }
+  .sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.45rem 0.5rem 0.45rem 0.8rem;
+    overflow: hidden;
+    border: 0;
+    border-radius: 14px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    transition:
+      background-color 0.35s ease,
+      box-shadow 0.35s ease;
+  }
+  button.sidebar-user {
+    cursor: pointer;
+  }
+  button.sidebar-user:hover {
+    background-color: rgb(255 255 255 / 0.05);
+  }
+  button.sidebar-user:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 1.5px rgb(190 228 255);
+  }
+  .sidebar-user-text {
+    display: grid;
+    min-width: 0;
+    max-width: 8rem;
+    overflow: hidden;
+    transition:
+      opacity 0.3s ease,
+      max-width 0.5s ease;
+  }
+  .sidebar-user-name {
+    overflow: hidden;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .sidebar-user-role {
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .sidebar-user-chevron {
+    flex-shrink: 0;
+    margin-left: auto;
+    color: #9aa4ae;
+    transition: opacity 0.3s ease;
+  }
+  .sidebar[data-collapsed="true"] .sidebar-user {
+    gap: 0;
+  }
+  .sidebar[data-collapsed="true"] .sidebar-user-text {
+    max-width: 0;
+    opacity: 0;
+  }
+  .sidebar[data-collapsed="true"] .sidebar-user-chevron {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sidebar,
+    .sidebar-brand-text,
+    .sidebar-toggle,
+    .sidebar-group-title,
+    .sidebar-item,
+    .sidebar-item::before,
+    .sidebar-label,
+    .sidebar-user,
+    .sidebar-user-text,
+    .sidebar-user-chevron {
+      transition: none;
+    }
+  }
+}
