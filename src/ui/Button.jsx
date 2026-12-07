@@ -1,5 +1,6 @@
 // Botón. Los colores y las luces salen de las variables de src/index.css.
 import { cx } from './cx.js'
+import { Spinner } from './Spinner.jsx'
 
 const variants = {
   glow: 'btn-glow', // acción principal: se enciende
@@ -24,6 +25,8 @@ const squareSizes = { xs: 'size-9', sm: 'size-10', md: 'size-11' }
  * - shape:   'circle' | 'pill' | 'square'
  * - size:    'xs' | 'sm' | 'md'
  * - selected: true/false -> la luz rellena el botón por dentro (agrega aria-pressed)
+ * - loading: true -> muestra un ícono de carga, queda inactivo (disabled) y avisa aria-busy.
+ *            El ícono entra delante del texto, así que el botón se ensancha un poco.
  * - state:   'hover' | 'pressed' | 'selected' | 'focus' -> fuerza un estado (solo para la documentación)
  * Los botones solo de ícono necesitan aria-label.
  */
@@ -33,6 +36,8 @@ export function Button({
   shape = 'pill',
   size = 'md',
   selected,
+  loading = false,
+  disabled,
   state,
   className,
   children,
@@ -48,6 +53,8 @@ export function Button({
     <Comp
       type={Comp === 'button' ? 'button' : undefined}
       aria-pressed={selected}
+      aria-busy={loading || undefined}
+      disabled={loading || disabled}
       data-state={state}
       className={cx(
         'inline-flex shrink-0 items-center justify-center font-sans font-medium',
@@ -57,6 +64,7 @@ export function Button({
       )}
       {...props}
     >
+      {loading && <Spinner size="sm" label="Cargando" color="currentColor" />}
       {children}
     </Comp>
   )

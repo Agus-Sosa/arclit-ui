@@ -1,0 +1,131 @@
+import { useEffect, useRef, useState } from 'react'
+import { Check } from 'lucide-react'
+import { Button, Spinner } from '../../ui.jsx'
+// El hash del sello es el de los dos archivos del paquete, uno detrás del otro.
+import spinnerCode from '../../ui/Spinner.jsx?raw'
+import spinnerStyles from '../../ui/spinner.css?raw'
+import { PageHeader, Preview, Section } from './parts.jsx'
+
+const spinnerSource = spinnerCode + spinnerStyles
+
+const variants = [
+  ['arc', 'Arco', 'El de siempre: un arco de luz que gira'],
+  ['dots', 'Puntos', 'Suben y se encienden en cadena'],
+  ['bars', 'Barras', 'Se estiran como un ecualizador'],
+  ['pulse', 'Pulso', 'Un punto de luz con un anillo que sale'],
+]
+
+const behaviors = [
+  ['Para qué', 'Para cuando algo trabaja y no se sabe cuánto falta. Si sabés el porcentaje, usá Progreso; si es contenido que llega, Esqueleto.'],
+  ['Estilos', 'Arco, puntos, barras y pulso. Todos usan la luz del sistema, así que cambian con el color del tema.'],
+  ['Color', 'Con `color` ponés cualquier color CSS. Dentro de un botón toma el color del texto, para que se vea sobre cualquier fondo.'],
+  ['En un botón', 'Con `loading` el botón muestra el ícono delante del texto, queda inactivo (no se puede apretar dos veces) y avisa aria-busy. Se ve entero, no apagado.'],
+  ['Movimiento reducido', 'No se detiene, porque quien lo ve tiene que saber que algo está pasando: gira o parpadea mucho más lento y sin desplazarse.'],
+  ['Accesibilidad', 'Es un role="status" con un nombre (`label`, por defecto "Cargando") que el lector de pantalla anuncia. El dibujo en sí es decorativo.'],
+]
+
+export default function Cargando() {
+  const [saving, setSaving] = useState(false)
+  const [saved, setSaved] = useState(false)
+  const timer = useRef(null)
+
+  useEffect(() => () => clearTimeout(timer.current), [])
+
+  // Simula guardar: dos segundos cargando y después un "listo".
+  const save = () => {
+    setSaved(false)
+    setSaving(true)
+    timer.current = setTimeout(() => {
+      setSaving(false)
+      setSaved(true)
+    }, 2000)
+  }
+
+  return (
+    <>
+      <PageHeader
+        title="Cargando"
+        stamp={{ version: 'v1', name: 'cargando', file: 'src/ui/ (Spinner.jsx + spinner.css)', source: spinnerSource }}
+      >
+        Un ícono animado para cuando algo trabaja. Cuatro estilos, tres tamaños y un botón que lo trae incluido.
+      </PageHeader>
+
+      <Section n="01" title="Estilos" note="Los cuatro, en el mismo tamaño." layout="stack">
+        <Preview className="py-12">
+          <div className="grid w-full max-w-2xl grid-cols-2 gap-8 sm:grid-cols-4">
+            {variants.map(([variant, name, desc]) => (
+              <div key={variant} className="grid justify-items-center gap-3 text-center">
+                <div className="grid h-14 place-items-center">
+                  <Spinner variant={variant} label={name} />
+                </div>
+                <div>
+                  <p className="font-medium text-fg">{name}</p>
+                  <p className="text-[13px] text-muted">{desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </Preview>
+      </Section>
+
+      <Section n="02" title="Tamaños" layout="stack">
+        <Preview className="py-12">
+          <div className="flex flex-wrap items-end justify-center gap-x-14 gap-y-8">
+            {['sm', 'md', 'lg'].map((size) => (
+              <div key={size} className="grid justify-items-center gap-3">
+                <Spinner size={size} label={`Cargando, tamaño ${size}`} />
+                <span className="font-mono text-[12px] text-muted">{size}</span>
+              </div>
+            ))}
+          </div>
+        </Preview>
+      </Section>
+
+      <Section n="03" title="En un botón" note="Apretá y mirá: queda inactivo mientras carga." layout="stack">
+        <Preview className="flex-col gap-6 py-12">
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <Button loading={saving} onClick={save}>
+              {saving ? 'Guardando…' : 'Guardar cambios'}
+            </Button>
+            <Button variant="off" loading={saving} onClick={save}>
+              {saving ? 'Guardando…' : 'Guardar'}
+            </Button>
+            <Button variant="ghost" shape="circle" loading aria-label="Cargando">
+              {null}
+            </Button>
+          </div>
+          <p className="flex h-5 items-center gap-2 text-[14px] text-muted" aria-live="polite">
+            {saved && (
+              <>
+                <Check size={16} className="text-glow" aria-hidden="true" /> Listo, se guardó.
+              </>
+            )}
+          </p>
+        </Preview>
+      </Section>
+
+      <Section n="04" title="Con color" layout="stack">
+        <Preview className="py-12">
+          <div className="flex flex-wrap items-center justify-center gap-10">
+            <Spinner label="Cargando" />
+            <Spinner color="rgb(190 228 255)" label="Cargando" />
+            <Spinner variant="dots" color="rgb(86 212 160)" label="Cargando" />
+            <Spinner variant="pulse" color="rgb(236 98 108)" label="Cargando" />
+            <Spinner variant="bars" color="#fff" label="Cargando" />
+          </div>
+        </Preview>
+      </Section>
+
+      <Section n="05" title="Cómo se comporta" layout="stack">
+        <dl className="grid w-full max-w-2xl gap-x-8 gap-y-4 sm:grid-cols-[10rem_1fr]">
+          {behaviors.map(([term, text]) => (
+            <div key={term} className="contents">
+              <dt className="font-medium text-fg">{term}</dt>
+              <dd className="text-muted">{text}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
+    </>
+  )
+}

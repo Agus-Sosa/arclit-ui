@@ -1,0 +1,155 @@
+/* Cargando. Se carga desde src/index.css con @import, para que quede dentro de la misma capa de Tailwind. */
+@layer components {
+  .spinner {
+    --s: 1.75rem;
+    --spin: color-mix(in srgb, rgb(var(--glow)) 35%, rgb(190 228 255));
+    display: inline-grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: var(--s);
+    height: var(--s);
+    color: var(--spin);
+  }
+  .spinner[data-size="sm"] {
+    --s: 1.1rem;
+  }
+  .spinner[data-size="lg"] {
+    --s: 2.75rem;
+  }
+
+  /* Arco: un anillo apagado y, encima, un arco de luz que gira y se desvanece en la cola. */
+  .spinner[data-variant="arc"] {
+    --t: max(2px, calc(var(--s) * 0.11));
+    position: relative;
+    border-radius: 50%;
+    background: radial-gradient(farthest-side, transparent calc(100% - var(--t)), rgb(255 255 255 / 0.1) calc(100% - var(--t) + 1px));
+  }
+  .spinner[data-variant="arc"]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, transparent 0 8%, var(--spin) 92%, transparent 100%);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--t)), #000 calc(100% - var(--t) + 1px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - var(--t)), #000 calc(100% - var(--t) + 1px));
+    animation: spinner-turn 0.9s linear infinite;
+  }
+
+  /* Puntos: tres puntos que suben y se encienden uno después del otro. */
+  .spinner[data-variant="dots"] {
+    grid-auto-flow: column;
+    gap: calc(var(--s) * 0.14);
+    width: auto;
+    height: var(--s);
+  }
+  .spinner[data-variant="dots"] i {
+    width: calc(var(--s) * 0.2);
+    height: calc(var(--s) * 0.2);
+    border-radius: 50%;
+    background: currentColor;
+    animation: spinner-hop 1.1s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 0.14s);
+  }
+
+  /* Barras: cuatro barras que se estiran como un ecualizador. */
+  .spinner[data-variant="bars"] {
+    grid-auto-flow: column;
+    gap: calc(var(--s) * 0.1);
+    align-items: center;
+    width: auto;
+    height: var(--s);
+  }
+  .spinner[data-variant="bars"] i {
+    width: calc(var(--s) * 0.14);
+    height: 100%;
+    border-radius: 99px;
+    background: currentColor;
+    transform-origin: center;
+    animation: spinner-stretch 1s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 0.12s);
+  }
+
+  /* Pulso: un punto de luz del que sale un anillo que se expande. */
+  .spinner[data-variant="pulse"] {
+    position: relative;
+  }
+  .spinner[data-variant="pulse"]::before,
+  .spinner[data-variant="pulse"]::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+  }
+  .spinner[data-variant="pulse"]::before {
+    inset: 32%;
+    background: currentColor;
+    box-shadow: 0 0 calc(var(--s) * 0.4) currentColor;
+  }
+  .spinner[data-variant="pulse"]::after {
+    inset: 0;
+    border: 1.5px solid currentColor;
+    animation: spinner-ring 1.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+
+  @keyframes spinner-turn {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes spinner-hop {
+    0%,
+    70%,
+    100% {
+      opacity: 0.35;
+      transform: translateY(0);
+    }
+    35% {
+      opacity: 1;
+      transform: translateY(-45%);
+    }
+  }
+  @keyframes spinner-stretch {
+    0%,
+    100% {
+      opacity: 0.4;
+      transform: scaleY(0.3);
+    }
+    50% {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+  }
+  @keyframes spinner-ring {
+    from {
+      opacity: 0.9;
+      transform: scale(0.35);
+    }
+    to {
+      opacity: 0;
+      transform: scale(1);
+    }
+  }
+
+  /* Con "movimiento reducido" sigue avisando que algo trabaja, pero mucho más lento y sin desplazarse. */
+  @media (prefers-reduced-motion: reduce) {
+    .spinner[data-variant="arc"]::before {
+      animation-duration: 3s;
+    }
+    .spinner[data-variant="dots"] i,
+    .spinner[data-variant="bars"] i,
+    .spinner[data-variant="pulse"]::after {
+      animation-duration: 2.6s;
+    }
+    .spinner[data-variant="dots"] i {
+      animation-name: spinner-fade;
+    }
+    @keyframes spinner-fade {
+      0%,
+      100% {
+        opacity: 0.35;
+      }
+      50% {
+        opacity: 1;
+      }
+    }
+  }
+}
