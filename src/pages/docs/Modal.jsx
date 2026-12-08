@@ -52,7 +52,22 @@ export default function ModalPage() {
         en el diálogo nativo del navegador, que resuelve el foco y el teclado.
       </PageHeader>
 
-      <Section n="01" title="Probalo" note="Cerralo con Escape, con la cruz o con un clic afuera." layout="stack">
+      <Section n="01" title="Probalo" note="Cerralo con Escape, con la cruz o con un clic afuera." layout="stack"
+        code={`<Modal
+  open={open}
+  onClose={close}
+  size="sm"
+  icon={Save}
+  title="¿Guardar los cambios?"
+  description="Se aplican a todo el proyecto."
+  footer={
+    <>
+      <Button variant="off" onClick={close}>Cancelar</Button>
+      <Button onClick={close}>Guardar</Button>
+    </>
+  }
+/>`}
+      >
         <Preview className="flex-wrap gap-4 py-12">
           <Button onClick={() => setWhich('simple')}>Un aviso</Button>
           <Button variant="off" onClick={() => setWhich('form')}>
@@ -64,7 +79,18 @@ export default function ModalPage() {
         </Preview>
       </Section>
 
-      <Section n="02" title="Tonos" note="La luz cambia de color según de qué se trata." layout="stack">
+      <Section n="02" title="Tonos" note="La luz cambia de color según de qué se trata." layout="stack"
+        code={`<ConfirmModal
+  open={open}
+  onCancel={close}
+  onConfirm={borrar}
+  tone="danger"            // danger o success
+  icon={Trash2}
+  title="¿Borrar el proyecto?"
+  description="Se borran sus 42 archivos. No se puede deshacer."
+  confirmLabel="Borrar"
+/>`}
+      >
         <Preview className="flex-wrap gap-4 py-12">
           <Button variant="off" onClick={() => setWhich('danger')}>
             Peligro
@@ -75,7 +101,13 @@ export default function ModalPage() {
         </Preview>
       </Section>
 
-      <Section n="03" title="Obligatorio y con espera" note="Probá cerrarlos con Escape o con un clic afuera." layout="stack">
+      <Section n="03" title="Obligatorio y con espera" note="Probá cerrarlos con Escape o con un clic afuera." layout="stack"
+        code={`<Modal open={open} onClose={close} dismissible={false} title="Elegí cómo seguir" />
+// dismissible={false}: Escape y el fondo no lo cierran
+
+<ConfirmModal busy={busy} onConfirm={deleteSlowly} title="¿Vaciar la papelera?" />
+// busy: mientras trabaja, no se puede cerrar`}
+      >
         <Preview className="flex-wrap gap-4 py-12">
           <Button variant="off" onClick={() => setWhich('required')}>
             Obligatorio
@@ -86,7 +118,10 @@ export default function ModalPage() {
         </Preview>
       </Section>
 
-      <Section n="04" title="Tamaños" layout="stack">
+      <Section n="04" title="Tamaños" layout="stack"
+        code={`<Modal size="sm" title="Tamaño chico" />   // 24 rem
+<Modal size="lg" title="Tamaño grande" />   // 40 rem`}
+      >
         <Preview className="flex-wrap gap-4 py-12">
           <Button variant="off" onClick={() => setWhich('sm')}>
             Chico

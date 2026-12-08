@@ -4,24 +4,68 @@
   "version": "0.0.0",
   "type": "module",
   "description": "Componentes de interfaz para React donde la luz marca lo que importa.",
+  "main": "./dist-lib/arclit.js",
+  "module": "./dist-lib/arclit.js",
+  "exports": {
+    ".": {
+      "import": "./dist-lib/arclit.js",
+      "default": "./dist-lib/arclit.js"
+    },
+    "./nav": {
+      "import": "./dist-lib/nav.js",
+      "default": "./dist-lib/nav.js"
+    },
+    "./styles.css": "./dist-lib/styles.css",
+    "./fonts.css": "./dist-lib/fonts.css",
+    "./page.css": "./dist-lib/page.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist-lib"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:lib": "vite build -c vite.lib.config.js"
   },
-  "dependencies": {
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18",
+    "lucide-react": ">=0.400.0",
+    "react-router-dom": ">=6",
+    "@fontsource-variable/syne": "*",
+    "@fontsource-variable/schibsted-grotesk": "*",
+    "@fontsource-variable/martian-mono": "*"
+  },
+  "peerDependenciesMeta": {
+    "react-router-dom": {
+      "optional": true
+    },
+    "@fontsource-variable/syne": {
+      "optional": true
+    },
+    "@fontsource-variable/schibsted-grotesk": {
+      "optional": true
+    },
+    "@fontsource-variable/martian-mono": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
     "@fontsource-variable/martian-mono": "^5.3.0",
     "@fontsource-variable/schibsted-grotesk": "^5.3.0",
     "@fontsource-variable/syne": "^5.3.0",
     "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.0",
     "lucide-react": "^1.87.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.7",
-    "tailwindcss": "^4.3.5"
-  },
-  "devDependencies": {
-    "@vitejs/plugin-react": "^6.3.0",
+    "tailwindcss": "^4.3.5",
     "vite": "^8.4.0"
   }
 }

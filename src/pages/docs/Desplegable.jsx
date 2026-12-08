@@ -38,7 +38,16 @@ export default function Desplegable() {
         Un botón que abre una lista de opciones. Una sola luz recorre la lista y se queda donde estás.
       </PageHeader>
 
-      <Section n="01" title="Probalo" note="Con el mouse o con las flechas del teclado." layout="stack">
+      <Section n="01" title="Probalo" note="Con el mouse o con las flechas del teclado." layout="stack"
+        code={`const items = [
+  { id: 'edit', label: 'Editar', icon: Pencil, onSelect: pick },
+  { id: 'export', label: 'Exportar', icon: Download, disabled: true },
+  { separator: true },
+  { id: 'delete', label: 'Eliminar', icon: Trash2, onSelect: pick },
+]
+
+<Menu label="Acciones" items={items} />`}
+      >
         <Preview className="min-h-80 items-start pt-12">
           <div className="flex flex-col items-center gap-24">
             <Menu label="Acciones" items={items} />
@@ -49,7 +58,9 @@ export default function Desplegable() {
         </Preview>
       </Section>
 
-      <Section n="02" title="Alineado al borde derecho" layout="stack">
+      <Section n="02" title="Alineado al borde derecho" layout="stack"
+        code={`<Menu label="Más" items={items} align="end" />`}
+      >
         <Preview className="min-h-72 items-start justify-end pt-12">
           <Menu label="Más" items={items} align="end" />
         </Preview>

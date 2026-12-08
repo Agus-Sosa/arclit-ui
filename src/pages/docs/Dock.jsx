@@ -29,7 +29,11 @@ export default function Dock() {
         arriba y se esconde hacia abajo.
       </PageHeader>
 
-      <Section n="01" title="Probalo" note="Scrolleá adentro del recuadro y pasá el mouse por el dock." layout="stack">
+      <Section n="01" title="Probalo" note="Scrolleá adentro del recuadro y pasá el mouse por el dock." layout="stack"
+        code={`<Dock placement="inline" scrollRef={scrollRef} label="Dock de ejemplo" />
+// placement: "fixed" (por defecto) o "inline"
+// Es parte de este sitio: todavía no está en el paquete.`}
+      >
         {/* Un recuadro con su propio scroll: el dock va "inline", anclado abajo del recuadro y no de la pantalla. */}
         <div className="arc-ring relative h-[26rem] overflow-hidden rounded-2xl border border-white/10 bg-black">
           <div ref={scrollRef} className="h-full overflow-y-auto px-6 py-6">

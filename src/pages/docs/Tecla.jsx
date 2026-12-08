@@ -24,7 +24,11 @@ export default function Tecla() {
         Muestra un atajo de teclado como una tecla de verdad.
       </PageHeader>
 
-      <Section n="01" title="Una tecla y un atajo" layout="stack">
+      <Section n="01" title="Una tecla y un atajo" layout="stack"
+        code={`<Kbd>Esc</Kbd>
+<Kbd keys={['Ctrl', 'K']} />
+<Kbd keys={['Ctrl', 'Shift', 'P']} />`}
+      >
         <Preview className="py-10">
           <div className="flex flex-wrap items-center justify-center gap-8">
             <Kbd>Esc</Kbd>
@@ -35,7 +39,9 @@ export default function Tecla() {
         </Preview>
       </Section>
 
-      <Section n="02" title="Dentro de un texto" layout="stack">
+      <Section n="02" title="Dentro de un texto" layout="stack"
+        code={`<p>Para cerrar cualquier panel, apretá <Kbd>Esc</Kbd>.</p>`}
+      >
         <Preview className="py-10">
           <p className="m-0 max-w-md text-center leading-8 text-muted">
             Para cerrar cualquier panel, apretá <Kbd>Esc</Kbd>. Para buscar, usá <Kbd keys={['Ctrl', 'K']} />.

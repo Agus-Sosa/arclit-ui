@@ -42,7 +42,9 @@ export default function Progreso() {
         Una barra que se llena con luz. La punta del tramo lleno brilla.
       </PageHeader>
 
-      <Section n="01" title="Con valor" note="Probá las tres acciones." layout="stack">
+      <Section n="01" title="Con valor" note="Probá las tres acciones." layout="stack"
+        code={`<Progress label="Subiendo archivos" value={value} showValue />`}
+      >
         <Preview className="flex-col gap-6 py-12">
           <div className="w-full max-w-md">
             <Progress label="Subiendo archivos" value={value} showValue />
@@ -67,7 +69,9 @@ export default function Progreso() {
         </Preview>
       </Section>
 
-      <Section n="02" title="Indeterminado" layout="stack">
+      <Section n="02" title="Indeterminado" layout="stack"
+        code={`<Progress label="Buscando…" />   // sin value: indeterminado`}
+      >
         <Preview className="py-12">
           <div className="w-full max-w-md">
             <Progress label="Buscando…" />
@@ -75,7 +79,10 @@ export default function Progreso() {
         </Preview>
       </Section>
 
-      <Section n="03" title="Tamaños" layout="stack">
+      <Section n="03" title="Tamaños" layout="stack"
+        code={`<Progress label="Mediano" value={70} />
+<Progress label="Chico" value={70} size="sm" />`}
+      >
         <Preview className="flex-col gap-8 py-12">
           <div className="w-full max-w-md">
             <Progress label="Mediano" value={70} />

@@ -26,7 +26,10 @@ export default function Isla() {
         agranda cuando pasás el mouse.
       </PageHeader>
 
-      <Section n="01" title="Abierta" layout="stack">
+      <Section n="01" title="Abierta" layout="stack"
+        code={`<Island />   // va una vez, en la raíz de la app (App.jsx)
+// Es parte de este sitio: todavía no está en el paquete.`}
+      >
         <Preview className="py-12">
           <IslandPreview />
         </Preview>

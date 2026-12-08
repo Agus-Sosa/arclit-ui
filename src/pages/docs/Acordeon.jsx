@@ -10,7 +10,7 @@ const faq = [
   {
     id: 'instalar',
     title: '¿Cómo se instala un componente?',
-    content: 'La idea es un comando que copia el componente a tu proyecto, y el código pasa a ser tuyo. Todavía no está publicado: el comando es de ejemplo.',
+    content: 'Se instala el paquete (pnpm add arclit) y se importan los componentes. Todavía no está publicado: el comando es de ejemplo.',
   },
   {
     id: 'luz',
@@ -43,7 +43,14 @@ export default function Acordeon() {
         izquierda.
       </PageHeader>
 
-      <Section n="01" title="Uno a la vez" note="Probalo con el mouse y con las flechas." layout="stack">
+      <Section n="01" title="Uno a la vez" note="Probalo con el mouse y con las flechas." layout="stack"
+        code={`const faq = [
+  { id: 'luz', title: '¿Qué significa la luz?', content: 'Que algo está activo o es importante.' },
+  // …
+]
+
+<Accordion items={faq} defaultOpen={['luz']} />`}
+      >
         <Preview className="py-10">
           <div className="w-full max-w-xl">
             <Accordion items={faq} defaultOpen={['luz']} />
@@ -51,7 +58,9 @@ export default function Acordeon() {
         </Preview>
       </Section>
 
-      <Section n="02" title="Varios abiertos" layout="stack">
+      <Section n="02" title="Varios abiertos" layout="stack"
+        code={`<Accordion items={faq} type="multiple" defaultOpen={['instalar', 'color']} />`}
+      >
         <Preview className="py-10">
           <div className="w-full max-w-xl">
             <Accordion items={faq} type="multiple" defaultOpen={['instalar', 'color']} />

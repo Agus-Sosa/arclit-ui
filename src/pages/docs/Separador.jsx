@@ -24,7 +24,12 @@ export default function Separador() {
         Una línea fina que divide dos partes de una pantalla. Se desvanece en las puntas.
       </PageHeader>
 
-      <Section n="01" title="Horizontal" layout="stack">
+      <Section n="01" title="Horizontal" layout="stack"
+        code={`<Divider />
+<Divider lit />
+<Divider>o</Divider>
+<Divider lit>Más opciones</Divider>`}
+      >
         <Preview className="py-10">
           <div className="grid w-full max-w-md gap-8">
             <Divider />
@@ -35,7 +40,10 @@ export default function Separador() {
         </Preview>
       </Section>
 
-      <Section n="02" title="Vertical" layout="stack">
+      <Section n="02" title="Vertical" layout="stack"
+        code={`<Divider orientation="vertical" />
+<Divider orientation="vertical" lit />`}
+      >
         <Preview className="py-10">
           <div className="flex h-24 items-center gap-8 text-sm text-muted">
             <span>Inicio</span>

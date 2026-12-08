@@ -4,10 +4,10 @@ import { Button } from './Button.jsx'
 
 // El comando es de ejemplo: todavía no hay nada publicado con ese nombre.
 const managers = [
-  { id: 'pnpm', cmd: 'pnpm dlx arclit@latest add button' },
-  { id: 'npm', cmd: 'npx arclit@latest add button' },
-  { id: 'yarn', cmd: 'yarn dlx arclit@latest add button' },
-  { id: 'bun', cmd: 'bunx --bun arclit@latest add button' },
+  { id: 'pnpm', cmd: 'pnpm add arclit' },
+  { id: 'npm', cmd: 'npm install arclit' },
+  { id: 'yarn', cmd: 'yarn add arclit' },
+  { id: 'bun', cmd: 'bun add arclit' },
 ]
 
 /** Caja con el comando de instalación, con pestañas por gestor de paquetes y botón de copiar. */

@@ -25,7 +25,20 @@ export default function Tarjeta() {
         El contenedor base del sistema. Si es interactiva, la luz sube desde abajo al tocarla.
       </PageHeader>
 
-      <Section n="01" title="Base" layout="stack">
+      <Section n="01" title="Base" layout="stack"
+        code={`<Card>
+  <CardHeader
+    title="Plan del equipo"
+    description="Hasta diez personas, con todos los componentes."
+    action={<Badge tone="lit">Activo</Badge>}
+  />
+  <p>Se renueva el 1 de enero.</p>
+  <CardFooter>
+    <Button size="sm">Administrar</Button>
+    <Button size="sm" variant="ghost">Ver historial</Button>
+  </CardFooter>
+</Card>`}
+      >
         <Preview className="py-10">
           <Card className="w-full max-w-sm">
             <CardHeader
@@ -44,7 +57,11 @@ export default function Tarjeta() {
         </Preview>
       </Section>
 
-      <Section n="02" title="Interactiva" note="Pasá el mouse o llegá con Tab." layout="stack">
+      <Section n="02" title="Interactiva" note="Pasá el mouse o llegá con Tab." layout="stack"
+        code={`<Card as="a" href="#/componentes/boton" interactive>
+  <CardHeader title="Botón" description="Tres variantes, tres formas y siete estados." />
+</Card>`}
+      >
         <Preview className="py-10">
           <Card as="a" href="#/componentes/boton" interactive className="w-full max-w-sm">
             <CardHeader title="Botón" description="Tres variantes, tres formas y siete estados." />
@@ -53,7 +70,11 @@ export default function Tarjeta() {
         </Preview>
       </Section>
 
-      <Section n="03" title="Encendida" layout="stack">
+      <Section n="03" title="Encendida" layout="stack"
+        code={`<Card tone="lit">
+  <CardHeader title="Todo en orden" description="La luz ya está arriba." />
+</Card>`}
+      >
         <Preview className="py-10">
           <Card tone="lit" className="w-full max-w-sm">
             <CardHeader title="Todo en orden" description="La luz ya está arriba: es lo importante de la pantalla." />
@@ -61,7 +82,14 @@ export default function Tarjeta() {
         </Preview>
       </Section>
 
-      <Section n="04" title="Con imagen" note="La imagen es public/ejemplos/tarjeta.png. Mirá cómo cambia el fundido." layout="stack">
+      <Section n="04" title="Con imagen" note="La imagen es public/ejemplos/tarjeta.png. Mirá cómo cambia el fundido." layout="stack"
+        code={`<Card as="a" href="#/componentes/boton" interactive>
+  <CardMedia src="/ejemplos/tarjeta.png" alt="Una luz violeta" fade="soft">   // o fade="none"
+    <Badge tone="lit" dot>Nuevo</Badge>
+  </CardMedia>
+  <CardHeader title="Fundido suave" description="fade soft" />
+</Card>`}
+      >
         <Preview className="py-10">
           <div className="grid w-full max-w-3xl gap-6 sm:grid-cols-2">
             {[
@@ -81,7 +109,18 @@ export default function Tarjeta() {
         </Preview>
       </Section>
 
-      <Section n="05" title="Con imagen y acciones" note="Imagen, título, descripción y botones." layout="stack">
+      <Section n="05" title="Con imagen y acciones" note="Imagen, título, descripción y botones." layout="stack"
+        code={`<Card>
+  <CardMedia src="/ejemplos/tarjeta.png" alt="Una luz violeta" fade="none">
+    <Badge tone="lit" dot>Nuevo</Badge>
+  </CardMedia>
+  <CardHeader title="Ya está la versión 2" description="Componentes nuevos y una isla más rápida." />
+  <CardFooter>
+    <Button size="sm">Ver las novedades</Button>
+    <Button size="sm" variant="ghost">Más tarde</Button>
+  </CardFooter>
+</Card>`}
+      >
         <Preview className="py-10">
           <Card className="w-full max-w-sm">
             <CardMedia src="/ejemplos/tarjeta.png" alt="Una luz violeta que sube desde abajo, con un arco fino de luz" fade="none">

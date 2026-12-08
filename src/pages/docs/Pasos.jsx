@@ -35,7 +35,15 @@ export default function Pasos() {
         El avance de un proceso largo. La luz viaja por el hilo hasta el paso donde estás.
       </PageHeader>
 
-      <Section n="01" title="Avanzá y volvé" note="Tocá un paso hecho para volver a él." layout="stack">
+      <Section n="01" title="Avanzá y volvé" note="Tocá un paso hecho para volver a él." layout="stack"
+        code={`const steps = [
+  { label: 'Cuenta', description: 'Tu correo' },
+  { label: 'Local', description: 'Nombre y dirección' },
+  { label: 'Listo' },
+]
+
+<Stepper steps={steps} current={current} onStepClick={setCurrent} label="Alta del local" />`}
+      >
         <Preview className="flex-col gap-8 py-12">
           <div className="w-full max-w-2xl">
             <Stepper steps={steps} current={current} onStepClick={setCurrent} label="Alta del local" />

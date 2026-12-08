@@ -28,7 +28,9 @@ export default function Paginacion() {
         Para moverse entre las páginas de una lista larga. La página donde estás es la encendida.
       </PageHeader>
 
-      <Section n="01" title="Muchas páginas" note="Con 20 páginas, los huecos se resumen." layout="stack">
+      <Section n="01" title="Muchas páginas" note="Con 20 páginas, los huecos se resumen." layout="stack"
+        code={`<Pagination page={page} pageCount={20} onChange={setPage} />`}
+      >
         <Preview className="flex-col gap-5 py-12">
           <Pagination page={page} pageCount={20} onChange={setPage} />
           <p className="font-mono text-xs text-muted" aria-live="polite">
@@ -37,7 +39,9 @@ export default function Paginacion() {
         </Preview>
       </Section>
 
-      <Section n="02" title="Pocas páginas" layout="stack">
+      <Section n="02" title="Pocas páginas" layout="stack"
+        code={`<Pagination page={short} pageCount={4} onChange={setShort} label="Paginación corta" />`}
+      >
         <Preview className="py-12">
           <Pagination page={short} pageCount={4} onChange={setShort} label="Paginación corta" />
         </Preview>

@@ -9,8 +9,8 @@ export default function Hero() {
         Componentes donde la luz marca lo importante.
       </h1>
       <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-        Botones, campos y una barra de navegación en forma de isla. Se instalan con un comando y el código
-        queda en tu proyecto.
+        Componentes de interfaz para React: botones, campos, barras de navegación y más. Se instalan como un
+        paquete y se personalizan con props, estilos o una variable de CSS.
       </p>
       <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
         <Button as={Link} to="/componentes/instalacion">

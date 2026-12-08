@@ -26,7 +26,13 @@ export default function TooltipPage() {
         teclado.
       </PageHeader>
 
-      <Section n="01" title="Los cuatro lados" note="Pasá el mouse o llegá con Tab." layout="stack">
+      <Section n="01" title="Los cuatro lados" note="Pasá el mouse o llegá con Tab." layout="stack"
+        code={`<Tooltip label="Arriba" side="top">   // top, bottom, left o right
+  <Button variant="off" shape="circle" aria-label="Arriba">
+    <ArrowUp size={20} aria-hidden="true" />
+  </Button>
+</Tooltip>`}
+      >
         <Preview className="py-20">
           <div className="flex flex-wrap items-center justify-center gap-10">
             <Tooltip label="Arriba" side="top">
@@ -53,7 +59,11 @@ export default function TooltipPage() {
         </Preview>
       </Section>
 
-      <Section n="02" title="Sobre un botón con texto" layout="stack">
+      <Section n="02" title="Sobre un botón con texto" layout="stack"
+        code={`<Tooltip label="Copia el comando al portapapeles">
+  <Button>Copiar</Button>
+</Tooltip>`}
+      >
         <Preview className="py-20">
           <Tooltip label="Copia el comando al portapapeles">
             <Button>

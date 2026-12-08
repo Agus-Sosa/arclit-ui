@@ -35,7 +35,29 @@ export default function BarraLateral() {
         abajo hay lugar para el usuario.
       </PageHeader>
 
-      <Section n="01" title="Abierta y colapsada" note="La de la derecha empieza colapsada: pasale el mouse por encima." layout="stack">
+      <Section n="01" title="Abierta y colapsada" note="La de la derecha empieza colapsada: pasale el mouse por encima." layout="stack"
+        code={`const groups = [
+  {
+    items: [
+      { id: 'tablero', label: 'Tablero', icon: LayoutDashboard },
+      { id: 'tareas', label: 'Tareas', icon: ClipboardCheck, badge: 3 },
+    ],
+  },
+]
+
+<Sidebar
+  label="Menú principal"
+  mark={mark}
+  brand={brand}
+  groups={groups}
+  value={active}
+  onChange={setActive}
+  collapsible={false}      // siempre abierta
+  footer={<SidebarUser name="Agustín Sosa" role="Administrador" />}
+/>
+
+<Sidebar … expandOnHover />   // colapsada: se abre al pasar el mouse`}
+      >
         <Preview className="items-start gap-10 py-10">
           <div className="h-[42rem]">
             <Sidebar

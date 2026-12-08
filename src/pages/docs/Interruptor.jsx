@@ -27,7 +27,11 @@ export default function Interruptor() {
         Enciende o apaga una opción. Cuando está encendido, la luz sube por la pista.
       </PageHeader>
 
-      <Section n="01" title="Estados" layout="stack">
+      <Section n="01" title="Estados" layout="stack"
+        code={`<Switch>Apagado al empezar</Switch>
+<Switch defaultChecked>Encendido al empezar</Switch>
+<Switch disabled>Deshabilitado</Switch>`}
+      >
         <Preview className="py-10">
           <div className="flex flex-col gap-5">
             <Switch>Apagado al empezar</Switch>
@@ -40,7 +44,10 @@ export default function Interruptor() {
         </Preview>
       </Section>
 
-      <Section n="02" title="Tamaños" layout="stack">
+      <Section n="02" title="Tamaños" layout="stack"
+        code={`<Switch defaultChecked aria-label="Tamaño mediano" />
+<Switch defaultChecked size="sm" aria-label="Tamaño chico" />`}
+      >
         <Preview className="py-10">
           <div className="flex items-center gap-8">
             <Switch defaultChecked aria-label="Tamaño mediano" />
@@ -49,7 +56,9 @@ export default function Interruptor() {
         </Preview>
       </Section>
 
-      <Section n="03" title="Controlado" note="Quien lo usa guarda el estado." layout="stack">
+      <Section n="03" title="Controlado" note="Quien lo usa guarda el estado." layout="stack"
+        code={`<Switch checked={wifi} onChange={setWifi}>Conexión Wi-Fi</Switch>`}
+      >
         <Preview className="py-10">
           <div className="flex flex-col items-center gap-4">
             <Switch checked={wifi} onChange={setWifi}>

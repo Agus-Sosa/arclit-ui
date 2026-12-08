@@ -39,7 +39,9 @@ export default function AvatarPage() {
         Un círculo con el arco de luz para representar a una persona. La luz de la esquina dice si está en línea.
       </PageHeader>
 
-      <Section n="01" title="Tamaños" layout="stack">
+      <Section n="01" title="Tamaños" layout="stack"
+        code={`<Avatar name="Ana Pérez" size="lg" />   // xs, sm, md, lg o xl`}
+      >
         <Preview className="py-10">
           <div className="flex flex-wrap items-end justify-center gap-6">
             {['xs', 'sm', 'md', 'lg', 'xl'].map((size) => (
@@ -52,7 +54,10 @@ export default function AvatarPage() {
         </Preview>
       </Section>
 
-      <Section n="02" title="Con imagen y con iniciales" layout="stack">
+      <Section n="02" title="Con imagen y con iniciales" layout="stack"
+        code={`<Avatar name="Ana Pérez" src={photo} size="lg" />   // con imagen
+<Avatar name="Luis Gómez" size="lg" />              // con iniciales`}
+      >
         <Preview className="py-10">
           <div className="flex flex-wrap items-center justify-center gap-8">
             <div className="flex flex-col items-center gap-3">
@@ -71,7 +76,9 @@ export default function AvatarPage() {
         </Preview>
       </Section>
 
-      <Section n="03" title="Estado" layout="stack">
+      <Section n="03" title="Estado" layout="stack"
+        code={`<Avatar name="Ana Pérez" size="lg" status="online" />   // online, away u offline`}
+      >
         <Preview className="py-10">
           <div className="flex flex-wrap items-center justify-center gap-8">
             {[
@@ -88,7 +95,10 @@ export default function AvatarPage() {
         </Preview>
       </Section>
 
-      <Section n="04" title="Grupo" note="Pasá el mouse por un círculo." layout="stack">
+      <Section n="04" title="Grupo" note="Pasá el mouse por un círculo." layout="stack"
+        code={`<AvatarGroup people={team} max={4} label="Equipo" />
+<AvatarGroup people={team.slice(0, 3)} size="sm" label="Equipo chico" />`}
+      >
         <Preview className="flex-col gap-8 py-10">
           <AvatarGroup people={team} max={4} label="Equipo" />
           <AvatarGroup people={team.slice(0, 3)} size="sm" label="Equipo chico" />

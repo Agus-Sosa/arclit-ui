@@ -35,7 +35,18 @@ export default function Panel() {
         Una ventana que entra desde un costado y ocupa todo el alto. Se apoya en el diálogo nativo del navegador.
       </PageHeader>
 
-      <Section n="01" title="Probalo" note="Cerralo con Escape, con la cruz o con un clic afuera." layout="stack">
+      <Section n="01" title="Probalo" note="Cerralo con Escape, con la cruz o con un clic afuera." layout="stack"
+        code={`<Drawer
+  open={open}
+  onClose={close}
+  side="right"             // o "left"
+  title="Filtros"
+  description="Elegí qué querés ver en la lista."
+  footer={<Button onClick={close}>Aplicar</Button>}
+>
+  …el contenido…
+</Drawer>`}
+      >
         <Preview className="gap-4 py-12">
           <Button onClick={() => setSide('right')}>Abrir a la derecha</Button>
           <Button variant="off" onClick={() => setSide('left')}>
@@ -44,7 +55,11 @@ export default function Panel() {
         </Preview>
       </Section>
 
-      <Section n="02" title="Con un menú adentro" note="Una barra lateral dentro de un panel sin marco." layout="stack">
+      <Section n="02" title="Con un menú adentro" note="Una barra lateral dentro de un panel sin marco." layout="stack"
+        code={`<Drawer open={menu} onClose={() => setMenu(false)} side="left" size="nav" bare title="Menú principal">
+  <Sidebar embedded label="Menú principal" groups={groups} value={item} onChange={setItem} />
+</Drawer>`}
+      >
         <Preview className="gap-4 py-12">
           <Button variant="off" onClick={() => setMenu(true)}>
             Abrir el menú

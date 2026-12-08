@@ -50,7 +50,9 @@ export default function Cargando() {
         Un ícono animado para cuando algo trabaja. Cuatro estilos, tres tamaños y un botón que lo trae incluido.
       </PageHeader>
 
-      <Section n="01" title="Estilos" note="Los cuatro, en el mismo tamaño." layout="stack">
+      <Section n="01" title="Estilos" note="Los cuatro, en el mismo tamaño." layout="stack"
+        code={`<Spinner variant="arc" label="Cargando" />   // arc, dots, bars o pulse`}
+      >
         <Preview className="py-12">
           <div className="grid w-full max-w-2xl grid-cols-2 gap-8 sm:grid-cols-4">
             {variants.map(([variant, name, desc]) => (
@@ -68,7 +70,9 @@ export default function Cargando() {
         </Preview>
       </Section>
 
-      <Section n="02" title="Tamaños" layout="stack">
+      <Section n="02" title="Tamaños" layout="stack"
+        code={`<Spinner size="lg" label="Cargando" />   // sm, md o lg`}
+      >
         <Preview className="py-12">
           <div className="flex flex-wrap items-end justify-center gap-x-14 gap-y-8">
             {['sm', 'md', 'lg'].map((size) => (
@@ -81,7 +85,12 @@ export default function Cargando() {
         </Preview>
       </Section>
 
-      <Section n="03" title="En un botón" note="Apretá y mirá: queda inactivo mientras carga." layout="stack">
+      <Section n="03" title="En un botón" note="Apretá y mirá: queda inactivo mientras carga." layout="stack"
+        code={`<Button loading={saving} onClick={save}>
+  {saving ? 'Guardando…' : 'Guardar cambios'}
+</Button>
+<Button variant="ghost" shape="circle" loading aria-label="Cargando" />`}
+      >
         <Preview className="flex-col gap-6 py-12">
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Button loading={saving} onClick={save}>
@@ -104,7 +113,10 @@ export default function Cargando() {
         </Preview>
       </Section>
 
-      <Section n="04" title="Con color" layout="stack">
+      <Section n="04" title="Con color" layout="stack"
+        code={`<Spinner color="rgb(190 228 255)" label="Cargando" />
+<Spinner variant="dots" color="rgb(86 212 160)" label="Cargando" />`}
+      >
         <Preview className="py-12">
           <div className="flex flex-wrap items-center justify-center gap-10">
             <Spinner label="Cargando" />

@@ -24,7 +24,11 @@ export default function Insignia() {
         Una etiqueta chica para un estado, una categoría o un contador. Solo la encendida lleva luz.
       </PageHeader>
 
-      <Section n="01" title="Tonos" layout="stack">
+      <Section n="01" title="Tonos" layout="stack"
+        code={`<Badge>Borrador</Badge>
+<Badge tone="lit">Publicado</Badge>
+<Badge tone="outline">Archivado</Badge>`}
+      >
         <Preview className="py-10">
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Badge>Borrador</Badge>
@@ -34,7 +38,11 @@ export default function Insignia() {
         </Preview>
       </Section>
 
-      <Section n="02" title="Con punto de luz" layout="stack">
+      <Section n="02" title="Con punto de luz" layout="stack"
+        code={`<Badge dot>Sin conexión</Badge>
+<Badge tone="lit" dot>En línea</Badge>
+<Badge tone="lit" dot pulse>En vivo</Badge>`}
+      >
         <Preview className="py-10">
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Badge dot>Sin conexión</Badge>
@@ -48,7 +56,10 @@ export default function Insignia() {
         </Preview>
       </Section>
 
-      <Section n="03" title="Tamaños" layout="stack">
+      <Section n="03" title="Tamaños" layout="stack"
+        code={`<Badge tone="lit">Chica</Badge>
+<Badge tone="lit" size="md">Mediana</Badge>`}
+      >
         <Preview className="py-10">
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Badge tone="lit">Chica</Badge>
@@ -59,7 +70,13 @@ export default function Insignia() {
         </Preview>
       </Section>
 
-      <Section n="04" title="En una esquina" note="Un contador sobre otro elemento." layout="stack">
+      <Section n="04" title="En una esquina" note="Un contador sobre otro elemento." layout="stack"
+        code={`<BadgeAnchor badge={<Badge tone="lit">3</Badge>}>
+  <Button shape="circle" aria-label="Avisos, 3 sin leer">
+    <Bell size={22} aria-hidden="true" />
+  </Button>
+</BadgeAnchor>`}
+      >
         <Preview className="py-10">
           <div className="flex flex-wrap items-center justify-center gap-10">
             <BadgeAnchor badge={<Badge tone="lit">3</Badge>}>

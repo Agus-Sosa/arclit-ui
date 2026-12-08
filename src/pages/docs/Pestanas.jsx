@@ -49,7 +49,18 @@ export default function Pestanas() {
         navegar, sin plegar ni desplegar nada.
       </PageHeader>
 
-      <Section n="01" title="Con su panel" note="Elegí una pestaña, o usá las flechas del teclado." layout="stack">
+      <Section n="01" title="Con su panel" note="Elegí una pestaña, o usá las flechas del teclado." layout="stack"
+        code={`const items = [
+  { id: 'resumen', label: 'Resumen' },
+  { id: 'detalle', label: 'Detalle' },
+]
+
+<Tabs items={items} value={value} onChange={setValue} label="Ejemplo" idPrefix="demo" />
+
+<div role="tabpanel" id={panelId('demo', value)} aria-labelledby={tabId('demo', value)}>
+  {content[value]}
+</div>`}
+      >
         <Preview className="flex-col gap-6 py-12">
           <Tabs items={demo} value={value} onChange={setValue} label="Ejemplo de pestañas" idPrefix="demo" />
           <div
@@ -64,7 +75,9 @@ export default function Pestanas() {
         </Preview>
       </Section>
 
-      <Section n="02" title="Muchas pestañas" note="Con más distancia, se ve mejor el viaje de la luz." layout="stack">
+      <Section n="02" title="Muchas pestañas" note="Con más distancia, se ve mejor el viaje de la luz." layout="stack"
+        code={`<Tabs items={many} value={place} onChange={setPlace} label="Muchas pestañas" />`}
+      >
         <Preview className="py-12">
           <div className="max-w-full overflow-x-auto p-1">
             <Tabs items={many} value={place} onChange={setPlace} label="Ejemplo con muchas pestañas" />
@@ -72,7 +85,9 @@ export default function Pestanas() {
         </Preview>
       </Section>
 
-      <Section n="03" title="Tamaños" layout="stack">
+      <Section n="03" title="Tamaños" layout="stack"
+        code={`<Tabs items={items} value={small} onChange={setSmall} label="Tamaño chico" size="sm" />`}
+      >
         <Preview className="flex-col gap-6 py-12">
           <Tabs
             items={[{ id: 'a', label: 'Día' }, { id: 'b', label: 'Semana' }, { id: 'c', label: 'Mes' }]}
@@ -85,7 +100,9 @@ export default function Pestanas() {
         </Preview>
       </Section>
 
-      <Section n="04" title="Con línea" note="Para ir dentro de otra superficie, como la isla." layout="stack">
+      <Section n="04" title="Con línea" note="Para ir dentro de otra superficie, como la isla." layout="stack"
+        code={`<Tabs items={items} value={line} onChange={setLine} label="Con línea" size="sm" variant="line" />`}
+      >
         <Preview className="flex-col gap-6 py-12">
           <div className="w-full max-w-md">
             <Tabs

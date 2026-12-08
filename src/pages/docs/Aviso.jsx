@@ -29,7 +29,25 @@ export default function Aviso() {
         marca el tiempo que le queda.
       </PageHeader>
 
-      <Section n="01" title="Probalo" note="Los avisos aparecen abajo a la derecha." layout="stack">
+      <Section n="01" title="Probalo" note="Los avisos aparecen abajo a la derecha." layout="stack"
+        code={`const { toast } = useToast()   // dentro de <ToastProvider>
+
+toast({ title: 'Copiado al portapapeles' })
+
+toast({
+  title: 'Cambios guardados',
+  description: 'Se aplicaron a todo el proyecto.',
+})
+
+toast({
+  title: 'Se borró el componente',
+  action: { label: 'Deshacer', onClick: deshacer },
+  duration: 8000,
+})
+
+toast({ title: 'Listo, todo salió bien', tone: 'lit' })
+toast({ title: 'Se queda hasta que lo cierres', duration: 0 })`}
+      >
         <Preview className="flex-wrap gap-4 py-12">
           <Button onClick={() => toast({ title: 'Copiado al portapapeles' })}>Aviso simple</Button>
           <Button

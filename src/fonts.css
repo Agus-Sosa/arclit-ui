@@ -1,0 +1,5 @@
+/* Tipografías de Arclit (opcional). Si no las cargás, los componentes usan las del sistema.
+   Como paquete: instalá @fontsource-variable/syne, schibsted-grotesk y martian-mono, y importá 'arclit/fonts.css'. */
+@import "@fontsource-variable/syne";
+@import "@fontsource-variable/schibsted-grotesk";
+@import "@fontsource-variable/martian-mono";

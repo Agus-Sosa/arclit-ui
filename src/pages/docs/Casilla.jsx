@@ -31,7 +31,12 @@ export default function Casilla() {
         Marca una opción. Al marcarla se enciende por dentro y la tilde se traza con luz.
       </PageHeader>
 
-      <Section n="01" title="Estados" layout="stack">
+      <Section n="01" title="Estados" layout="stack"
+        code={`<Checkbox>Sin marcar</Checkbox>
+<Checkbox defaultChecked>Marcada</Checkbox>
+<Checkbox indeterminate>Indeterminada</Checkbox>
+<Checkbox disabled>Deshabilitada</Checkbox>`}
+      >
         <Preview className="py-10">
           <div className="flex flex-col gap-5">
             <Checkbox>Sin marcar</Checkbox>
@@ -45,7 +50,16 @@ export default function Casilla() {
         </Preview>
       </Section>
 
-      <Section n="02" title="Una casilla que resume a otras" note="La de arriba queda indeterminada si hay algunas." layout="stack">
+      <Section n="02" title="Una casilla que resume a otras" note="La de arriba queda indeterminada si hay algunas." layout="stack"
+        code={`<Checkbox
+  checked={all}
+  indeterminate={some && !all}
+  onChange={(value) => setItems({ a: value, b: value, c: value })}
+>
+  Todas las notificaciones
+</Checkbox>
+<Checkbox checked={items.a} onChange={set('a')}>Por correo</Checkbox>`}
+      >
         <Preview className="py-10">
           <div className="flex flex-col gap-4">
             <Checkbox checked={all} indeterminate={some && !all} onChange={(value) => setItems({ a: value, b: value, c: value })}>

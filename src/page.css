@@ -1,0 +1,21 @@
+/* Estilos de la página entera (fondo con luz, tipografía, scroll). Son opcionales para quien use Arclit
+   como paquete: se importan con 'arclit/page.css'. */
+/* La barra de scroll reserva siempre su lugar. Sin esto, al abrir un modal o un panel (que bloquean el scroll
+   de la página) la barra desaparece, la página gana esos píxeles de ancho y todo se corre hacia un costado. */
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  /* Luz desde abajo: el resplandor sube desde el borde inferior de la pantalla y queda fijo mientras se
+     scrollea, igual que la luz de los botones y los campos. */
+  background-image: radial-gradient(ellipse 85% 42% at 50% 108%, rgb(var(--glow) / 0.3), transparent 72%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}

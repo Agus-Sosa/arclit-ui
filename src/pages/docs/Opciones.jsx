@@ -33,7 +33,14 @@ export default function Opciones() {
         Un grupo donde se elige una sola. La elegida se enciende y un punto de luz crece adentro.
       </PageHeader>
 
-      <Section n="01" title="Con descripción" note="Usá las flechas del teclado." layout="stack">
+      <Section n="01" title="Con descripción" note="Usá las flechas del teclado." layout="stack"
+        code={`const plans = [
+  { value: 'libre', label: 'Libre', description: 'Para probar. Un proyecto.' },
+  // …
+]
+
+<RadioGroup label="¿Qué plan querés?" options={plans} value={plan} onChange={setPlan} />`}
+      >
         <Preview className="py-10">
           <div className="w-full max-w-sm">
             <RadioGroup label="¿Qué plan querés?" options={plans} value={plan} onChange={setPlan} />
@@ -44,7 +51,17 @@ export default function Opciones() {
         </Preview>
       </Section>
 
-      <Section n="02" title="En horizontal" layout="stack">
+      <Section n="02" title="En horizontal" layout="stack"
+        code={`<RadioGroup
+  label="Orden"
+  orientation="horizontal"
+  defaultValue="fecha"
+  options={[
+    { value: 'fecha', label: 'Fecha' },
+    { value: 'nombre', label: 'Nombre' },
+  ]}
+/>`}
+      >
         <Preview className="py-10">
           <RadioGroup
             label="Orden"
@@ -59,7 +76,16 @@ export default function Opciones() {
         </Preview>
       </Section>
 
-      <Section n="03" title="Con una opción deshabilitada" layout="stack">
+      <Section n="03" title="Con una opción deshabilitada" layout="stack"
+        code={`<RadioGroup
+  label="Entrega"
+  defaultValue="retiro"
+  options={[
+    { value: 'retiro', label: 'Retiro en el local' },
+    { value: 'envio', label: 'Envío a domicilio', disabled: true },
+  ]}
+/>`}
+      >
         <Preview className="py-10">
           <RadioGroup
             label="Entrega"

@@ -33,7 +33,14 @@ export default function Migas() {
         encendido.
       </PageHeader>
 
-      <Section n="01" title="Recorrelo" note="Bajá un nivel o tocá un eslabón para volver." layout="stack">
+      <Section n="01" title="Recorrelo" note="Bajá un nivel o tocá un eslabón para volver." layout="stack"
+        code={`const items = [
+  { label: 'Inicio', onClick: () => setDepth(1) },
+  { label: 'Componentes', onClick: () => setDepth(2) },
+]
+
+<Breadcrumbs items={items} label="Ruta de ejemplo" maxItems={6} />`}
+      >
         <Preview className="flex-col gap-8 py-12">
           <Breadcrumbs items={items} label="Ruta de ejemplo" maxItems={6} />
           <div className="flex gap-3">
@@ -47,7 +54,9 @@ export default function Migas() {
         </Preview>
       </Section>
 
-      <Section n="02" title="Un camino largo" note="Con un máximo de 4, se recorta en el medio." layout="stack">
+      <Section n="02" title="Un camino largo" note="Con un máximo de 4, se recorta en el medio." layout="stack"
+        code={`<Breadcrumbs items={items} label="Ruta larga" maxItems={4} />   // recorta en el medio`}
+      >
         <Preview className="py-12">
           <div className="max-w-full overflow-x-auto p-1">
             <Breadcrumbs items={steps.map((label) => ({ label, onClick: () => {} }))} label="Ruta larga de ejemplo" maxItems={4} />

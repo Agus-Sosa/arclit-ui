@@ -118,7 +118,19 @@ export default function BarraSuperior() {
         desliza cuando cambiás de una a otra.
       </PageHeader>
 
-      <Section n="01" title="Con enlaces y acciones" note="Elegí una página: la luz viaja hasta ella." layout="stack">
+      <Section n="01" title="Con enlaces y acciones" note="Elegí una página: la luz viaja hasta ella." layout="stack"
+        code={`<Navbar
+  label="Barra superior"
+  brand={brand}
+  items={[
+    { id: 'inicio', label: 'Inicio' },
+    { id: 'precios', label: 'Precios' },
+  ]}
+  value={value}
+  onChange={setValue}
+  actions={<Button size="sm">Empezar</Button>}
+/>`}
+      >
         <Preview className="py-12">
           <div className="w-full max-w-3xl">
             <Navbar
@@ -137,7 +149,20 @@ export default function BarraSuperior() {
         </Preview>
       </Section>
 
-      <Section n="02" title="Con menús desplegables" note="Pasá el mouse por Componentes o Recursos, o usá el teclado." layout="stack">
+      <Section n="02" title="Con menús desplegables" note="Pasá el mouse por Componentes o Recursos, o usá el teclado." layout="stack"
+        code={`const items = [
+  { id: 'inicio', label: 'Inicio' },
+  {
+    id: 'componentes',
+    label: 'Componentes',
+    children: [
+      { id: 'boton', label: 'Botón', desc: 'Circular, píldora y cuadrado', icon: MousePointerClick },
+    ],
+  },
+]
+
+<Navbar label="Barra con desplegables" brand={brand} items={items} value={value} onChange={setValue} />`}
+      >
         {/* Alta a propósito: el panel abierto cuelga debajo de la barra y tiene que entrar en la caja. */}
         <Preview className="min-h-[26rem] items-start py-10 max-lg:min-h-[38rem]">
           <div className="w-full max-w-3xl">
@@ -157,7 +182,17 @@ export default function BarraSuperior() {
         </Preview>
       </Section>
 
-      <Section n="03" title="Con cuenta" note="Elegí el estado arriba, o probalo vos: Registrarse entra y el avatar permite salir." layout="stack">
+      <Section n="03" title="Con cuenta" note="Elegí el estado arriba, o probalo vos: Registrarse entra y el avatar permite salir." layout="stack"
+        code={`<Navbar
+  label="Barra con cuenta"
+  brand={brand}
+  items={items}
+  value={value}
+  onChange={setValue}
+  actions={<NavbarAccount user={user} onSignIn={signIn} onSignUp={signIn} items={menu} />}
+  menuActions={!user && <SignInButtons onSignIn={signIn} onSignUp={signIn} />}
+/>`}
+      >
         <div className="flex justify-center gap-3 sm:justify-start">
           <Button variant="off" size="xs" selected={!user} onClick={() => setUser(null)}>
             Sin sesión
@@ -182,7 +217,10 @@ export default function BarraSuperior() {
         </Preview>
       </Section>
 
-      <Section n="04" title="Angosta" note="Mismo componente, en un ancho chico: los enlaces pasan a un menú." layout="stack">
+      <Section n="04" title="Angosta" note="Mismo componente, en un ancho chico: los enlaces pasan a un menú." layout="stack"
+        code={`// el mismo Navbar: en un ancho menor a 44 rem, los enlaces pasan a un menú
+<Navbar label="Barra angosta" brand={brand} items={items} value={value} onChange={setValue} />`}
+      >
         {/* Alta a propósito: el menú abierto cuelga debajo de la barra y tiene que entrar en la caja. */}
         <Preview className="min-h-[26rem] items-start py-10">
           <div className="w-full max-w-sm">

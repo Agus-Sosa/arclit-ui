@@ -23,7 +23,9 @@ export default function AreaDeTexto() {
         Un campo de varias líneas, con la misma caja del Campo.
       </PageHeader>
 
-      <Section n="01" title="Con contador" note="Escribí hasta acercarte al máximo." layout="stack">
+      <Section n="01" title="Con contador" note="Escribí hasta acercarte al máximo." layout="stack"
+        code={`<Textarea label="Comentario" placeholder="Contanos qué te pareció…" maxLength={120} />`}
+      >
         <Preview className="py-10">
           <div className="w-full max-w-md">
             <Textarea label="Comentario" placeholder="Contanos qué te pareció…" maxLength={120} />
@@ -31,7 +33,9 @@ export default function AreaDeTexto() {
         </Preview>
       </Section>
 
-      <Section n="02" title="Que crece sola" layout="stack">
+      <Section n="02" title="Que crece sola" layout="stack"
+        code={`<Textarea label="Notas" rows={2} autoGrow placeholder="Escribí varias líneas…" />`}
+      >
         <Preview className="py-10">
           <div className="w-full max-w-md">
             <Textarea label="Notas" rows={2} autoGrow placeholder="Escribí varias líneas y mirá cómo se estira…" />

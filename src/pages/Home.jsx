@@ -103,15 +103,15 @@ export default function Home() {
         <div>
           <h2 className="font-display text-2xl font-bold tracking-tight">Un valor cambia toda la luz</h2>
           <p className="mt-3 text-muted">
-            El código del componente se copia a tu proyecto. El color sale de una variable: la cambiás en un
+            Instalás el paquete y importás los componentes. El color sale de una variable: la cambiás en un
             lugar y todos los botones, campos y bordes se tiñen distinto.
           </p>
         </div>
         <pre className="overflow-x-auto rounded-2xl border border-white/10 bg-black/40 p-5 font-mono text-[13px] leading-7 text-fg">
           <code>
-            <span className="text-muted"># 1. copiás el componente</span>
+            <span className="text-muted"># 1. instalás el paquete</span>
             {'\n'}
-            <span className="text-muted select-none">$ </span>pnpm dlx arclit@latest add button
+            <span className="text-muted select-none">$ </span>pnpm add arclit
             {'\n\n'}
             <span className="text-muted"># 2. en tu index.css, elegís el color de la luz</span>
             {'\n'}

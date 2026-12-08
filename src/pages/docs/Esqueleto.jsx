@@ -26,7 +26,19 @@ export default function Esqueleto() {
         Un bloque que ocupa el lugar de lo que todavía carga, con una luz suave que lo recorre.
       </PageHeader>
 
-      <Section n="01" title="Cargando y cargado" note="Alterná entre los dos estados." layout="stack">
+      <Section n="01" title="Cargando y cargado" note="Alterná entre los dos estados." layout="stack"
+        code={`<Card aria-busy={loading}>
+  {loading ? (
+    <>
+      <SkeletonAvatar />
+      <Skeleton width="55%" height="0.95rem" />
+      <SkeletonText lines={3} />
+    </>
+  ) : (
+    <Contenido />
+  )}
+</Card>`}
+      >
         <Preview className="flex-col gap-6 py-10">
           <Card className="w-full max-w-sm" aria-busy={loading}>
             {loading ? (
@@ -58,7 +70,11 @@ export default function Esqueleto() {
         </Preview>
       </Section>
 
-      <Section n="02" title="Formas" layout="stack">
+      <Section n="02" title="Formas" layout="stack"
+        code={`<Skeleton height="8rem" />
+<Skeleton width="3rem" height="3rem" rounded="full" />
+<Skeleton width="40%" height="0.9rem" />`}
+      >
         <Preview className="py-10">
           <div className="grid w-full max-w-sm gap-4">
             <Skeleton height="8rem" />

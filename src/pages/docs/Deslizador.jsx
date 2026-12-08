@@ -27,7 +27,9 @@ export default function Deslizador() {
         Elige un número arrastrando una perilla. La pista se enciende hasta donde está.
       </PageHeader>
 
-      <Section n="01" title="Básico" note="Arrastralo, o usá las flechas del teclado." layout="stack">
+      <Section n="01" title="Básico" note="Arrastralo, o usá las flechas del teclado." layout="stack"
+        code={`<Slider label="Volumen" defaultValue={60} format={(v) => \`\${v}%\`} />`}
+      >
         <Preview className="py-12">
           <div className="w-full max-w-sm">
             <Slider label="Volumen" defaultValue={60} format={(v) => `${v}%`} />
@@ -35,7 +37,9 @@ export default function Deslizador() {
         </Preview>
       </Section>
 
-      <Section n="02" title="Con pasos" layout="stack">
+      <Section n="02" title="Con pasos" layout="stack"
+        code={`<Slider label="Propina" min={0} max={30} step={5} defaultValue={15} />`}
+      >
         <Preview className="py-12">
           <div className="w-full max-w-sm">
             <Slider label="Propina" min={0} max={30} step={5} defaultValue={15} format={(v) => `${v}%`} />
@@ -43,7 +47,9 @@ export default function Deslizador() {
         </Preview>
       </Section>
 
-      <Section n="03" title="Controlado" layout="stack">
+      <Section n="03" title="Controlado" layout="stack"
+        code={`<Slider label="Temperatura" min={16} max={30} value={temp} onChange={setTemp} />`}
+      >
         <Preview className="py-12">
           <div className="grid w-full max-w-sm gap-4">
             <Slider label="Temperatura" min={16} max={30} value={temp} onChange={setTemp} format={(v) => `${v} °C`} />
@@ -54,7 +60,9 @@ export default function Deslizador() {
         </Preview>
       </Section>
 
-      <Section n="04" title="Deshabilitado" layout="stack">
+      <Section n="04" title="Deshabilitado" layout="stack"
+        code={`<Slider label="Brillo" defaultValue={40} disabled />`}
+      >
         <Preview className="py-12">
           <div className="w-full max-w-sm">
             <Slider label="Brillo" defaultValue={40} disabled />

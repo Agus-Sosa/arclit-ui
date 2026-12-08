@@ -23,7 +23,8 @@ Cada componente tiene su página en el sitio de documentación, con todas sus fo
 
 ## Cómo está pensado
 
-- **Un componente es un paquete chico:** un archivo `.jsx` y su `.css`. Se copian al proyecto y son tuyos, no hay una dependencia opaca.
+- **Un paquete que se importa:** `import { Button } from 'arclit'`, con los estilos en `arclit/styles.css`. Cada componente es un archivo `.jsx` y su `.css`, sin dependencias ocultas.
+- **Se personaliza de tres formas:** props (`variant`, `size`, `shape`), `style` y `className`, y variables de CSS como `--glow`.
 - **Temas con variables de CSS:** la luz (`--glow`), las bases, el relleno y el arco salen de unas pocas variables en `src/index.css`.
 - **Accesibilidad primero:** donde existe un elemento nativo, se usa (`<dialog>`, `<input type="checkbox">`, `<fieldset>`). El teclado, el foco y los lectores de pantalla funcionan solos; lo que se dibuja es la luz.
 - **Movimiento respetuoso:** todas las animaciones se apagan con `prefers-reduced-motion`.
@@ -41,8 +42,9 @@ pnpm dev
 Se abre el sitio de documentación en `http://localhost:5173`. Otros comandos:
 
 ```bash
-pnpm build     # genera la versión de producción en dist/
-pnpm preview   # sirve esa versión para probarla
+pnpm build       # genera la versión de producción del sitio en dist/
+pnpm preview     # sirve esa versión para probarla
+pnpm build:lib   # genera el paquete en dist-lib/
 ```
 
 ## Estructura
@@ -70,9 +72,9 @@ React 19 · Tailwind CSS 4 · Vite · react-router · lucide-react.
 
 Todavía no existe nada de esto:
 
-- Instalar un componente con un comando (`add`), en lugar de copiarlo a mano.
-- **Estado de cada componente:** saber si el que copiaste sigue igual al original, o si lo modificaste, comparando el hash.
-- **Restaurar** un componente a su versión original, o volver a una versión anterior.
+- Publicar el paquete en npm.
+- Que todos los componentes acepten `style`, `className` y el resto de los atributos del elemento.
+- **Sacar un componente a tu proyecto** para modificarlo a fondo, y saber si lo tocaste o volver al original, comparando el hash (con Sigil, mi sistema de versiones).
 - Tema claro.
 
 ## Licencia

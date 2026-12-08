@@ -47,7 +47,20 @@ export default function Tabla() {
         elegida.
       </PageHeader>
 
-      <Section n="01" title="Ordenable" note="Tocá los títulos de las columnas." layout="stack">
+      <Section n="01" title="Ordenable" note="Tocá los títulos de las columnas." layout="stack"
+        code={`const columns = [
+  { key: 'name', label: 'Producto', sortable: true },
+  { key: 'price', label: 'Precio', sortable: true, align: 'right' },
+]
+
+<Table
+  label="Productos"
+  caption="Productos del local, con su stock y su precio"
+  columns={columns}
+  rows={products}
+  defaultSort={{ key: 'name', dir: 'asc' }}
+/>`}
+      >
         <Preview className="py-10">
           <div className="w-full max-w-2xl">
             <Table label="Productos" caption="Productos del local, con su stock y su precio" columns={columns} rows={products} defaultSort={{ key: 'name', dir: 'asc' }} />
@@ -55,7 +68,16 @@ export default function Tabla() {
         </Preview>
       </Section>
 
-      <Section n="02" title="Con selección" note={`${selected.size} elegida${selected.size === 1 ? '' : 's'}`} layout="stack">
+      <Section n="02" title="Con selección" note={`${selected.size} elegida${selected.size === 1 ? '' : 's'}`} layout="stack"
+        code={`<Table
+  label="Productos para elegir"
+  columns={columns}
+  rows={products}
+  selectable
+  selected={selected}
+  onSelectedChange={setSelected}
+/>`}
+      >
         <Preview className="py-10">
           <div className="w-full max-w-2xl">
             <Table label="Productos para elegir" columns={columns} rows={products} selectable selected={selected} onSelectedChange={setSelected} />
@@ -63,7 +85,14 @@ export default function Tabla() {
         </Preview>
       </Section>
 
-      <Section n="03" title="Vacía" layout="stack">
+      <Section n="03" title="Vacía" layout="stack"
+        code={`<Table
+  label="Sin productos"
+  columns={columns}
+  rows={[]}
+  empty="Todavía no cargaste ningún producto."
+/>`}
+      >
         <Preview className="py-10">
           <div className="w-full max-w-2xl">
             <Table label="Sin productos" columns={columns} rows={[]} empty="Todavía no cargaste ningún producto." />

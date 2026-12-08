@@ -1,0 +1,5 @@
+/* Entrada del paquete: Tailwind solo mira los componentes (no las páginas de la documentación). */
+@import "tailwindcss" source(none);
+@source "./ui";
+@source "./nav";
+@import "./arclit.css";

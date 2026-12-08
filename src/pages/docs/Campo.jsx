@@ -9,7 +9,10 @@ export default function Campo() {
         Primer borrador. Al enfocarlo, el borde se enciende y la luz de abajo sube, sin recuadro nuevo.
       </PageHeader>
 
-      <Section n="01" title="Texto" note="Hacé clic o usá Tab para enfocar." layout="stack">
+      <Section n="01" title="Texto" note="Hacé clic o usá Tab para enfocar." layout="stack"
+        code={`<Field label="Cliente" placeholder="Mesa o nombre" />
+<Field label="Con valor" defaultValue="Mesa 4" />`}
+      >
         <Preview>
           <div className="grid w-full max-w-xl gap-6 sm:grid-cols-2">
             <Field label="Cliente" placeholder="Mesa o nombre" />
@@ -18,7 +21,9 @@ export default function Campo() {
         </Preview>
       </Section>
 
-      <Section n="02" title="Numérico" note="Abre el teclado numérico en el celular." layout="stack">
+      <Section n="02" title="Numérico" note="Abre el teclado numérico en el celular." layout="stack"
+        code={`<Field label="Importe" placeholder="$ 0" inputMode="numeric" />`}
+      >
         <Preview>
           <div className="w-full max-w-xs">
             <Field label="Importe" placeholder="$ 0" inputMode="numeric" />

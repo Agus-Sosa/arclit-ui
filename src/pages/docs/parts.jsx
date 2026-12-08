@@ -1,5 +1,7 @@
 // Piezas compartidas por las páginas de documentación.
-import { Stamp } from '../../ui.jsx'
+import { useState } from 'react'
+import { Check, Copy } from 'lucide-react'
+import { Button, Stamp } from '../../ui.jsx'
 
 const slugify = (text) =>
   text
@@ -28,11 +30,48 @@ export function PageHeader({ title, stamp, children }) {
 }
 
 /**
+ * Fragmento de código con botón de copiar. `attached` lo pega debajo de una demostración (sin borde propio).
+ * `code` es el texto tal cual, sin colores.
+ */
+export function CodeBlock({ code, attached = false, className = '' }) {
+  const [copied, setCopied] = useState(false)
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(code)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 1600)
+    } catch {
+      // Sin permiso de portapapeles: no hacemos nada.
+    }
+  }
+  return (
+    <div className={`relative ${className}`}>
+      <pre
+        className={`overflow-x-auto p-5 pr-16 font-mono text-[13px] leading-7 text-fg ${
+          attached ? 'border-t border-white/10 bg-[#0c1014]' : 'rounded-2xl border border-white/10 bg-black/40'
+        }`}
+      >
+        <code>{code}</code>
+      </pre>
+      <div className="absolute top-3 right-3">
+        <Button variant="off" shape="square" size="xs" onClick={copy} aria-label="Copiar código">
+          {copied ? <Check size={16} /> : <Copy size={16} />}
+        </Button>
+      </div>
+      <p className="sr-only" role="status">
+        {copied ? 'Código copiado' : ''}
+      </p>
+    </div>
+  )
+}
+
+/**
  * Sección de la documentación.
  * - layout="cells" (por defecto): sus hijos son <Cell> y se acomodan en una grilla pareja.
  * - layout="stack": contenido libre, uno debajo del otro (usalo con <Preview>).
+ * - code: fragmento de código que se muestra debajo, con botón de copiar.
  */
-export function Section({ n, title, note, layout = 'cells', children }) {
+export function Section({ n, title, note, layout = 'cells', code, children }) {
   return (
     <section id={slugify(title)} className="scroll-mt-28 py-8">
       <header className="mb-6 flex items-baseline gap-4 border-b border-line pb-3">
@@ -46,6 +85,7 @@ export function Section({ n, title, note, layout = 'cells', children }) {
       ) : (
         <div className="flex flex-col gap-5">{children}</div>
       )}
+      {code && <CodeBlock code={code} className="mt-5" />}
     </section>
   )
 }
@@ -57,6 +97,19 @@ export function Preview({ className = '', children }) {
       className={`arc-ring flex min-h-36 items-center justify-center rounded-2xl border border-white/10 bg-black p-8 ${className}`}
     >
       {children}
+    </div>
+  )
+}
+
+/**
+ * Demostración con su código, como en la documentación de MUI: el resultado arriba y, pegado debajo, el
+ * código que lo produce. `code` es el texto tal cual (sin colores).
+ */
+export function Demo({ code, className = '', children }) {
+  return (
+    <div className="arc-ring w-full overflow-hidden rounded-2xl border border-white/10 bg-black">
+      <div className={`flex min-h-36 items-center justify-center p-8 ${className}`}>{children}</div>
+      <CodeBlock code={code} attached />
     </div>
   )
 }

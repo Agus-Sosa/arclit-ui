@@ -28,7 +28,15 @@ export default function Alerta() {
         Un mensaje que vive dentro de la página, junto a lo que explica. La encendida lleva la luz.
       </PageHeader>
 
-      <Section n="01" title="Tonos" layout="stack">
+      <Section n="01" title="Tonos" layout="stack"
+        code={`<Alert title="Tu plan se renueva el 1 de enero">
+  Podés cambiarlo o cancelarlo desde los ajustes.
+</Alert>
+
+<Alert tone="lit" title="Listo, tu proyecto está publicado">
+  Ya se puede ver desde la dirección que elegiste.
+</Alert>`}
+      >
         <Preview className="py-10">
           <div className="grid w-full max-w-xl gap-4">
             <Alert title="Tu plan se renueva el 1 de enero">Podés cambiarlo o cancelarlo cuando quieras desde los ajustes.</Alert>
@@ -39,7 +47,16 @@ export default function Alerta() {
         </Preview>
       </Section>
 
-      <Section n="02" title="Con una acción" layout="stack">
+      <Section n="02" title="Con una acción" layout="stack"
+        code={`<Alert
+  tone="lit"
+  urgent
+  title="No se pudo guardar el borrador"
+  action={{ label: 'Reintentar', onClick: reintentar }}
+>
+  Revisá tu conexión y probá de nuevo.
+</Alert>`}
+      >
         <Preview className="py-10">
           <div className="w-full max-w-xl">
             <Alert title="No se pudo guardar el borrador" tone="lit" urgent action={{ label: 'Reintentar', onClick: () => {} }}>
@@ -49,7 +66,11 @@ export default function Alerta() {
         </Preview>
       </Section>
 
-      <Section n="03" title="Que se cierra" note="Cerrala y volvela a traer." layout="stack">
+      <Section n="03" title="Que se cierra" note="Cerrala y volvela a traer." layout="stack"
+        code={`<Alert title="Hay una versión nueva" onDismiss={() => setVisible(false)}>
+  Recargá la página para usarla.
+</Alert>`}
+      >
         <Preview className="min-h-48 flex-col gap-5 py-10">
           <div className="w-full max-w-xl">
             {visible ? (
