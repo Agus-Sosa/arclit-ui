@@ -29,9 +29,55 @@ export function PageHeader({ title, stamp, children }) {
   )
 }
 
+// Colores del código: la familia del violeta de Arclit (etiquetas en el lila de la marca, el resto en tonos
+// cercanos) y el texto en el color normal. Todos superan 6:1 de contraste sobre el fondo del bloque.
+const TOKEN_COLORS = {
+  comment: 'text-muted',
+  string: 'text-[#DDD6FE]',
+  tag: 'text-glow',
+  keyword: 'text-[#9D8DF1]',
+  number: 'text-[#D8B4FE]',
+  prop: 'text-[#A78BFA]',
+}
+const TOKEN_TYPES = ['comment', 'string', 'tag', 'keyword', 'number', 'prop']
+
+// Un solo patrón con un grupo por tipo, en este orden: comentario, texto entre comillas, etiqueta, palabra clave,
+// número, nombre de propiedad (lo que va antes de "=" o de ":").
+const TOKEN = new RegExp(
+  [
+    /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)/, // comentario
+    /("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`)/, // texto entre comillas
+    /(<\/?[A-Za-z][\w.]*|<>|<\/>|\/>)/, // etiqueta
+    /\b(const|let|import|from|export|default|return|function|new|true|false|null|undefined)\b/, // palabra clave
+    /(\b\d+(?:\.\d+)?\b)/, // número
+    /([A-Za-z_][\w-]*)(?==|:(?!\/))/, // propiedad
+  ]
+    .map((re) => re.source)
+    .join('|'),
+  'g',
+)
+
+/** Parte el código en pedazos de texto y pedazos coloreados. No cambia el texto, solo lo envuelve. */
+export function highlight(code) {
+  const out = []
+  let last = 0
+  for (const m of code.matchAll(TOKEN)) {
+    if (m.index > last) out.push(code.slice(last, m.index))
+    const type = TOKEN_TYPES[m.findIndex((g, i) => i > 0 && g !== undefined) - 1]
+    out.push(
+      <span key={m.index} className={TOKEN_COLORS[type]}>
+        {m[0]}
+      </span>,
+    )
+    last = m.index + m[0].length
+  }
+  if (last < code.length) out.push(code.slice(last))
+  return out
+}
+
 /**
  * Fragmento de código con botón de copiar. `attached` lo pega debajo de una demostración (sin borde propio).
- * `code` es el texto tal cual, sin colores.
+ * `code` es el texto tal cual: los colores los pone `highlight`.
  */
 export function CodeBlock({ code, attached = false, className = '' }) {
   const [copied, setCopied] = useState(false)
@@ -51,7 +97,7 @@ export function CodeBlock({ code, attached = false, className = '' }) {
           attached ? 'border-t border-white/10 bg-[#0c1014]' : 'rounded-2xl border border-white/10 bg-black/40'
         }`}
       >
-        <code>{code}</code>
+        <code>{highlight(code)}</code>
       </pre>
       <div className="absolute top-3 right-3">
         <Button variant="off" shape="square" size="xs" onClick={copy} aria-label="Copiar código">

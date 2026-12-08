@@ -1,14 +1,10 @@
 import { X } from 'lucide-react'
 import { Button, InstallCommand } from '../../ui.jsx'
-import { Demo, PageHeader, Preview, Section } from './parts.jsx'
+import { CodeBlock, Demo, PageHeader, Preview, Section } from './parts.jsx'
 
-// Bloque de código simple (sin resultado): el texto va tal cual, sin colores.
+// Bloque de código sin resultado (con colores y botón de copiar).
 function Code({ children }) {
-  return (
-    <pre className="w-full overflow-x-auto rounded-2xl border border-white/10 bg-black/40 p-5 font-mono text-[13px] leading-7 text-fg">
-      <code>{children}</code>
-    </pre>
-  )
+  return <CodeBlock code={children} />
 }
 
 const mono = 'font-mono text-sm text-fg'
