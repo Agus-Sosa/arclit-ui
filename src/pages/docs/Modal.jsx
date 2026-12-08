@@ -15,7 +15,7 @@ const behaviors = [
   ['Cerrar', 'Con la cruz, con Escape, con un clic en el fondo o con los botones de abajo. Todo llama a `onClose`: quien lo usa decide qué hacer.'],
   ['Obligatorio', 'Con dismissible={false} no hay cruz, y Escape o un clic en el fondo no lo cierran: solo sacuden la ventana para avisar que hay que elegir. Se cierra únicamente desde los botones de abajo.'],
   ['Con espera', 'ConfirmModal tiene una propiedad busy: mientras es verdadera, los botones se apagan, el principal muestra que está trabajando y el modal no se puede cerrar.'],
-  ['Foco', 'Al abrir, el foco queda atrapado adentro y el resto de la página no responde. Al cerrar, vuelve al botón que lo abrió. Esto lo hace el <dialog> nativo del navegador.'],
+  ['Foco', 'Al abrir, el foco queda atrapado adentro y el resto de la página no responde. Al cerrar, vuelve al botón que lo abrió. Esto lo hace el <dialog> nativo del navegador. El foco cae en el primer elemento (la cruz); en una confirmación cae en "Cancelar", la opción más segura, y en cualquier modal podés elegirlo con `data-autofocus`.'],
   ['Scroll', 'Si el contenido es largo, se desplaza solo el cuerpo: la cabecera y los botones quedan a la vista, y el borde se desvanece del lado donde hay contenido escondido.'],
   ['Pantalla angosta', 'Por debajo de 32 rem de ancho, la ventana ocupa todo el ancho y sube desde el borde de abajo, como una hoja, con los botones repartidos a lo ancho.'],
   ['Tamaños', 'size="sm", "md" (por defecto) o "lg".'],

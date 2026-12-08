@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { ChevronRight, ChevronsLeft, ChevronsRight, X } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 import { Avatar } from '../../ui/Avatar.jsx'
@@ -19,7 +19,8 @@ import { Avatar } from '../../ui/Avatar.jsx'
  *                                  `defaultCollapsed` dice con cuál arranca
  * - collapsible: false esconde el botón de colapsar
  * - expandOnHover: sin botón. Queda colapsada y se abre sola, por encima del contenido, cuando pasás el mouse o
- *              la enfocás con el teclado; al salir, vuelve a colapsarse. Reserva el ancho de la colapsada, así
+ *              la enfocás con el teclado; al salir, vuelve a colapsarse. En una pantalla táctil, un toque la abre
+ *              (sin elegir ningún ítem) y un toque afuera la cierra. Reserva el ancho de la colapsada, así
  *              la página no se mueve. Ignora `collapsed` y `defaultCollapsed`.
  * - footer:    lo que va abajo, por ejemplo un <SidebarUser />
  * - onClose:   si se pasa, el botón del encabezado cierra (una cruz) en vez de colapsar: sirve cuando la barra va
@@ -53,6 +54,18 @@ export function Sidebar({
   const [hovered, setHovered] = useState(false)
   const [focused, setFocused] = useState(false)
   const collapsed = expandOnHover ? !(hovered || focused) : controlled ? collapsedProp : inner
+  const barRef = useRef(null)
+  const tapOpened = useRef(false) // el toque que está en curso la abrió: no tiene que elegir el ítem tocado
+
+  // Un toque afuera la cierra (con el mouse lo hace el pointerleave; el toque no tiene "salir").
+  useEffect(() => {
+    if (!expandOnHover || !hovered) return undefined
+    const onDown = (e) => {
+      if (e.pointerType === 'touch' && barRef.current && !barRef.current.contains(e.target)) setHovered(false)
+    }
+    document.addEventListener('pointerdown', onDown)
+    return () => document.removeEventListener('pointerdown', onDown)
+  }, [expandOnHover, hovered])
 
   const setCollapsed = (next) => {
     if (!controlled) setInner(next)
@@ -92,7 +105,22 @@ export function Sidebar({
   const hoverProps = expandOnHover
     ? {
         onPointerEnter: (e) => e.pointerType === 'mouse' && setHovered(true),
-        onPointerLeave: () => setHovered(false),
+        // Con un toque, el pointerleave llega apenas levantás el dedo: solo el mouse cierra al salir.
+        onPointerLeave: (e) => e.pointerType === 'mouse' && setHovered(false),
+        onPointerDownCapture: (e) => {
+          tapOpened.current = false
+          if (e.pointerType === 'touch' && collapsed) {
+            tapOpened.current = true
+            setHovered(true)
+          }
+        },
+        // El primer toque solo la abre: no elige el ítem que quedó debajo del dedo.
+        onClickCapture: (e) => {
+          if (!tapOpened.current) return
+          tapOpened.current = false
+          e.preventDefault()
+          e.stopPropagation()
+        },
         // Solo el foco del teclado la abre: un clic con el mouse deja el foco adentro pero no debe mantenerla abierta.
         onFocus: (e) => e.target.matches(':focus-visible') && setFocused(true),
         onBlur: (e) => !e.currentTarget.contains(e.relatedTarget) && setFocused(false),
@@ -101,6 +129,7 @@ export function Sidebar({
 
   const bar = (
     <div
+      ref={barRef}
       data-collapsed={collapsed}
       data-embedded={embedded || undefined}
       data-hover={expandOnHover || undefined}

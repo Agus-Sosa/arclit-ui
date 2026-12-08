@@ -27,6 +27,9 @@ const NUDGE_MS = 450
  * hoja que sube desde el borde inferior. Si el contenido es largo, se desplaza solo el cuerpo (con un
  * desvanecido arriba y abajo) y la cabecera y los botones quedan a la vista.
  *
+ * Foco al abrir: cae en el primer elemento (la cruz de cerrar). Para llevarlo a otro, ponele `data-autofocus` al
+ * elemento que lo debe recibir; ConfirmModal lo hace con "Cancelar", la opción más segura.
+ *
  * Mientras está abierto, la barra de scroll de la página conserva su lugar para que nada se corra.
  */
 export function Modal({
@@ -56,7 +59,11 @@ export function Modal({
     if (!dialog) return undefined
 
     if (open) {
-      if (!dialog.open) dialog.showModal()
+      if (!dialog.open) {
+        dialog.showModal()
+        // El navegador enfoca el primer elemento (la cruz). Si algo adentro lleva data-autofocus, el foco va ahí.
+        dialog.querySelector('[data-autofocus]')?.focus()
+      }
       const frame = requestAnimationFrame(() => setShown(true))
       const previous = document.documentElement.style.overflow
       document.documentElement.style.overflow = 'hidden'
@@ -198,7 +205,7 @@ export function ConfirmModal({
       description={description}
       footer={
         <>
-          <Button variant="off" onClick={onCancel} disabled={busy}>
+          <Button variant="off" onClick={onCancel} disabled={busy} data-autofocus>
             {cancelLabel}
           </Button>
           <Button onClick={onConfirm} disabled={busy} aria-busy={busy || undefined}>
