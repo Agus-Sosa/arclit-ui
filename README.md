@@ -6,6 +6,10 @@ Todo está apagado y oscuro, salvo lo que está activo, elegido o importante. Ah
 
 > Estado: en desarrollo. Todavía no está publicado en npm y no hay una versión estable.
 
+## Vista general
+
+![Todos los componentes de Arclit, en la página de resumen](docs/capturas/resumen-completo.png)
+
 ## Qué tiene
 
 | Grupo | Componentes |
@@ -53,6 +57,10 @@ src/
 public/
   ejemplos/    imágenes de ejemplo
 ```
+
+## Cómo se hizo
+
+El diseño y la dirección son de Agustín Sosa: la idea de la luz, el estilo del arco, qué componentes hacen falta y qué se ve mal o se siente raro. El código lo escribió Claude (Anthropic) a partir de esas indicaciones, y las pruebas se hicieron en navegadores reales (Chrome y Firefox) con mouse, teclado y toques. Se cuenta acá para que quede claro qué es de cada uno.
 
 ## Hecho con
 
