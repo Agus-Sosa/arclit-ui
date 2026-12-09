@@ -26,9 +26,9 @@ export function Card({ as: Comp = 'div', interactive = false, tone = 'neutral', 
 }
 
 /** Cabecera: un título, una descripción debajo y, a la derecha, una acción (un botón, una insignia…). */
-export function CardHeader({ title, description, action }) {
+export function CardHeader({ title, description, action, className, ...props }) {
   return (
-    <div className="card-header">
+    <div className={cx('card-header', className)} {...props}>
       <div className="card-heading">
         <h3 className="card-title">{title}</h3>
         {description && <p className="card-description">{description}</p>}
@@ -39,8 +39,12 @@ export function CardHeader({ title, description, action }) {
 }
 
 /** Pie: una fila para los botones o los datos de abajo, separada por una línea fina. */
-export function CardFooter({ children }) {
-  return <div className="card-footer">{children}</div>
+export function CardFooter({ children, className, ...props }) {
+  return (
+    <div className={cx('card-footer', className)} {...props}>
+      {children}
+    </div>
+  )
 }
 
 /**
@@ -56,12 +60,12 @@ export function CardFooter({ children }) {
  *             si lo más importante de la imagen está abajo)
  * - children: lo que va encima de la imagen, arriba a la izquierda (por ejemplo, una <Badge>)
  */
-export function CardMedia({ src, alt = '', ratio = '16 / 9', fade = 'soft', children }) {
+export function CardMedia({ src, alt = '', ratio = '16 / 9', fade = 'soft', children, className, style, ...props }) {
   const [failed, setFailed] = useState(false)
   useEffect(() => setFailed(false), [src])
 
   return (
-    <div className="card-media" style={{ aspectRatio: ratio }}>
+    <div className={cx('card-media', className)} style={{ aspectRatio: ratio, ...style }} {...props}>
       {src && !failed ? (
         <img src={src} alt={alt} loading="lazy" draggable={false} onError={() => setFailed(true)} />
       ) : (

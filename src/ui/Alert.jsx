@@ -20,7 +20,7 @@ const EXIT_MS = 320
  * - action:      { label, onClick }: un botón dentro de la alerta
  * - onDismiss:   si se pasa, aparece una cruz; al cerrarla, la alerta sale con una animación y se llama a esta función
  */
-export function Alert({ title, children, tone = 'neutral', urgent = false, icon: Icon = Info, action, onDismiss, className }) {
+export function Alert({ title, children, tone = 'neutral', urgent = false, icon: Icon = Info, action, onDismiss, className, ...props }) {
   const [leaving, setLeaving] = useState(false)
 
   // Cuando termina la animación de salida, avisamos a quien la usa para que la saque de la pantalla.
@@ -36,6 +36,7 @@ export function Alert({ title, children, tone = 'neutral', urgent = false, icon:
       data-tone={tone}
       data-leaving={leaving || undefined}
       className={cx('alert arc-ring', className)}
+      {...props}
     >
       <span className="alert-icon" aria-hidden="true">
         <Icon size={18} />

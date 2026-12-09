@@ -1,3 +1,5 @@
+import { cx } from './cx.js'
+
 /**
  * Tecla: muestra un atajo de teclado ("Ctrl", "K"…) como una tecla de verdad, con su canto de abajo más grueso.
  *
@@ -7,10 +9,15 @@
  *
  * Usa el elemento <kbd>, que es el correcto para esto: el lector de pantalla lo anuncia como una tecla.
  */
-export function Kbd({ keys, children }) {
-  if (!keys) return <kbd className="kbd">{children}</kbd>
+export function Kbd({ keys, children, className, ...props }) {
+  if (!keys)
+    return (
+      <kbd className={cx('kbd', className)} {...props}>
+        {children}
+      </kbd>
+    )
   return (
-    <span className="kbd-group">
+    <span className={cx('kbd-group', className)} {...props}>
       {keys.map((key, i) => (
         <span key={`${key}-${i}`} className="kbd-part">
           {i > 0 && (

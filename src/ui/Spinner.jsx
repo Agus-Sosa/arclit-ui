@@ -9,7 +9,7 @@ import { cx } from './cx.js'
  * - label:   lo que anuncia el lector de pantalla (por defecto "Cargando")
  * - color:   cualquier color CSS. Sin esto usa la luz del sistema; dentro de un botón toma el color del texto.
  */
-export function Spinner({ variant = 'arc', size = 'md', label = 'Cargando', color, className, style }) {
+export function Spinner({ variant = 'arc', size = 'md', label = 'Cargando', color, className, style, ...props }) {
   const parts = variant === 'dots' ? 3 : variant === 'bars' ? 4 : 0
   return (
     <span
@@ -19,6 +19,7 @@ export function Spinner({ variant = 'arc', size = 'md', label = 'Cargando', colo
       data-size={size}
       className={cx('spinner', className)}
       style={color ? { '--spin': color, ...style } : style}
+      {...props}
     >
       {Array.from({ length: parts }, (_, i) => (
         <i key={i} style={{ '--i': i }} aria-hidden="true" />

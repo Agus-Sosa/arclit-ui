@@ -10,7 +10,7 @@ import { cx } from './cx.js'
  * - children:    un texto en el medio ("o", "Más opciones")
  * - decorative:  si es solo un adorno y no una división real, el lector de pantalla lo ignora
  */
-export function Divider({ orientation = 'horizontal', lit = false, decorative = false, children, className }) {
+export function Divider({ orientation = 'horizontal', lit = false, decorative = false, children, className, ...props }) {
   return (
     <div
       role={decorative ? 'none' : 'separator'}
@@ -18,6 +18,7 @@ export function Divider({ orientation = 'horizontal', lit = false, decorative = 
       data-orientation={orientation}
       data-lit={lit || undefined}
       className={cx('divider', className)}
+      {...props}
     >
       {children && <span className="divider-label">{children}</span>}
     </div>

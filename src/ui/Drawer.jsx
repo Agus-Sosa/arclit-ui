@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { X } from 'lucide-react'
 import { Button } from './Button.jsx'
+import { cx } from './cx.js'
 
 // Lo que dura la animación de salida (tiene que ser un poco más que la transición del CSS).
 const EXIT_MS = 360
@@ -25,7 +26,7 @@ const EXIT_MS = 360
  * El panel flota: tiene aire alrededor y todas las esquinas redondeadas. El cuerpo se desplaza solo si el
  * contenido es largo; el título y los botones quedan fijos.
  */
-export function Drawer({ open, onClose, title, description, footer, side = 'right', size = 'md', bare = false, children }) {
+export function Drawer({ open, onClose, title, description, footer, side = 'right', size = 'md', bare = false, children, className, ...props }) {
   const ref = useRef(null)
   const titleId = useId()
   const descId = useId()
@@ -55,8 +56,9 @@ export function Drawer({ open, onClose, title, description, footer, side = 'righ
 
   return (
     <dialog
+      {...props}
       ref={ref}
-      className="drawer"
+      className={cx('drawer', className)}
       data-side={side}
       data-size={size}
       data-shown={shown}

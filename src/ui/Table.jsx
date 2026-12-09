@@ -34,6 +34,7 @@ export function Table({
   empty = 'No hay nada para mostrar.',
   getId = (row) => row.id,
   className,
+  ...props
 }) {
   const [sort, setSort] = useState(defaultSort)
   const [innerSelected, setInnerSelected] = useState(() => new Set())
@@ -78,7 +79,7 @@ export function Table({
 
   return (
     // Una región desplazable tiene que poder enfocarse con el teclado (tabIndex=0) para poder recorrerla.
-    <div role="region" aria-label={label} tabIndex={0} className={cx('table-wrap arc-ring', className)}>
+    <div role="region" aria-label={label} tabIndex={0} className={cx('table-wrap arc-ring', className)} {...props}>
       <table className="table">
         {caption && <caption className="sr-only">{caption}</caption>}
         <thead>

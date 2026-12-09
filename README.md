@@ -24,7 +24,7 @@ Cada componente tiene su página en el sitio de documentación, con todas sus fo
 ## Cómo está pensado
 
 - **Un paquete que se importa:** `import { Button } from 'arclit'`, con los estilos en `arclit/styles.css`. Cada componente es un archivo `.jsx` y su `.css`, sin dependencias ocultas.
-- **Se personaliza de tres formas:** props (`variant`, `size`, `shape`), `style` y `className`, y variables de CSS como `--glow`.
+- **Se personaliza de tres formas:** props (`variant`, `size`, `shape`), `style` y `className` (todos los componentes los aceptan, y el resto de los atributos va al elemento), y variables de CSS como `--glow`.
 - **Temas con variables de CSS:** la luz (`--glow`), las bases, el relleno y el arco salen de unas pocas variables en `src/index.css`.
 - **Accesibilidad primero:** donde existe un elemento nativo, se usa (`<dialog>`, `<input type="checkbox">`, `<fieldset>`). El teclado, el foco y los lectores de pantalla funcionan solos; lo que se dibuja es la luz.
 - **Movimiento respetuoso:** todas las animaciones se apagan con `prefers-reduced-motion`.
@@ -73,7 +73,6 @@ React 19 · Tailwind CSS 4 · Vite · react-router · lucide-react.
 Todavía no existe nada de esto:
 
 - Publicar el paquete en npm.
-- Que todos los componentes acepten `style`, `className` y el resto de los atributos del elemento.
 - **Sacar un componente a tu proyecto** para modificarlo a fondo, y saber si lo tocaste o volver al original, comparando el hash (con Sigil, mi sistema de versiones).
 - Tema claro.
 

@@ -15,14 +15,14 @@ import { cx } from './cx.js'
  * - disabled:    desactiva todo el grupo
  * - name:        el nombre del grupo para un formulario (si no, se genera uno)
  */
-export function RadioGroup({ label, options, value, defaultValue = null, onChange, orientation = 'vertical', disabled = false, name, className }) {
+export function RadioGroup({ label, options, value, defaultValue = null, onChange, orientation = 'vertical', disabled = false, name, className, style, ...props }) {
   const generated = useId()
   const [inner, setInner] = useState(defaultValue)
   const controlled = value !== undefined
   const current = controlled ? value : inner
 
   return (
-    <fieldset className={cx('radios', className)} data-orientation={orientation} disabled={disabled}>
+    <fieldset className={cx('radios', className)} style={style} data-orientation={orientation} disabled={disabled} {...props}>
       <legend className="radios-legend">{label}</legend>
       <div className="radios-list">
         {options.map((option) => (

@@ -26,6 +26,7 @@ export function Slider({
   format = (v) => v,
   disabled = false,
   className,
+  style,
   ...props
 }) {
   const id = useId()
@@ -35,7 +36,7 @@ export function Slider({
   const percent = max === min ? 0 : ((current - min) / (max - min)) * 100
 
   return (
-    <div className={cx('slider-field', className)}>
+    <div className={cx('slider-field', className)} style={style}>
       <div className="slider-head">
         <label htmlFor={id}>{label}</label>
         {showValue && (

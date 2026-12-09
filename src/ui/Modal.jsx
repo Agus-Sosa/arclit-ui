@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { Loader2, X } from 'lucide-react'
 import { Button } from './Button.jsx'
+import { cx } from './cx.js'
 
 // Lo que dura la animación de salida (tiene que ser un poco más que la transición del CSS).
 const EXIT_MS = 340
@@ -43,6 +44,8 @@ export function Modal({
   size = 'md',
   dismissible = true,
   children,
+  className,
+  ...props
 }) {
   const ref = useRef(null)
   const bodyRef = useRef(null)
@@ -113,8 +116,9 @@ export function Modal({
 
   return (
     <dialog
+      {...props}
       ref={ref}
-      className="modal"
+      className={cx('modal', className)}
       data-size={size}
       data-tone={tone === 'default' ? undefined : tone}
       data-shown={shown}
@@ -192,9 +196,11 @@ export function ConfirmModal({
   cancelLabel = 'Cancelar',
   busy = false,
   children,
+  ...props
 }) {
   return (
     <Modal
+      {...props}
       open={open}
       onClose={onCancel}
       dismissible={!busy}

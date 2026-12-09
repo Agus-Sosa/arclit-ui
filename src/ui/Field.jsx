@@ -4,10 +4,10 @@ import { useId } from 'react'
  * Campo de texto (primer borrador).
  * Al enfocar, el borde se enciende y la luz de abajo sube; no se agrega ningún recuadro.
  */
-export function Field({ label, className, ...props }) {
+export function Field({ label, className, style, ...props }) {
   const id = useId()
   return (
-    <div className={className}>
+    <div className={className} style={style}>
       <label htmlFor={id} className="mb-1.5 block font-mono text-[11px] tracking-[0.12em] text-muted uppercase">
         {label}
       </label>

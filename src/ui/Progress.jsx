@@ -10,13 +10,13 @@ import { cx } from './cx.js'
  * - showValue: muestra el porcentaje a la derecha del nombre (solo con `value`)
  * - size:      'md' (por defecto) | 'sm'
  */
-export function Progress({ value, label, showValue = false, size = 'md', className }) {
+export function Progress({ value, label, showValue = false, size = 'md', className, style, ...props }) {
   const indeterminate = value == null
   const clamped = indeterminate ? 0 : Math.min(100, Math.max(0, value))
   const rounded = Math.round(clamped)
 
   return (
-    <div className={cx('progress', className)} data-size={size}>
+    <div className={cx('progress', className)} style={style} data-size={size} {...props}>
       {(label || showValue) && (
         <div className="progress-head">
           <span>{label}</span>

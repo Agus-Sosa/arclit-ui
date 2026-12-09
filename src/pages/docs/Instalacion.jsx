@@ -77,7 +77,7 @@ import 'arclit/styles.css'`}
 
         <h3 className="mt-4 font-display text-base font-bold">2. style y className</h3>
         <Demo
-          code={`// pasan directo al elemento (acá, con Button)
+          code={`// todos los componentes los aceptan (acá, con Button)
 <Button style={{ borderRadius: 6 }} className="uppercase">
   Guardar
 </Button>`}

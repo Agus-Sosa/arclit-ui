@@ -1,4 +1,5 @@
 import { Children, cloneElement, useId, useRef, useState } from 'react'
+import { cx } from './cx.js'
 
 // Lo que se espera con el mouse encima antes de mostrar el texto, para que no salte al pasar de largo.
 const SHOW_DELAY_MS = 250
@@ -14,7 +15,7 @@ const SHOW_DELAY_MS = 250
  * se puede pasar el mouse por encima del texto sin que desaparezca, y el texto sigue ahí mientras se lo usa.
  * Limitación: no mide el espacio de la pantalla. Si el elemento está pegado al borde, elegí otro `side`.
  */
-export function Tooltip({ label, side = 'top', children }) {
+export function Tooltip({ label, side = 'top', children, className, ...props }) {
   const id = useId()
   const [open, setOpen] = useState(false)
   const timer = useRef(null)
@@ -30,7 +31,8 @@ export function Tooltip({ label, side = 'top', children }) {
 
   return (
     <span
-      className="tooltip-wrap"
+      {...props}
+      className={cx('tooltip-wrap', className)}
       onMouseEnter={() => show()}
       onMouseLeave={hide}
       onFocus={(e) => {

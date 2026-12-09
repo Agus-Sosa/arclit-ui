@@ -1,6 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { Button } from './Button.jsx'
+import { cx } from './cx.js'
 
 /**
  * Menú desplegable: un botón que abre una lista de opciones. Una sola luz recorre la lista y se queda en la
@@ -17,7 +18,7 @@ import { Button } from './Button.jsx'
  *
  * Elegir una opción llama a su `onSelect` y cierra el menú.
  */
-export function Menu({ label, items, align = 'start' }) {
+export function Menu({ label, items, align = 'start', className, ...props }) {
   const uid = useId()
   const rootRef = useRef(null)
   const triggerRef = useRef(null)
@@ -100,7 +101,7 @@ export function Menu({ label, items, align = 'start' }) {
   }
 
   return (
-    <div ref={rootRef} className="menu-root">
+    <div {...props} ref={rootRef} className={cx('menu-root', className)}>
       <Button
         ref={triggerRef}
         variant="off"

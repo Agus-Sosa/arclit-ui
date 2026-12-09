@@ -9,9 +9,9 @@ import { cx } from './cx.js'
  *
  * La regla del sistema vale acá también: si todas las insignias estuvieran encendidas, ninguna destacaría.
  */
-export function Badge({ tone = 'neutral', size = 'sm', dot = false, pulse = false, className, children }) {
+export function Badge({ tone = 'neutral', size = 'sm', dot = false, pulse = false, className, children, ...props }) {
   return (
-    <span data-tone={tone} data-size={size} className={cx('badge', className)}>
+    <span data-tone={tone} data-size={size} className={cx('badge', className)} {...props}>
       {dot && <span className="badge-dot" data-pulse={pulse} aria-hidden="true" />}
       {children}
     </span>
@@ -22,9 +22,9 @@ export function Badge({ tone = 'neutral', size = 'sm', dot = false, pulse = fals
  * Pone una marca en la esquina de otro elemento (un botón, un avatar…). Típico: un contador de avisos.
  * `badge` es lo que va en la esquina (una <Badge> o cualquier cosa).
  */
-export function BadgeAnchor({ badge, children }) {
+export function BadgeAnchor({ badge, children, className, ...props }) {
   return (
-    <span className="badge-anchor">
+    <span className={cx('badge-anchor', className)} {...props}>
       {children}
       <span className="badge-anchor-mark">{badge}</span>
     </span>

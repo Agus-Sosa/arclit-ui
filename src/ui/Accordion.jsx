@@ -1,5 +1,6 @@
 import { useId, useRef, useState } from 'react'
 import { ChevronDown } from 'lucide-react'
+import { cx } from './cx.js'
 
 /**
  * Acordeón: una lista de títulos que abren y cierran su contenido. El que está abierto tiene un riel de luz
@@ -13,7 +14,7 @@ import { ChevronDown } from 'lucide-react'
  * Teclado: Enter y Espacio abren y cierran; las flechas arriba y abajo pasan de un título al siguiente
  * (y de la última a la primera), e Inicio y Fin van a los extremos.
  */
-export function Accordion({ items, type = 'single', defaultOpen = [] }) {
+export function Accordion({ items, type = 'single', defaultOpen = [], className, ...props }) {
   const uid = useId()
   const [open, setOpen] = useState(() => new Set(defaultOpen))
   const triggers = useRef({})
@@ -39,7 +40,7 @@ export function Accordion({ items, type = 'single', defaultOpen = [] }) {
   }
 
   return (
-    <div className="accordion">
+    <div className={cx('accordion', className)} {...props}>
       {items.map((item, index) => {
         const isOpen = open.has(item.id)
         return (

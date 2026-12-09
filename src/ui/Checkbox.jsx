@@ -14,7 +14,7 @@ import { cx } from './cx.js'
  * - disabled
  * - children:    el texto al lado. Hacer clic en el texto también la cambia
  */
-export function Checkbox({ checked, defaultChecked = false, onChange, indeterminate = false, disabled = false, children, className, ...props }) {
+export function Checkbox({ checked, defaultChecked = false, onChange, indeterminate = false, disabled = false, children, className, style, ...props }) {
   const ref = useRef(null)
   const [inner, setInner] = useState(defaultChecked)
   const controlled = checked !== undefined
@@ -26,7 +26,7 @@ export function Checkbox({ checked, defaultChecked = false, onChange, indetermin
   }, [indeterminate, on])
 
   return (
-    <label className={cx('check', className)} data-disabled={disabled}>
+    <label className={cx('check', className)} style={style} data-disabled={disabled}>
       <input
         ref={ref}
         type="checkbox"

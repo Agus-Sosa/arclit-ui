@@ -15,7 +15,7 @@ import { cx } from './cx.js'
  *
  * Es un <button role="switch">: Espacio y Enter lo cambian.
  */
-export function Switch({ checked, defaultChecked = false, onChange, disabled = false, size = 'md', children, className, ...props }) {
+export function Switch({ checked, defaultChecked = false, onChange, disabled = false, size = 'md', children, className, style, ...props }) {
   const labelId = useId()
   const [inner, setInner] = useState(defaultChecked)
   const controlled = checked !== undefined
@@ -35,7 +35,8 @@ export function Switch({ checked, defaultChecked = false, onChange, disabled = f
       aria-labelledby={children ? labelId : undefined}
       disabled={disabled}
       data-size={size}
-      className="switch"
+      className={cx('switch', !children && className)}
+      style={children ? undefined : style}
       onClick={toggle}
       {...props}
     >
@@ -45,7 +46,7 @@ export function Switch({ checked, defaultChecked = false, onChange, disabled = f
 
   if (!children) return control
   return (
-    <label className={cx('switch-field', className)} data-disabled={disabled}>
+    <label className={cx('switch-field', className)} style={style} data-disabled={disabled}>
       {control}
       <span id={labelId}>{children}</span>
     </label>

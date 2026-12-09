@@ -13,7 +13,7 @@ import { cx } from './cx.js'
  * - maxLength: el largo máximo; muestra un contador abajo a la derecha
  * - autoGrow:  la caja crece con el texto en lugar de mostrar una barra de desplazamiento
  */
-export function Textarea({ label, value, defaultValue = '', onChange, rows = 4, maxLength, autoGrow = false, className, ...props }) {
+export function Textarea({ label, value, defaultValue = '', onChange, rows = 4, maxLength, autoGrow = false, className, style, ...props }) {
   const id = useId()
   const ref = useRef(null)
   const [inner, setInner] = useState(defaultValue)
@@ -29,7 +29,7 @@ export function Textarea({ label, value, defaultValue = '', onChange, rows = 4, 
   }, [text, autoGrow])
 
   return (
-    <div className={cx('textarea-field', className)}>
+    <div className={cx('textarea-field', className)} style={style}>
       <label htmlFor={id} className="textarea-label">
         {label}
       </label>
