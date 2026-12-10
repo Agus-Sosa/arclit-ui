@@ -1,0 +1,342 @@
+/* Calendario. Se carga desde arclit.css con @import. Un mes entero en una tarjeta con el arco de luz:
+   el día elegido se enciende como un botón seleccionado y "hoy" lleva un punto de luz. */
+@layer components {
+  .calendar {
+    width: 100%;
+    max-width: 21rem;
+    padding: 1rem;
+    border-radius: 20px;
+    background: #10141a;
+    border: 1px solid rgb(255 255 255 / 0.1);
+    color: var(--fg);
+  }
+
+  .calendar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .calendar-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+  /* El título es un botón: al tocarlo se elige el año, después el mes. */
+  .calendar-title-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.4rem 0.55rem;
+    white-space: nowrap;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+  .calendar-title-button:hover {
+    background: rgb(255 255 255 / 0.07);
+  }
+  .calendar-title-button > svg {
+    color: var(--muted);
+  }
+  .calendar-title-button[aria-expanded="true"] > svg {
+    color: rgb(var(--glow-light));
+  }
+  .calendar-title-button:focus-visible {
+    outline: 2px solid rgb(221 214 254);
+    outline-offset: 2px;
+  }
+  .calendar-nav-gap {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+  .calendar-nav {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--btn-off);
+    color: #b8c2cc;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+    cursor: pointer;
+    transition:
+      color 0.3s ease,
+      background-color 0.3s ease;
+  }
+  .calendar-nav:hover:not(:disabled) {
+    color: #fff;
+    background: var(--btn-base-strong);
+  }
+  .calendar-nav:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  .calendar-nav:focus-visible,
+  .calendar-day:focus-visible {
+    outline: 2px solid rgb(221 214 254);
+    outline-offset: 2px;
+  }
+
+  .calendar-grid {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  .calendar-grid th {
+    padding-bottom: 0.4rem;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .calendar-grid abbr {
+    text-decoration: none;
+  }
+  .calendar-grid td {
+    padding: 1px;
+    text-align: center;
+  }
+
+  .calendar-day {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 2.6rem;
+    aspect-ratio: 1;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--fg);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      box-shadow 0.3s ease;
+  }
+  .calendar-day:hover {
+    background: rgb(255 255 255 / 0.07);
+  }
+  .calendar-day[data-outside] {
+    color: var(--muted);
+    opacity: 0.55;
+  }
+  .calendar-day[aria-disabled="true"] {
+    opacity: 0.3;
+    cursor: default;
+    text-decoration: line-through;
+  }
+  .calendar-day[aria-disabled="true"]:hover {
+    background: transparent;
+  }
+
+  /* Mini modal de años y de meses: una tarjeta propia que aparece por fuera del calendario, justo debajo,
+     con su borde y su sombra. Los días no se tocan. Al cerrarse, sube y se desvanece. */
+  .calendar-sheet {
+    position: absolute;
+    z-index: 5;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    right: 0;
+    height: 15.5rem;
+    display: grid;
+    gap: 4px;
+    align-content: start;
+    padding: 8px;
+    border-radius: 18px;
+    background: #171c23;
+    border: 1px solid rgb(255 255 255 / 0.14);
+    box-shadow:
+      0 28px 48px -14px rgb(0 0 0 / 0.85),
+      0 0 0 1px rgb(0 0 0 / 0.4);
+    transform-origin: 50% 0;
+    animation: calendar-sheet-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .calendar-sheet[data-leaving] {
+    pointer-events: none;
+    animation: calendar-sheet-out 0.2s ease-in both;
+  }
+  /* Arriba (por defecto): sube desde abajo y se apoya sobre el borde de arriba de la tarjeta. */
+  .calendar-sheet[data-side="top"] {
+    top: auto;
+    bottom: calc(100% + 0.5rem);
+    transform-origin: 50% 100%;
+    animation-name: calendar-sheet-in-up;
+  }
+  .calendar-sheet[data-side="top"][data-leaving] {
+    animation-name: calendar-sheet-out-up;
+  }
+  .calendar-years {
+    grid-template-columns: repeat(4, 1fr);
+    overflow-y: auto;
+    padding-right: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(255 255 255 / 0.18) transparent;
+  }
+  .calendar-months {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+  }
+
+  /* Los días se apagan mientras el panel está abierto, y al cambiar de mes se deslizan un poco. */
+  .calendar-grid {
+    transition: opacity 0.3s ease;
+  }
+  .calendar-grid[data-dir="1"] {
+    animation: calendar-slide-next 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .calendar-grid[data-dir="-1"] {
+    animation: calendar-slide-prev 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .calendar-title-button > svg {
+    transition:
+      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.3s ease;
+  }
+  .calendar-title-button[aria-expanded="true"] > svg {
+    transform: rotate(180deg);
+  }
+
+  .calendar-pick {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.5rem;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--fg);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      box-shadow 0.3s ease;
+  }
+  .calendar-months .calendar-pick {
+    height: 100%;
+    min-height: 2.5rem;
+  }
+  .calendar-pick:hover {
+    background: rgb(255 255 255 / 0.07);
+  }
+  .calendar-pick:focus-visible {
+    outline: 2px solid rgb(221 214 254);
+    outline-offset: -2px;
+  }
+  .calendar-pick[aria-disabled="true"] {
+    opacity: 0.3;
+    cursor: default;
+  }
+  .calendar-pick[data-today] {
+    color: rgb(var(--glow-light));
+    font-weight: 600;
+  }
+  .calendar-pick[data-selected] {
+    background: var(--fill-strong);
+    color: #fff;
+    box-shadow:
+      inset 0 0 0 1px rgb(var(--glow-light) / 0.45),
+      0 0 18px -6px rgb(var(--glow) / 0.9);
+  }
+
+  /* Hoy: un punto de luz debajo del número. */
+  .calendar-day[data-today] {
+    color: rgb(var(--glow-light));
+    font-weight: 600;
+  }
+  .calendar-day[data-today]::after {
+    content: "";
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    margin-left: -2px;
+    border-radius: 999px;
+    background: currentColor;
+  }
+
+  /* El día elegido se enciende por dentro, como un botón seleccionado. */
+  .calendar-day[data-selected] {
+    background: var(--fill-strong);
+    color: #fff;
+    box-shadow:
+      inset 0 0 0 1px rgb(var(--glow-light) / 0.45),
+      0 0 18px -6px rgb(var(--glow) / 0.9);
+  }
+}
+
+@keyframes calendar-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.97);
+  }
+}
+@keyframes calendar-sheet-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+}
+@keyframes calendar-sheet-out-up {
+  to {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+}
+@keyframes calendar-sheet-out {
+  to {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.97);
+  }
+}
+@keyframes calendar-slide-next {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+@keyframes calendar-slide-prev {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calendar-sheet,
+  .calendar-sheet[data-leaving],
+  .calendar-sheet[data-side],
+  .calendar-sheet[data-side][data-leaving],
+  .calendar-grid[data-dir] {
+    animation: none;
+  }
+  .calendar-grid,
+  .calendar-title-button > svg {
+    transition: none;
+  }
+  .calendar-nav,
+  .calendar-day,
+  .calendar-pick,
+  .calendar-title-button {
+    transition: none;
+  }
+}

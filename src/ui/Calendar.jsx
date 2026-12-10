@@ -1,0 +1,389 @@
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react'
+import { cx } from './cx.js'
+
+// Fechas siempre a medianoche, en hora local (sin horas ni zonas horarias de por medio).
+const startOfDay = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate())
+const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n)
+const daysIn = (year, month) => new Date(year, month + 1, 0).getDate()
+// Cambia de mes (o de año, con 12 meses) y, si el día no existe en el mes nuevo, usa el último (31 de enero + 1 mes = 28 o 29 de febrero).
+const addMonths = (d, n) => {
+  const target = new Date(d.getFullYear(), d.getMonth() + n, 1)
+  return new Date(target.getFullYear(), target.getMonth(), Math.min(d.getDate(), daysIn(target.getFullYear(), target.getMonth())))
+}
+const withYear = (d, year) => new Date(year, d.getMonth(), Math.min(d.getDate(), daysIn(year, d.getMonth())))
+const withMonth = (d, month) => new Date(d.getFullYear(), month, Math.min(d.getDate(), daysIn(d.getFullYear(), month)))
+const sameDay = (a, b) => Boolean(a && b) && a.getTime() === b.getTime()
+const clamp = (d, min, max) => (min && d < min ? min : max && d > max ? max : d)
+const capitalize = (text) => text.charAt(0).toUpperCase() + text.slice(1)
+
+/**
+ * Calendario: elige un día. Muestra un mes entero y se maneja con el mouse o con el teclado.
+ * Tocando el título ("Diciembre de 2026") se abre, por fuera y por encima del calendario, un mini modal para elegir primero el año y después el mes:
+ * sirve para llegar rápido a una fecha lejana, como una fecha de nacimiento.
+ * - value / defaultValue: el día elegido (un Date, o null). Con `value` lo controlás vos.
+ * - onChange(date):       se llama al elegir un día.
+ * - min / max:            primer y último día que se pueden elegir.
+ * - isDateDisabled(date): devuelve true para los días que no se pueden elegir (por ejemplo, los domingos).
+ * - years:                [desde, hasta] años que muestra la grilla de años (por defecto, 100 años atrás y 20 adelante).
+ * - locale:               idioma de los nombres ('es-AR' por defecto).
+ * - weekStart:            primer día de la semana: 0 domingo, 1 lunes (por defecto).
+ * - switchLabel, backLabel: textos del título para lectores de pantalla ('Elegir mes y año', 'Volver a los días').
+ * - sheetSide:            de qué lado del calendario se abre el mini modal de año y mes: 'top' (arriba, por defecto) o 'bottom'.
+ * - autoFocus:            al aparecer, lleva el foco al día (lo usa el campo de fecha al abrirse).
+ * Teclado (días): flechas (día y semana), Inicio y Fin (semana), Re Pág y Av Pág (mes; con Mayús, año).
+ * Teclado (años y meses): flechas, Inicio y Fin. Enter elige y Escape vuelve a los días.
+ */
+export function Calendar({
+  value,
+  defaultValue = null,
+  onChange,
+  min,
+  max,
+  isDateDisabled,
+  years,
+  locale = 'es-AR',
+  weekStart = 1,
+  prevLabel = 'Mes anterior',
+  nextLabel = 'Mes siguiente',
+  prevYearLabel = 'Año anterior',
+  nextYearLabel = 'Año siguiente',
+  switchLabel = 'Elegir mes y año',
+  backLabel = 'Volver a los días',
+  sheetSide = 'top',
+  autoFocus = false,
+  className,
+  ...props
+}) {
+  const uid = useId()
+  const today = useMemo(() => startOfDay(new Date()), [])
+  const minDay = min ? startOfDay(min) : null
+  const maxDay = max ? startOfDay(max) : null
+
+  const controlled = value !== undefined
+  const [inner, setInner] = useState(defaultValue ? startOfDay(defaultValue) : null)
+  const selected = controlled ? (value ? startOfDay(value) : null) : inner
+
+  // El día con el foco (el único que se alcanza con Tab). El mes que se ve es el de ese día.
+  const [focused, setFocused] = useState(() => clamp(selected ?? today, minDay, maxDay))
+  const [mode, setMode] = useState('days') // 'days' | 'months' | 'years'
+  const [leaving, setLeaving] = useState(null) // el panel que se está cerrando (para animar la salida)
+  const [dir, setDir] = useState(0) // hacia dónde se movió el mes: 1 adelante, -1 atrás
+  const prevMode = useRef('days')
+  const cells = useRef({})
+  const yearRefs = useRef({})
+  const monthRefs = useRef({})
+  const yearsBox = useRef(null)
+  const rootRef = useRef(null)
+  const keyboard = useRef(false)
+
+  useEffect(() => {
+    if (autoFocus) cells.current[focused.getTime()]?.focus()
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- solo al aparecer
+  }, [])
+
+  // Al volver a los días, el panel de años o de meses se queda un momento para poder irse con una animación.
+  useEffect(() => {
+    const was = prevMode.current
+    prevMode.current = mode
+    if (mode !== 'days' || was === 'days') {
+      setLeaving(null)
+      return undefined
+    }
+    setLeaving(was)
+    const timer = setTimeout(() => setLeaving(null), 220)
+    return () => clearTimeout(timer)
+  }, [mode])
+
+  // Un clic afuera del mini modal (y del título que lo abre) lo cierra.
+  useEffect(() => {
+    if (mode === 'days') return undefined
+    const onDown = (e) => {
+      const inside = rootRef.current?.contains(e.target) && e.target.closest('.calendar-sheet, .calendar-title-button')
+      if (!inside) show('days')
+    }
+    document.addEventListener('pointerdown', onDown)
+    return () => document.removeEventListener('pointerdown', onDown)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- show solo usa refs y setState
+  }, [mode])
+
+  // Después de un cambio hecho con el teclado (o de cambiar de vista), el foco acompaña al elemento activo.
+  useEffect(() => {
+    if (!keyboard.current) return
+    keyboard.current = false
+    if (mode === 'days') cells.current[focused.getTime()]?.focus()
+    else if (mode === 'months') monthRefs.current[focused.getMonth()]?.focus()
+    else {
+      const el = yearRefs.current[focused.getFullYear()]
+      const box = yearsBox.current
+      el?.focus({ preventScroll: true })
+      if (el && box) box.scrollTop = el.offsetTop - box.clientHeight / 2 + el.offsetHeight / 2
+    }
+  }, [focused, mode])
+
+  const isDisabled = (d) => Boolean((minDay && d < minDay) || (maxDay && d > maxDay) || isDateDisabled?.(d))
+
+  const first = new Date(focused.getFullYear(), focused.getMonth(), 1)
+  const offset = (first.getDay() - weekStart + 7) % 7
+  const start = addDays(first, -offset)
+  const days = Array.from({ length: 42 }, (_, i) => addDays(start, i)) // 6 filas: el alto no salta entre meses
+  const weeks = Array.from({ length: 6 }, (_, w) => days.slice(w * 7, w * 7 + 7))
+
+  const monthTitle = new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' })
+  const dayName = new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+  const weekdayShort = new Intl.DateTimeFormat(locale, { weekday: 'short' })
+  const weekdayLong = new Intl.DateTimeFormat(locale, { weekday: 'long' })
+  const monthShort = new Intl.DateTimeFormat(locale, { month: 'short' })
+  const monthLong = new Intl.DateTimeFormat(locale, { month: 'long' })
+
+  const goTo = (date, byKeyboard = false) => {
+    keyboard.current = byKeyboard
+    const next = clamp(date, minDay, maxDay)
+    const moved = (next.getFullYear() - focused.getFullYear()) * 12 + next.getMonth() - focused.getMonth()
+    if (moved) setDir(Math.sign(moved))
+    setFocused(next)
+  }
+  const show = (next) => {
+    keyboard.current = true
+    setMode(next)
+  }
+  const choose = (d) => {
+    if (isDisabled(d)) return
+    setFocused(d)
+    if (!controlled) setInner(d)
+    onChange?.(d)
+  }
+
+  // Los años que se pueden mirar: el rango de `years`, recortado por min y max.
+  const thisYear = today.getFullYear()
+  const yearFrom = Math.max(years?.[0] ?? thisYear - 100, minDay ? minDay.getFullYear() : -Infinity)
+  const yearTo = Math.min(years?.[1] ?? thisYear + 20, maxDay ? maxDay.getFullYear() : Infinity)
+  const yearList = Array.from({ length: Math.max(0, yearTo - yearFrom + 1) }, (_, i) => yearFrom + i)
+
+  const onDaysKeyDown = (e) => {
+    const weekday = (focused.getDay() - weekStart + 7) % 7
+    const moves = {
+      ArrowLeft: addDays(focused, -1),
+      ArrowRight: addDays(focused, 1),
+      ArrowUp: addDays(focused, -7),
+      ArrowDown: addDays(focused, 7),
+      Home: addDays(focused, -weekday),
+      End: addDays(focused, 6 - weekday),
+      PageUp: addMonths(focused, e.shiftKey ? -12 : -1),
+      PageDown: addMonths(focused, e.shiftKey ? 12 : 1),
+    }
+    if (!moves[e.key]) return
+    e.preventDefault()
+    goTo(moves[e.key], true)
+  }
+
+  const onYearsKeyDown = (e) => {
+    const y = focused.getFullYear()
+    const moves = { ArrowLeft: y - 1, ArrowRight: y + 1, ArrowUp: y - 4, ArrowDown: y + 4, Home: yearFrom, End: yearTo, PageUp: y - 12, PageDown: y + 12 }
+    if (moves[e.key] == null) return
+    e.preventDefault()
+    goTo(withYear(focused, Math.min(yearTo, Math.max(yearFrom, moves[e.key]))), true)
+  }
+
+  const onMonthsKeyDown = (e) => {
+    const m = focused.getMonth()
+    const moves = { ArrowLeft: m - 1, ArrowRight: m + 1, ArrowUp: m - 3, ArrowDown: m + 3, Home: 0, End: 11 }
+    if (moves[e.key] == null) return
+    e.preventDefault()
+    goTo(withMonth(focused, Math.min(11, Math.max(0, moves[e.key]))), true)
+  }
+
+  // Escape en la grilla de años o de meses vuelve a los días (y no cierra un campo de fecha que lo contenga).
+  const onKeyDown = (e) => {
+    if (e.key !== 'Escape' || mode === 'days') return
+    e.preventDefault()
+    e.stopPropagation()
+    show('days')
+  }
+
+  const prevMonthEnd = new Date(focused.getFullYear(), focused.getMonth(), 0)
+  const nextMonthStart = new Date(focused.getFullYear(), focused.getMonth() + 1, 1)
+  const titleId = `${uid}-title`
+  const year = focused.getFullYear()
+  const canStep = (dir) =>
+    mode === 'days'
+      ? dir < 0
+        ? !(minDay && prevMonthEnd < minDay)
+        : !(maxDay && nextMonthStart > maxDay)
+      : dir < 0
+        ? year - 1 >= yearFrom
+        : year + 1 <= yearTo
+  const step = (dir) => goTo(addMonths(focused, (mode === 'days' ? 1 : 12) * dir))
+
+  // Qué panel se ve (años o meses) y si está yéndose.
+  const sheet = mode !== 'days' ? mode : leaving
+  const closing = mode === 'days' && Boolean(leaving)
+
+  const titleText = mode === 'days' ? capitalize(monthTitle.format(focused)) : mode === 'months' ? String(year) : `${yearFrom} – ${yearTo}`
+
+  return (
+    <div ref={rootRef} className={cx('calendar arc-ring', className)} onKeyDown={onKeyDown} {...props}>
+      <div className="calendar-head">
+        {mode === 'years' ? (
+          <span className="calendar-nav-gap" />
+        ) : (
+          <button
+            type="button"
+            className="calendar-nav"
+            aria-label={mode === 'days' ? prevLabel : prevYearLabel}
+            disabled={!canStep(-1)}
+            onClick={() => step(-1)}
+          >
+            <ChevronLeft size={18} aria-hidden="true" />
+          </button>
+        )}
+        <p id={titleId} className="calendar-title" aria-live="polite">
+          <button
+            type="button"
+            className="calendar-title-button"
+            aria-expanded={mode !== 'days'}
+            aria-label={`${titleText}. ${mode === 'years' ? backLabel : switchLabel}`}
+            onClick={() => show(mode === 'years' ? 'days' : 'years')}
+          >
+            {titleText}
+            <ChevronDown size={14} aria-hidden="true" />
+          </button>
+        </p>
+        {mode === 'years' ? (
+          <span className="calendar-nav-gap" />
+        ) : (
+          <button
+            type="button"
+            className="calendar-nav"
+            aria-label={mode === 'days' ? nextLabel : nextYearLabel}
+            disabled={!canStep(1)}
+            onClick={() => step(1)}
+          >
+            <ChevronRight size={18} aria-hidden="true" />
+          </button>
+        )}
+      </div>
+
+            <table
+        key={`${year}-${focused.getMonth()}`}
+        role="grid"
+        aria-labelledby={titleId}
+        className="calendar-grid"
+        data-dir={dir || undefined}
+        inert={mode !== 'days'}
+        onKeyDown={onDaysKeyDown}
+      >
+        <thead>
+          <tr>
+            {weeks[0].map((d) => (
+              <th key={d.getDay()} scope="col">
+                <abbr title={capitalize(weekdayLong.format(d))}>{weekdayShort.format(d).replace('.', '')}</abbr>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {weeks.map((week) => (
+            <tr key={week[0].getTime()}>
+              {week.map((d) => {
+                const isSelected = sameDay(d, selected)
+                const disabled = isDisabled(d)
+                return (
+                  <td key={d.getTime()} role="gridcell" aria-selected={isSelected}>
+                    <button
+                      type="button"
+                      ref={(el) => (cells.current[d.getTime()] = el)}
+                      tabIndex={sameDay(d, focused) ? 0 : -1}
+                      aria-label={dayName.format(d)}
+                      aria-current={sameDay(d, today) ? 'date' : undefined}
+                      aria-disabled={disabled || undefined}
+                      data-selected={isSelected || undefined}
+                      data-today={sameDay(d, today) || undefined}
+                      data-outside={d.getMonth() !== focused.getMonth() || undefined}
+                      className="calendar-day"
+                      onClick={() => choose(d)}
+                    >
+                      {d.getDate()}
+                    </button>
+                  </td>
+                )
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      {sheet === 'years' && (
+        <div
+          ref={yearsBox}
+          role="group"
+          aria-label="Años"
+          className="calendar-sheet calendar-years"
+          data-side={sheetSide}
+          data-leaving={closing || undefined}
+          inert={closing}
+          onKeyDown={onYearsKeyDown}
+        >
+          {yearList.map((y) => (
+            <button
+              key={y}
+              type="button"
+              ref={(el) => (yearRefs.current[y] = el)}
+              tabIndex={y === year ? 0 : -1}
+              className="calendar-pick"
+              aria-pressed={y === selected?.getFullYear()}
+              data-selected={y === selected?.getFullYear() || undefined}
+              data-today={y === thisYear || undefined}
+              onClick={() => {
+                goTo(withYear(focused, y))
+                show('months')
+              }}
+            >
+              {y}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {sheet === 'months' && (
+        <div
+          role="group"
+          aria-label="Meses"
+          className="calendar-sheet calendar-months"
+          data-side={sheetSide}
+          data-leaving={closing || undefined}
+          inert={closing}
+          onKeyDown={onMonthsKeyDown}
+        >
+          {Array.from({ length: 12 }, (_, m) => {
+            const monthStart = new Date(year, m, 1)
+            const monthEnd = new Date(year, m + 1, 0)
+            const disabled = Boolean((minDay && monthEnd < minDay) || (maxDay && monthStart > maxDay))
+            const isSelected = selected && selected.getFullYear() === year && selected.getMonth() === m
+            return (
+              <button
+                key={m}
+                type="button"
+                ref={(el) => (monthRefs.current[m] = el)}
+                tabIndex={m === focused.getMonth() ? 0 : -1}
+                className="calendar-pick"
+                aria-label={`${capitalize(monthLong.format(monthStart))} de ${year}`}
+                aria-pressed={Boolean(isSelected)}
+                aria-disabled={disabled || undefined}
+                data-selected={isSelected || undefined}
+                data-today={(today.getFullYear() === year && today.getMonth() === m) || undefined}
+                onClick={() => {
+                  if (disabled) return
+                  goTo(withMonth(focused, m))
+                  show('days')
+                }}
+              >
+                {capitalize(monthShort.format(monthStart).replace('.', ''))}
+              </button>
+            )
+          })}
+        </div>
+      )}
+    </div>
+  )
+}

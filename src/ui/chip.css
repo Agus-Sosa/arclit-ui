@@ -1,0 +1,58 @@
+/* Chip. Se carga desde arclit.css con @import. Esquinas poco redondeadas: es una etiqueta, no un botón. */
+@layer components {
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    height: 1.75rem;
+    padding: 0 0.3rem 0 0.65rem;
+    border-radius: 7px;
+    background: rgb(255 255 255 / 0.07);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+    color: #d5dbe1;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .chip:not(:has(.chip-remove)) {
+    padding-right: 0.65rem;
+  }
+  .chip[data-tone="glow"] {
+    background: rgb(var(--glow) / 0.22);
+    box-shadow: inset 0 0 0 1px rgb(var(--glow-light) / 0.35);
+    color: rgb(var(--glow-light));
+  }
+  .chip-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.35rem;
+    height: 1.35rem;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: inherit;
+    opacity: 0.7;
+    cursor: pointer;
+    transition:
+      opacity 0.2s ease,
+      background-color 0.2s ease;
+  }
+  .chip-remove:hover {
+    opacity: 1;
+    background: rgb(255 255 255 / 0.12);
+  }
+  .chip-remove:focus-visible {
+    outline: 2px solid rgb(221 214 254);
+    outline-offset: 1px;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip-remove {
+    transition: none;
+  }
+}

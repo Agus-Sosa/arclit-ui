@@ -21,7 +21,8 @@
     "./package.json": "./package.json"
   },
   "files": [
-    "dist-lib"
+    "dist-lib",
+    "registry"
   ],
   "sideEffects": [
     "**/*.css"
@@ -30,7 +31,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "build:lib": "vite build -c vite.lib.config.js"
+    "build:lib": "vite build -c vite.lib.config.js",
+    "build:registry": "node scripts/build-registry.mjs"
   },
   "peerDependencies": {
     "react": ">=18",

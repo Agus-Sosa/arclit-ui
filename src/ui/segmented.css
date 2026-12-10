@@ -1,0 +1,93 @@
+/* Control segmentado. Se carga desde arclit.css con @import. Todas las opciones miden lo mismo, así la luz
+   se mueve con una cuenta simple: --n es la cantidad de opciones y --i la posición de la elegida. */
+@layer components {
+  .segmented {
+    --pad: 4px;
+    position: relative;
+    display: inline-grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 0;
+    padding: var(--pad);
+    border-radius: 14px;
+    background: #10141a;
+    border: 1px solid rgb(255 255 255 / 0.1);
+  }
+  .segmented[data-block] {
+    display: grid;
+    width: 100%;
+  }
+
+  /* La luz: se desliza hasta la opción elegida. */
+  .segmented-thumb {
+    position: absolute;
+    top: var(--pad);
+    bottom: var(--pad);
+    left: var(--pad);
+    width: calc((100% - 2 * var(--pad)) / var(--n));
+    border-radius: 10px;
+    background: var(--fill-strong);
+    box-shadow:
+      inset 0 0 0 1px rgb(var(--glow-light) / 0.4),
+      0 0 18px -6px rgb(var(--glow) / 0.9);
+    transform: translateX(calc(var(--i) * 100%));
+    transition:
+      transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.25s ease;
+    pointer-events: none;
+  }
+  .segmented-thumb[data-hidden] {
+    opacity: 0;
+  }
+
+  .segmented-option {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-width: 0;
+    height: 2.5rem;
+    padding: 0 1rem;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.25s ease;
+  }
+  .segmented[data-size="sm"] .segmented-option {
+    height: 2rem;
+    padding: 0 0.8rem;
+    font-size: 13.5px;
+  }
+  .segmented-option:hover {
+    color: var(--fg);
+  }
+  .segmented-option[aria-checked="true"] {
+    color: #fff;
+  }
+  .segmented-option[aria-disabled="true"] {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+  .segmented-option[aria-disabled="true"]:hover {
+    color: var(--muted);
+  }
+  .segmented-option:focus-visible {
+    outline: 2px solid rgb(221 214 254);
+    outline-offset: 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .segmented-thumb,
+  .segmented-option {
+    transition: none;
+  }
+}

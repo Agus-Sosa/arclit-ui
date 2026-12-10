@@ -15,6 +15,13 @@ import TooltipPage from './pages/docs/Tooltip.jsx'
 import Aviso from './pages/docs/Aviso.jsx'
 import Interruptor from './pages/docs/Interruptor.jsx'
 import Deslizador from './pages/docs/Deslizador.jsx'
+import Calendario from './pages/docs/Calendario.jsx'
+import CampoDeFecha from './pages/docs/CampoDeFecha.jsx'
+import Selector from './pages/docs/Selector.jsx'
+import ControlSegmentado from './pages/docs/ControlSegmentado.jsx'
+import CampoNumerico from './pages/docs/CampoNumerico.jsx'
+import Etiqueta from './pages/docs/Etiqueta.jsx'
+import DeslizadorDeRango from './pages/docs/DeslizadorDeRango.jsx'
 import Progreso from './pages/docs/Progreso.jsx'
 import Cargando from './pages/docs/Cargando.jsx'
 import Tarjeta from './pages/docs/Tarjeta.jsx'
@@ -67,6 +74,13 @@ export default function App() {
           <Route path="aviso" element={<Aviso />} />
           <Route path="interruptor" element={<Interruptor />} />
           <Route path="deslizador" element={<Deslizador />} />
+          <Route path="calendario" element={<Calendario />} />
+          <Route path="campo-de-fecha" element={<CampoDeFecha />} />
+          <Route path="selector" element={<Selector />} />
+          <Route path="control-segmentado" element={<ControlSegmentado />} />
+          <Route path="campo-numerico" element={<CampoNumerico />} />
+          <Route path="etiqueta" element={<Etiqueta />} />
+          <Route path="deslizador-de-rango" element={<DeslizadorDeRango />} />
           <Route path="progreso" element={<Progreso />} />
           <Route path="cargando" element={<Cargando />} />
           <Route path="tarjeta" element={<Tarjeta />} />

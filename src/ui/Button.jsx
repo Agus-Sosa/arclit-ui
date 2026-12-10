@@ -22,7 +22,7 @@ const squareSizes = { xs: 'size-9', sm: 'size-10', md: 'size-11' }
  * Botón.
  * - as:      'button' (por defecto) o un componente, por ejemplo un Link del enrutador
  * - variant: 'glow' | 'off' | 'ghost'
- * - shape:   'circle' | 'pill' | 'square'
+ * - shape:   'circle' | 'pill' | 'rect' | 'square'  (rect: el tamaño de la píldora con esquinas poco redondeadas)
  * - size:    'xs' | 'sm' | 'md'
  * - selected: true/false -> la luz rellena el botón por dentro (agrega aria-pressed)
  * - loading: true -> muestra un ícono de carga, queda inactivo (disabled) y avisa aria-busy.
@@ -46,9 +46,11 @@ export function Button({
   const shapeClass =
     shape === 'pill'
       ? cx('rounded-full', pillSizes[size])
-      : shape === 'circle'
-        ? cx('rounded-full text-[15px]', circleSizes[size])
-        : cx('rounded-[14px] text-[15px]', squareSizes[size])
+      : shape === 'rect'
+        ? cx('rounded-[10px]', pillSizes[size])
+        : shape === 'circle'
+          ? cx('rounded-full text-[15px]', circleSizes[size])
+          : cx('rounded-[14px] text-[15px]', squareSizes[size])
   return (
     <Comp
       type={Comp === 'button' ? 'button' : undefined}

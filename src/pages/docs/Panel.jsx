@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Button, Checkbox, Drawer, RadioGroup } from '../../ui.jsx'
+import { Search } from 'lucide-react'
+import { Button, Drawer, Field, RangeSlider, Select } from '../../ui.jsx'
 import { Sidebar, SidebarUser } from '../../nav/sidebar/Sidebar.jsx'
 import { demoBrand, demoGroups, demoMark } from './sidebarDemo.jsx'
 // El hash del sello es el de los dos archivos del paquete del panel, uno detrás del otro.
@@ -9,8 +10,24 @@ import { PageHeader, Preview, Section } from './parts.jsx'
 
 const drawerSource = drawerCode + drawerStyles
 
+const brands = ['Adidas', 'Nike', 'Puma', 'Reebok', 'Vans'].map((b) => ({ value: b.toLowerCase(), label: b }))
+const colors = [
+  { value: 'rojo', label: 'Rojo' },
+  { value: 'naranja', label: 'Naranja' },
+  { value: 'azul', label: 'Azul' },
+  { value: 'verde', label: 'Verde' },
+  { value: 'negro', label: 'Negro' },
+  { value: 'blanco', label: 'Blanco' },
+]
+const genres = [
+  { value: 'mujer', label: 'Mujer' },
+  { value: 'hombre', label: 'Hombre' },
+  { value: 'unisex', label: 'Unisex' },
+]
+const sizes = ['S', 'M', 'L', 'XL'].map((t) => ({ value: t, label: t }))
+
 const behaviors = [
-  ['Entrada', 'Es una tarjeta flotante, con aire alrededor y las cuatro esquinas redondeadas. Entra desde un costado con un poco de elasticidad y trae la luz subiendo desde abajo. Al cerrar, la salida también se anima.'],
+  ['Entrada', 'Es una tarjeta flotante, con aire alrededor y las esquinas poco redondeadas. Entra desde un costado con un poco de elasticidad y trae la luz subiendo desde abajo. Al cerrar, la salida también se anima.'],
   ['Fondo', 'La página de atrás se desenfoca y se oscurece, igual que en el modal y en la isla.'],
   ['Cerrar', 'Con la cruz, con Escape o con un clic en el fondo. Todo llama a `onClose`: quien lo usa decide qué hacer.'],
   ['Foco', 'Al abrir, el foco queda atrapado adentro y el resto de la página no responde; al cerrar, vuelve al botón que lo abrió. Lo hace el <dialog> nativo del navegador.'],
@@ -41,10 +58,11 @@ export default function Panel() {
   onClose={close}
   side="right"             // o "left"
   title="Filtros"
-  description="Elegí qué querés ver en la lista."
-  footer={<Button onClick={close}>Aplicar</Button>}
+  footer={<Button shape="rect" onClick={close}>Aplicar filtros</Button>}
 >
-  …el contenido…
+  <Field variant="line" icon={Search} placeholder="Buscar filtro…" />
+  <RangeSlider label="Precio" min={10} max={580} format={(v) => '$' + v} />
+  <Select multiple label="Color" options={colors} />
 </Drawer>`}
       >
         <Preview className="gap-4 py-12">
@@ -100,32 +118,30 @@ export default function Panel() {
         onClose={close}
         side={side ?? 'right'}
         title="Filtros"
-        description="Elegí qué querés ver en la lista."
         footer={
           <>
-            <Button variant="off" onClick={close}>
-              Limpiar
+            <Button variant="off" shape="rect" onClick={close}>
+              Restablecer
             </Button>
-            <Button onClick={close}>Aplicar</Button>
+            <Button shape="rect" className="flex-1" onClick={close}>
+              Aplicar filtros
+            </Button>
           </>
         }
       >
-        <div className="grid gap-7">
-          <RadioGroup
-            label="Ordenar por"
-            defaultValue="fecha"
-            options={[
-              { value: 'fecha', label: 'Más recientes' },
-              { value: 'precio', label: 'Menor precio' },
-              { value: 'nombre', label: 'Nombre' },
-            ]}
+        <div className="grid gap-6">
+          <Field variant="line" icon={Search} placeholder="Buscar filtro…" aria-label="Buscar filtro" />
+          <RangeSlider label="Precio" min={10} max={580} step={10} defaultValue={[10, 420]} format={(v) => `$${v}`} />
+          <Select label="Marca" placeholder="Elegí la marca" options={brands} />
+          <Select
+            multiple
+            label="Color"
+            placeholder="Elegí los colores"
+            defaultValue={['rojo', 'naranja', 'azul']}
+            options={colors}
           />
-          <div className="grid gap-3">
-            <p className="m-0 text-sm font-medium text-white">Mostrar</p>
-            <Checkbox defaultChecked>Con stock</Checkbox>
-            <Checkbox>Agotados</Checkbox>
-            <Checkbox defaultChecked>Ofertas</Checkbox>
-          </div>
+          <Select label="Género" placeholder="Elegí el género" options={genres} />
+          <Select label="Talle" placeholder="Elegí el talle" options={sizes} />
         </div>
       </Drawer>
     </>
