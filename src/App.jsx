@@ -1,7 +1,14 @@
 import { useEffect } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
+import { ArrowLeft } from 'lucide-react'
 import Island from './nav/island/Island.jsx'
+import SiteHeader from './pages/SiteHeader.jsx'
 import Home from './pages/Home.jsx'
+import Tablero from './pages/examples/Tablero.jsx'
+import Landing from './pages/examples/Landing.jsx'
+import Ajustes from './pages/examples/Ajustes.jsx'
+import Agenda from './pages/examples/Agenda.jsx'
 import DocsLayout from './pages/docs/DocsLayout.jsx'
 import Resumen from './pages/docs/Resumen.jsx'
 import Instalacion from './pages/docs/Instalacion.jsx'
@@ -20,6 +27,8 @@ import CampoDeFecha from './pages/docs/CampoDeFecha.jsx'
 import Selector from './pages/docs/Selector.jsx'
 import ControlSegmentado from './pages/docs/ControlSegmentado.jsx'
 import CampoNumerico from './pages/docs/CampoNumerico.jsx'
+import TarjetaDePlan from './pages/docs/TarjetaDePlan.jsx'
+import Cifra from './pages/docs/Cifra.jsx'
 import Etiqueta from './pages/docs/Etiqueta.jsx'
 import DeslizadorDeRango from './pages/docs/DeslizadorDeRango.jsx'
 import Progreso from './pages/docs/Progreso.jsx'
@@ -47,6 +56,8 @@ import BarraLateral from './pages/docs/BarraLateral.jsx'
 
 export default function App() {
   const { pathname } = useLocation()
+  const inDocs = pathname.startsWith('/componentes')
+  const inExamples = pathname.startsWith('/ejemplos')
 
   // Título por pantalla y vuelta arriba al cambiar.
   useEffect(() => {
@@ -56,9 +67,24 @@ export default function App() {
 
   return (
     <ToastProvider>
-      {/* Capa que difumina y oscurece la página mientras la isla está abierta (solo se ve, no recibe clics). */}
-      <div className="island-backdrop" aria-hidden="true" />
-      <Island />
+      {/* La isla acompaña a la documentación. La portada lleva su propia barra, y los ejemplos son sitios aparte. */}
+      {inDocs && (
+        <>
+          {/* Capa que difumina y oscurece la página mientras la isla está abierta (solo se ve, no recibe clics). */}
+          <div className="island-backdrop" aria-hidden="true" />
+          <Island />
+        </>
+      )}
+      {inExamples && (
+        <Link
+          to="/"
+          data-back-link
+          className="fixed bottom-4 left-4 z-50 inline-flex items-center gap-2 rounded-[10px] bg-black/70 px-3.5 py-2 text-[13px] font-medium text-white no-underline shadow-[inset_0_0_0_1px_rgb(255_255_255/0.14)] backdrop-blur-md transition-colors hover:text-glow"
+        >
+          <ArrowLeft size={14} aria-hidden="true" />
+          Volver a Arclit
+        </Link>
+      )}
       <Routes>
         {/* La documentación usa toda la pantalla (menú lateral pegado a la izquierda). */}
         <Route path="/componentes" element={<DocsLayout />}>
@@ -79,6 +105,8 @@ export default function App() {
           <Route path="selector" element={<Selector />} />
           <Route path="control-segmentado" element={<ControlSegmentado />} />
           <Route path="campo-numerico" element={<CampoNumerico />} />
+          <Route path="tarjeta-de-plan" element={<TarjetaDePlan />} />
+          <Route path="cifra" element={<Cifra />} />
           <Route path="etiqueta" element={<Etiqueta />} />
           <Route path="deslizador-de-rango" element={<DeslizadorDeRango />} />
           <Route path="progreso" element={<Progreso />} />
@@ -107,10 +135,15 @@ export default function App() {
             <Route path="pasos" element={<Pasos />} />
           </Route>
         </Route>
+        <Route path="/ejemplos/tablero" element={<Tablero />} />
+        <Route path="/ejemplos/landing" element={<Landing />} />
+        <Route path="/ejemplos/ajustes" element={<Ajustes />} />
+        <Route path="/ejemplos/agenda" element={<Agenda />} />
         <Route
           path="*"
           element={
-            <div className="mx-auto max-w-7xl px-6 pt-24 pb-20">
+            <div className="mx-auto max-w-7xl px-6 pb-20">
+              <SiteHeader />
               <Home />
             </div>
           }

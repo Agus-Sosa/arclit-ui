@@ -2,13 +2,17 @@
 @layer components {
   .numfield {
     display: grid;
-    gap: 0.5rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.375rem;
     width: 100%;
   }
+  /* La misma etiqueta que la del Campo y la del Selector. */
   .numfield-label {
-    color: #c3ccd5;
-    font-size: 14px;
-    font-weight: 500;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
   }
   .numfield-box {
     display: flex;

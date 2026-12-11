@@ -1,0 +1,128 @@
+/* Cifra. Se carga desde arclit.css con @import. El rastro de luz: el pasado apagado, el presente encendido. */
+@layer components {
+  .stat {
+    --pad: 1.25rem;
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    padding: var(--pad) var(--pad) 0;
+    overflow: hidden;
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  }
+  .stat:not(:has(.stat-trend)) {
+    padding-bottom: var(--pad);
+  }
+  .stat[data-featured] {
+    background:
+      radial-gradient(90% 60% at 50% 130%, rgb(var(--glow) / 0.34), transparent 70%),
+      var(--surface);
+    box-shadow:
+      inset 0 0 0 1px rgb(var(--glow-light) / 0.45),
+      0 18px 44px -26px rgb(var(--glow) / 0.9);
+  }
+
+  .stat-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .stat-label {
+    color: #aab4be;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .stat-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 8px;
+    background: rgb(255 255 255 / 0.06);
+    color: #aab4be;
+  }
+  .stat[data-featured] .stat-icon {
+    background: rgb(var(--glow) / 0.28);
+    color: rgb(var(--glow-light));
+  }
+
+  .stat-value {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+    margin: 0.35rem 0 0;
+    color: #fff;
+    font-size: 2.4rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-delta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+  .stat-delta[data-tone="up"] {
+    color: rgb(var(--glow-light));
+  }
+  .stat-delta[data-tone="down"] {
+    color: #8a949e;
+  }
+  .stat-hint {
+    margin: 0;
+    color: #8a949e;
+    font-size: 13px;
+  }
+
+  /* El rastro ocupa todo el ancho de la tarjeta; la línea termina antes del borde derecho, en el punto que brilla. */
+  .stat-trend {
+    position: relative;
+    height: 3.75rem;
+    margin: 0.5rem calc(var(--pad) * -1) 0;
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  }
+  .stat-trend svg {
+    display: block;
+    width: calc(100% - var(--pad));
+    height: 100%;
+    overflow: visible;
+  }
+  .stat-stop-a {
+    stop-color: rgb(var(--glow));
+    stop-opacity: 0.12;
+  }
+  .stat-stop-b {
+    stop-color: rgb(var(--glow-light));
+    stop-opacity: 1;
+  }
+  .stat-area-a {
+    stop-color: rgb(var(--glow));
+    stop-opacity: 0;
+  }
+  .stat-area-b {
+    stop-color: rgb(var(--glow));
+    stop-opacity: 0.3;
+  }
+  .stat-dot {
+    position: absolute;
+    left: calc(100% - var(--pad));
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: rgb(var(--glow-light));
+    box-shadow:
+      0 0 0 4px rgb(var(--glow) / 0.25),
+      0 0 14px rgb(var(--glow));
+    transform: translate(-50%, -50%);
+  }
+}

@@ -32,35 +32,31 @@
     "build": "vite build",
     "preview": "vite preview",
     "build:lib": "vite build -c vite.lib.config.js",
-    "build:registry": "node scripts/build-registry.mjs"
+    "build:registry": "node scripts/build-registry.mjs",
+    "capture:hero": "node scripts/capture-hero.mjs"
   },
   "peerDependencies": {
+    "lucide-react": ">=0.400.0",
     "react": ">=18",
     "react-dom": ">=18",
-    "lucide-react": ">=0.400.0",
     "react-router-dom": ">=6",
-    "@fontsource-variable/syne": "*",
-    "@fontsource-variable/schibsted-grotesk": "*",
-    "@fontsource-variable/martian-mono": "*"
+    "@fontsource-variable/inter": "*",
+    "@fontsource-variable/jetbrains-mono": "*"
   },
   "peerDependenciesMeta": {
     "react-router-dom": {
       "optional": true
     },
-    "@fontsource-variable/syne": {
+    "@fontsource-variable/inter": {
       "optional": true
     },
-    "@fontsource-variable/schibsted-grotesk": {
-      "optional": true
-    },
-    "@fontsource-variable/martian-mono": {
+    "@fontsource-variable/jetbrains-mono": {
       "optional": true
     }
   },
   "devDependencies": {
-    "@fontsource-variable/martian-mono": "^5.3.0",
-    "@fontsource-variable/schibsted-grotesk": "^5.3.0",
-    "@fontsource-variable/syne": "^5.3.0",
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
     "@vitejs/plugin-react": "^6.3.0",
     "lucide-react": "^1.87.0",

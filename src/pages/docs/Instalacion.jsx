@@ -46,8 +46,8 @@ import 'arclit/styles.css'`}
         <p className={text}>
           La navegación se importa de <code className={mono}>arclit/nav</code>. Dos archivos más son opcionales:{' '}
           <code className={mono}>arclit/fonts.css</code> carga las tipografías (instalá{' '}
-          <code className={mono}>@fontsource-variable/syne</code>, <code className={mono}>schibsted-grotesk</code>{' '}
-          y <code className={mono}>martian-mono</code>) y <code className={mono}>arclit/page.css</code> pone el
+          <code className={mono}>@fontsource-variable/inter</code> y{' '}
+          <code className={mono}>jetbrains-mono</code>) y <code className={mono}>arclit/page.css</code> pone el
           fondo con luz en toda la página. Sin las tipografías, los componentes usan las del sistema.
         </p>
       </Section>

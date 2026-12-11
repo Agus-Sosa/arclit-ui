@@ -51,8 +51,8 @@
     width: calc(var(--h) * 2);
     height: calc(var(--h) * 2);
     border-radius: 50%;
-    background: rgb(255 255 255 / 0.9);
-    filter: blur(3px);
+    background: rgb(var(--glow-light) / 0.7);
+    filter: blur(2px);
     transform: translate(35%, -50%);
   }
   /* Al llegar al 100 %, la punta se apaga: ya no hay a dónde viajar. */

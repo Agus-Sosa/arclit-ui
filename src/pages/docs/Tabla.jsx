@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Badge, Table } from '../../ui.jsx'
+import { Archive, Ellipsis, SlidersHorizontal } from 'lucide-react'
+import { Badge, Button, Table } from '../../ui.jsx'
 // El hash del sello es el de los dos archivos del paquete de la tabla, uno detrás del otro.
 import tableCode from '../../ui/Table.jsx?raw'
 import tableStyles from '../../ui/table.css?raw'
@@ -18,6 +19,16 @@ const products = [
   { id: 6, name: 'Agua mineral', category: 'Bebidas', stock: 64, price: 1900 },
 ]
 
+const moreProducts = [
+  ...products,
+  { id: 7, name: 'Submarino', category: 'Bebidas', stock: 31, price: 4100 },
+  { id: 8, name: 'Brownie', category: 'Panadería', stock: 14, price: 2300 },
+  { id: 9, name: 'Ensalada de la casa', category: 'Comidas', stock: 6, price: 6200 },
+  { id: 10, name: 'Té en hebras', category: 'Bebidas', stock: 40, price: 2600 },
+  { id: 11, name: 'Pan de campo', category: 'Panadería', stock: 18, price: 2900 },
+  { id: 12, name: 'Sándwich de milanesa', category: 'Comidas', stock: 11, price: 7300 },
+]
+
 const columns = [
   { key: 'name', label: 'Producto', sortable: true },
   { key: 'category', label: 'Categoría', sortable: true },
@@ -27,15 +38,22 @@ const columns = [
 
 const behaviors = [
   ['Ordenar', 'Tocá el título de una columna: un clic ordena de menor a mayor, otro de mayor a menor y un tercero la deja como estaba. Las flechitas se encienden según el sentido, y la columna declara aria-sort.'],
-  ['Elegir filas', 'Con `selectable` aparece una columna de casillas, con una "elegir todas" arriba que queda indeterminada si hay algunas. Las filas elegidas se encienden y llevan el riel de luz.'],
-  ['La luz de cada fila', 'Al pasar el mouse por una fila, se enciende un riel de 2 px a la izquierda y un velo claro; en la elegida, el riel y el relleno quedan encendidos.'],
+  ['Elegir filas', 'Con `selectable` aparece una columna de casillas, con una "elegir todas" arriba que queda indeterminada si hay algunas. Las filas elegidas se encienden.'],
+  ['La luz de cada fila', 'No hay cuadrícula: cada fila es una tira con esquinas suaves. Al pasar el mouse se aclara; la elegida se enciende con un contorno fino de luz.'],
   ['Muchas columnas', 'La tabla se desplaza hacia los costados sin romper la página, y se puede recorrer con el teclado (la región recibe el foco con Tab).'],
   ['Datos', 'Cada fila necesita un `id` (o pasá `getId`). Una columna puede traer `render` para mostrar algo propio (una insignia, un botón…) y `sortValue` si lo que se muestra no es lo que se ordena.'],
+  ['Barra y pie', 'Con `title` (y `description`) la tabla lleva una barra arriba; `toolbar` pone botones a su derecha y `footer` agrega un pie, por ejemplo con el total.'],
+  ['Buscar', 'Con `search` la barra lleva un buscador que filtra mirando todas las columnas, sin importar mayúsculas ni tildes. Si una columna muestra algo distinto de lo que contiene, `searchValue` dice qué buscar. Sin resultados, lo avisa.'],
+  ['Paginar', 'Con `pageSize` la tabla muestra esa cantidad de filas, y el pie dice "1–5 de 12" y suma los botones para pasar de página. Al buscar u ordenar vuelve a la primera. Con `footer` el texto de la izquierda lo ponés vos.'],
+  ['Acciones sobre lo elegido', 'Con `bulkActions` (botones, o una función que recibe los ids), al elegir filas la barra se enciende y pasa a decir cuántas hay elegidas, con esos botones y una cruz para soltarlas. La elección se mantiene al cambiar de página.'],
+  ['Qué se destaca', 'La columna principal (la primera, o la que lleve `primary`) va en blanco; el resto de las celdas se atenúa. `density="compact"` achica el alto de las filas.'],
+  ['Acciones por fila', 'Con `rowActions` aparece una última columna cuyos botones se ven al pasar el mouse por la fila o al enfocarla con el teclado.'],
   ['Vacía', 'Sin filas, muestra un mensaje (se cambia con `empty`).'],
 ]
 
 export default function Tabla() {
   const [selected, setSelected] = useState(() => new Set([2]))
+  const [chosen, setChosen] = useState(() => new Set())
 
   return (
     <>
@@ -100,7 +118,82 @@ export default function Tabla() {
         </Preview>
       </Section>
 
-      <Section n="04" title="Cómo se comporta" layout="stack">
+      <Section n="04" title="Con barra y acciones" note="Pasá el mouse por una fila." layout="stack"
+        code={`<Table
+  label="Productos"
+  title="Productos"
+  description="Ordenados por nombre"
+  toolbar={<Button variant="off" shape="rect" size="sm">Filtros</Button>}
+  columns={columns}
+  rows={products}
+  rowActions={(row) => <Button variant="ghost" shape="circle" size="xs" aria-label={'Más acciones de ' + row.name}>…</Button>}
+  footer="Mostrando 6 de 6 productos"
+/>`}
+      >
+        <Preview className="py-10">
+          <div className="w-full">
+            <Table
+              label="Productos con barra"
+              title="Productos"
+              description="Ordenados por nombre"
+              toolbar={
+                <Button variant="off" shape="rect" size="sm">
+                  <SlidersHorizontal size={15} />
+                  Filtros
+                </Button>
+              }
+              columns={columns}
+              rows={products}
+              rowActions={(row) => (
+                <Button variant="ghost" shape="circle" size="xs" aria-label={`Más acciones de ${row.name}`}>
+                  <Ellipsis size={16} />
+                </Button>
+              )}
+              footer="Mostrando 6 de 6 productos"
+            />
+          </div>
+        </Preview>
+      </Section>
+
+      <Section n="05" title="Buscar, elegir y paginar" note="Probá escribir, elegir filas o pasar de página." layout="stack"
+        code={`<Table
+  label="Carta"
+  title="Carta"
+  search="Buscar producto…"
+  selectable
+  selected={chosen}
+  onSelectedChange={setChosen}
+  bulkActions={<Button variant="off" shape="rect" size="sm">Archivar</Button>}
+  pageSize={5}
+  columns={columns}
+  rows={products}
+/>`}
+      >
+        <Preview className="py-10">
+          <div className="w-full">
+            <Table
+              label="Carta"
+              title="Carta"
+              description="Doce productos"
+              search="Buscar producto…"
+              selectable
+              selected={chosen}
+              onSelectedChange={setChosen}
+              bulkActions={
+                <Button variant="off" shape="rect" size="sm">
+                  <Archive size={15} />
+                  Archivar
+                </Button>
+              }
+              pageSize={5}
+              columns={columns}
+              rows={moreProducts}
+            />
+          </div>
+        </Preview>
+      </Section>
+
+      <Section n="06" title="Cómo se comporta" layout="stack">
         <dl className="grid w-full max-w-2xl gap-x-8 gap-y-4 sm:grid-cols-[10rem_1fr]">
           {behaviors.map(([term, text]) => (
             <div key={term} className="contents">
