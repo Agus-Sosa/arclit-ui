@@ -15,6 +15,14 @@
 @import "./ui/chip.css";
 @import "./ui/rangeslider.css";
 @import "./ui/numberfield.css";
+@import "./ui/pricing.css";
+@import "./ui/stat.css";
+@import "./ui/charts.css";
+@import "./ui/commandpalette.css";
+@import "./ui/activityfeed.css";
+@import "./ui/popover.css";
+@import "./ui/combobox.css";
+@import "./ui/emptystate.css";
 @import "./ui/progress.css";
 @import "./ui/card.css";
 @import "./ui/menu.css";
@@ -39,9 +47,9 @@
 
 /* Tailwind lee colores y tipografías desde variables: cambiar de tema = cambiar variables. */
 @theme inline {
-  --font-display: "Syne Variable", ui-sans-serif, sans-serif;
-  --font-sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Martian Mono Variable", ui-monospace, monospace;
+  --font-display: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -54,6 +62,11 @@
 /* ---------- Tema oscuro: "luz interior" con arco de luz ---------- */
 :root {
   color-scheme: dark;
+
+  /* Escala de esquinas: superficies (tarjetas, paneles, listas, ventanas), controles y piezas chicas. */
+  --r-lg: 14px;
+  --r-md: 10px;
+  --r-sm: 8px;
 
   --bg: #0c0f13;
   --surface: #12161b;
@@ -297,7 +310,7 @@
   .field {
     background: #10141a;
     border: 1px solid rgb(255 255 255 / 0.1);
-    border-radius: var(--field-radius, 14px);
+    border-radius: var(--field-radius, var(--r-md));
     box-shadow: inset 0 -14px 18px -16px rgb(var(--glow) / 0.5);
     transition:
       border-color 0.3s ease,

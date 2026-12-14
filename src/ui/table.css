@@ -1,55 +1,223 @@
 /* Tabla. Se carga desde src/index.css con @import, para que quede dentro de la misma capa de Tailwind.
-   El borde lleva el arco de luz (clase `arc-ring`). La luz de cada fila es un riel de 2 px a la izquierda de
-   su primera celda: se enciende al pasar el mouse y queda encendido si la fila está elegida. */
+   Sin cuadrícula: cada fila es una tira con esquinas suaves. La primera columna se destaca y el resto se atenúa.
+   Al pasar el mouse la tira se aclara; la fila elegida se enciende con el color de la luz y un contorno fino. */
 @layer components {
+  /* La tarjeta: barra arriba (opcional), la tabla en el medio y un pie (opcional). */
+  .table-card {
+    --row-y: 0.8rem;
+    position: relative; /* contiene los textos solo-lectores (absolutos); si no, uno de la última columna ensanchaba la página */
+    overflow: hidden;
+    width: 100%;
+    border-radius: var(--r-lg);
+    background-color: var(--surface);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  }
+  .table-card[data-density="compact"] {
+    --row-y: 0.45rem;
+  }
+  .table-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    min-height: 4.25rem;
+    padding: 0.9rem 1.25rem;
+  }
+  .table-title {
+    margin: 0;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .table-description {
+    margin: 0.2rem 0 0;
+    color: #8a949e;
+    font-size: 13px;
+  }
+  .table-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  /* Con filas elegidas la barra se enciende y pasa a ser la barra de acciones. */
+  .table-bar[data-bulk="true"] {
+    background: linear-gradient(to right, rgb(var(--glow) / 0.22), rgb(var(--glow) / 0.06));
+    box-shadow: inset 0 -1px 0 rgb(var(--glow-light) / 0.18);
+  }
+  .table-bulk {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .table-bulk-count {
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  /* El buscador de la barra. */
+  .table-search {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 15rem;
+    max-width: 100%;
+    height: 2.25rem;
+    padding: 0 0.7rem;
+    border-radius: var(--r-md);
+    background-color: rgb(255 255 255 / 0.05);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+    color: #8a949e;
+    transition:
+      box-shadow 0.25s ease,
+      background-color 0.25s ease;
+  }
+  .table-search:focus-within {
+    background-color: rgb(255 255 255 / 0.07);
+    box-shadow: inset 0 0 0 1.5px rgb(190 228 255);
+    color: #fff;
+  }
+  .table-search input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: none;
+    background: none;
+    color: #fff;
+    font: inherit;
+    font-size: 14px;
+  }
+  .table-search input::placeholder {
+    color: #6f7a85;
+  }
+  .table-search input::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  .table-icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border: 0;
+    border-radius: var(--r-sm);
+    background: none;
+    color: #aab4be;
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  .table-icon-button:hover:not(:disabled) {
+    background-color: rgb(255 255 255 / 0.08);
+    color: #fff;
+  }
+  .table-icon-button:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 1.5px rgb(190 228 255);
+  }
+  .table-icon-button:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .table-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding: 0.7rem 1.25rem 0.9rem;
+    color: #8a949e;
+    font-size: 13px;
+  }
+  .table-pager {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  .table-pager-text {
+    min-width: 3.5rem;
+    color: #c3ccd5;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
   .table-wrap {
     overflow-x: auto;
     width: 100%;
-    border: 1px solid rgb(255 255 255 / 0.06);
-    border-radius: 20px;
-    background-color: var(--btn-base);
-    box-shadow: 0 14px 30px -18px rgb(0 0 0 / 0.55);
+    padding: 0 0.5rem;
   }
   .table-wrap:focus-visible {
     outline: none;
+    box-shadow: inset 0 0 0 1.5px rgb(190 228 255);
   }
 
   .table {
     width: 100%;
     border-collapse: separate;
-    border-spacing: 0;
-    color: #c3ccd5;
+    border-spacing: 0 3px;
+    color: #8f9aa5;
     font-size: 14px;
   }
 
+  /* Los títulos: sin fondo, con el texto marcado y una línea fina debajo. La luz marca la columna por la que
+     está ordenada la tabla: su línea se enciende. */
   .table th {
-    padding: 0.85rem 1rem;
-    border-bottom: 1px solid rgb(255 255 255 / 0.08);
-    color: #8a949e;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.1em;
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid rgb(255 255 255 / 0.1);
+    color: #c3ccd5;
+    font-size: 13px;
+    font-weight: 600;
     text-align: left;
-    text-transform: uppercase;
     white-space: nowrap;
+    transition:
+      border-color 0.3s ease,
+      color 0.3s ease;
+  }
+  .table th[aria-sort] {
+    border-bottom-color: rgb(var(--glow-light) / 0.85);
+    box-shadow: 0 1px 10px -2px rgb(var(--glow) / 0.7);
+    color: #fff;
   }
   .table td {
-    padding: 0.85rem 1rem;
-    border-bottom: 1px solid rgb(255 255 255 / 0.05);
+    padding: var(--row-y) 1rem;
     transition:
-      background-color 0.35s ease,
-      box-shadow 0.35s ease;
+      background-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+  /* Cada fila es una tira: las celdas de los extremos redondean la esquina. */
+  .table td:first-child {
+    border-radius: var(--r-md) 0 0 var(--r-md);
+  }
+  .table td:last-child {
+    border-radius: 0 var(--r-md) var(--r-md) 0;
+  }
+  .table th:first-child,
+  .table td:first-child {
+    padding-left: 0.9rem;
+  }
+  .table th:last-child,
+  .table td:last-child {
+    padding-right: 0.9rem;
   }
   .table [data-align="right"] {
     text-align: right;
   }
-  .table tbody tr:last-child td {
-    border-bottom: 0;
-  }
   .table-check {
     width: 1%;
     padding-right: 0.25rem;
+  }
+
+  /* La columna principal: es lo que se lee primero. */
+  .table td.table-primary {
+    color: #fff;
+    font-weight: 500;
   }
 
   /* El título que se puede ordenar: un botón con flechitas que se encienden según el sentido. */
@@ -60,7 +228,7 @@
     padding: 0.2rem 0.4rem;
     margin: -0.2rem -0.4rem;
     border: 0;
-    border-radius: 8px;
+    border-radius: var(--r-sm);
     background: none;
     color: inherit;
     font: inherit;
@@ -93,36 +261,66 @@
   }
   .table-sort-icons svg[data-on="true"] {
     color: rgb(190 228 255);
-    filter: drop-shadow(0 0 4px rgb(var(--glow) / 0.9));
   }
   .table-sort[data-active="true"] .table-sort-icons {
     opacity: 1;
   }
 
-  /* Las filas: un velo claro y el riel de luz a la izquierda. */
+  /* La tira se aclara al pasar el mouse; la elegida se enciende y lleva un contorno fino de luz. */
   .table tbody tr:hover td {
-    background-color: rgb(255 255 255 / 0.035);
-  }
-  .table tbody tr:hover td:first-child {
-    box-shadow: inset 2px 0 0 rgb(var(--glow) / 0.8);
+    background-color: rgb(255 255 255 / 0.045);
   }
   .table tbody tr[data-selected="true"] td {
-    background-color: rgb(var(--glow) / 0.14);
+    background-color: rgb(var(--glow) / 0.16);
+    box-shadow:
+      inset 0 1px 0 rgb(var(--glow-light) / 0.28),
+      inset 0 -1px 0 rgb(var(--glow-light) / 0.28);
   }
   .table tbody tr[data-selected="true"] td:first-child {
-    box-shadow: inset 2px 0 0 rgb(190 228 255);
+    box-shadow:
+      inset 0 1px 0 rgb(var(--glow-light) / 0.28),
+      inset 0 -1px 0 rgb(var(--glow-light) / 0.28),
+      inset 1px 0 0 rgb(var(--glow-light) / 0.28);
+  }
+  .table tbody tr[data-selected="true"] td:last-child {
+    box-shadow:
+      inset 0 1px 0 rgb(var(--glow-light) / 0.28),
+      inset 0 -1px 0 rgb(var(--glow-light) / 0.28),
+      inset -1px 0 0 rgb(var(--glow-light) / 0.28);
+  }
+
+  /* Acciones por fila: se ven al pasar el mouse o al enfocar algo de la fila. */
+  .table .table-actions {
+    width: 1%;
+    padding-left: 0;
+    padding-right: 0.5rem;
+    white-space: nowrap;
+  }
+  .table-actions-inner {
+    display: flex;
+    justify-content: flex-end;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .table tbody tr:hover .table-actions-inner,
+  .table tbody tr:focus-within .table-actions-inner {
+    opacity: 1;
   }
 
   .table-empty {
-    padding: 2rem 1rem;
+    padding: 2.5rem 1rem;
     color: #8a949e;
     text-align: center;
   }
 
   @media (prefers-reduced-motion: reduce) {
     .table td,
+    .table-actions-inner,
     .table-sort,
-    .table-sort-icons svg {
+    .table-sort-icons svg,
+    .table th,
+    .table-search,
+    .table-icon-button {
       transition: none;
     }
   }

@@ -73,7 +73,7 @@
     box-shadow: 0 0 0 3px var(--bg);
   }
   .avatar-group .avatar + .avatar {
-    margin-left: -0.75em; /* en em: sigue al tamaño de cada avatar, porque el texto es proporcional a --size */
+    margin-left: -0.4em; /* en em: sigue al tamaño de cada avatar, porque el texto es proporcional a --size */
   }
   .avatar-group .avatar:hover {
     z-index: 1;

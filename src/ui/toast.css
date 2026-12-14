@@ -27,7 +27,7 @@
     overflow: hidden;
     width: min(24rem, 100%);
     border: 1px solid transparent;
-    border-radius: 22px;
+    border-radius: var(--r-lg);
     background:
       linear-gradient(var(--btn-base), var(--btn-base)) padding-box,
       var(--arc) border-box;

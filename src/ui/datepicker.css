@@ -60,7 +60,7 @@
     left: 0;
     z-index: 30;
     box-shadow: 0 24px 48px -16px rgb(0 0 0 / 0.7);
-    border-radius: 20px;
+    border-radius: var(--r-lg);
     transform-origin: 50% 0;
     animation: datepicker-in 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
   }

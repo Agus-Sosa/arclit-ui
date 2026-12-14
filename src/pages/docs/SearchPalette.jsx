@@ -1,0 +1,71 @@
+import { useEffect, useMemo, useState } from 'react'
+import { History } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
+import { CommandPalette } from '../../ui.jsx'
+
+const RECENT_KEY = 'arclit-recent'
+const readRecent = () => {
+  try {
+    return JSON.parse(localStorage.getItem(RECENT_KEY)) ?? []
+  } catch {
+    return []
+  }
+}
+
+/** Lista plana de lo que se puede buscar, a partir de los grupos del menú: { to, label, category }. */
+function flatten(groups) {
+  const out = []
+  for (const g of groups) {
+    let category = g.title
+    for (const item of g.items) {
+      if (item.subtitle) category = item.subtitle
+      else out.push({ to: item.to, label: item.label, category })
+    }
+  }
+  return out
+}
+
+/**
+ * Buscador de la documentación: la <CommandPalette> de la librería con los componentes del menú adentro.
+ * Se abre con Ctrl K (o Cmd K) o con "/", y desde el botón de la barra. Guarda los últimos que elegiste.
+ */
+export default function SearchPalette({ groups, open, onClose }) {
+  const navigate = useNavigate()
+  const [recent, setRecent] = useState([])
+
+  useEffect(() => {
+    if (open) setRecent(readRecent())
+  }, [open])
+
+  const all = useMemo(
+    () =>
+      flatten(groups).map((item) => ({
+        id: item.to,
+        label: item.label,
+        hint: item.category,
+        onSelect: () => {
+          localStorage.setItem(RECENT_KEY, JSON.stringify([item.to, ...readRecent().filter((t) => t !== item.to)].slice(0, 5)))
+          navigate(item.to)
+        },
+      })),
+    [groups, navigate],
+  )
+
+  // Sin texto: lo último que elegiste y después todo. Con texto: una sola lista de resultados.
+  const idle = useMemo(() => {
+    const recents = recent.map((to) => all.find((i) => i.id === to)).filter(Boolean)
+    return [...(recents.length ? [{ heading: 'Búsquedas recientes', icon: History, items: recents }] : []), { heading: 'Todos los componentes', items: all }]
+  }, [all, recent])
+
+  return (
+    <CommandPalette
+      open={open}
+      onClose={onClose}
+      label="Buscar en la documentación"
+      groups={[{ heading: 'Componentes', items: all }]}
+      idleGroups={idle}
+      resultsHeading={(n) => `${n} ${n === 1 ? 'resultado' : 'resultados'}`}
+      emptyText={(q) => `No hay componentes que coincidan con «${q}».`}
+    />
+  )
+}

@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
-import { AlignLeft } from 'lucide-react'
+import { AlignLeft, Search } from 'lucide-react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import SearchPalette from './SearchPalette.jsx'
 
 // Un ítem con `subtitle` es un rótulo de subcategoría (no un enlace); los ítems con `indent` quedan debajo de él.
-const groups = [
+export const groups = [
   {
     title: 'Empezar',
     items: [
@@ -40,6 +41,11 @@ const groups = [
       { to: '/componentes/insignia', label: 'Insignia', indent: true },
       { to: '/componentes/etiqueta', label: 'Etiqueta', indent: true },
       { to: '/componentes/tarjeta', label: 'Tarjeta', indent: true },
+      { to: '/componentes/tarjeta-de-plan', label: 'Tarjeta de plan', indent: true },
+      { to: '/componentes/cifra', label: 'Cifra', indent: true },
+      { to: '/componentes/graficos', label: 'Gráficos', indent: true },
+      { to: '/componentes/actividad', label: 'Actividad', indent: true },
+      { to: '/componentes/estado-vacio', label: 'Estado vacío', indent: true },
       { to: '/componentes/progreso', label: 'Progreso', indent: true },
       { to: '/componentes/cargando', label: 'Cargando', indent: true },
       { subtitle: 'Superposiciones' },
@@ -47,6 +53,9 @@ const groups = [
       { to: '/componentes/panel', label: 'Panel lateral', indent: true },
       { to: '/componentes/tooltip', label: 'Tooltip', indent: true },
       { to: '/componentes/aviso', label: 'Aviso', indent: true },
+      { to: '/componentes/paleta-de-comandos', label: 'Paleta de comandos', indent: true },
+      { to: '/componentes/popover', label: 'Popover', indent: true },
+      { to: '/componentes/campo-con-busqueda', label: 'Campo con búsqueda', indent: true },
       { subtitle: 'Navegación' },
       { to: '/componentes/navegacion/isla', label: 'Isla dinámica', indent: true },
       { to: '/componentes/navegacion/dock', label: 'Dock inferior', indent: true },
@@ -115,6 +124,22 @@ function PageIndex() {
  * pantallas la hace la isla. En pantallas angostas el menú pasa a una fila deslizable arriba.
  */
 export default function DocsLayout() {
+  const [searching, setSearching] = useState(false)
+
+  // Ctrl K (o Cmd K) y "/" abren el buscador.
+  useEffect(() => {
+    const onKey = (e) => {
+      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable
+      const combo = e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey)
+      if (combo || (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey)) {
+        e.preventDefault()
+        setSearching(true)
+      }
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [])
+
   return (
     <div className="lg:pl-64">
       <aside className="docs-aside px-6 pt-24 pb-2 lg:fixed lg:inset-y-0 lg:left-0 lg:z-40 lg:w-64 lg:overflow-y-auto lg:p-0">
@@ -125,6 +150,21 @@ export default function DocsLayout() {
         >
           arc<span className="text-glow">lit</span>
         </NavLink>
+
+        <div className="hidden px-4 pt-1 pb-2 lg:block">
+          <button
+            type="button"
+            onClick={() => setSearching(true)}
+            aria-label="Buscar componente"
+            aria-keyshortcuts="Control+K"
+            className="field arc-ring flex h-10 w-full cursor-pointer items-center gap-2.5 px-3 text-left"
+            style={{ '--field-radius': '10px' }}
+          >
+            <Search size={16} aria-hidden="true" className="shrink-0 text-muted" />
+            <span className="flex-1 text-[14px] text-muted">Buscar…</span>
+            <kbd className="rounded border border-line px-1.5 text-[11px] text-muted">Ctrl K</kbd>
+          </button>
+        </div>
 
         <nav
           aria-label="Documentación"
@@ -164,6 +204,7 @@ export default function DocsLayout() {
         </nav>
       </aside>
 
+      <SearchPalette groups={groups} open={searching} onClose={() => setSearching(false)} />
       <PageIndex />
 
       {/* El contenido va centrado en el espacio entre el menú y el índice (arriba queda lugar para la isla, que flota encima). */}

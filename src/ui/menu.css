@@ -23,7 +23,7 @@
     min-width: 12.5rem;
     padding: 0.35rem;
     border: 1px solid transparent;
-    border-radius: 18px;
+    border-radius: var(--r-lg);
     background:
       linear-gradient(var(--btn-base-strong), var(--btn-base-strong)) padding-box,
       var(--arc) border-box;
@@ -62,7 +62,7 @@
     height: var(--height, 0);
     transform: translateY(var(--top, 0));
     border: 1.5px solid transparent;
-    border-radius: 12px;
+    border-radius: var(--r-md);
     background:
       var(--fill-strong) padding-box,
       linear-gradient(var(--btn-base-strong), var(--btn-base-strong)) padding-box,
@@ -87,7 +87,7 @@
     width: 100%;
     padding: 0.55rem 0.75rem;
     border: 0;
-    border-radius: 12px;
+    border-radius: var(--r-md);
     background: none;
     color: #b8c2cc;
     font: inherit;

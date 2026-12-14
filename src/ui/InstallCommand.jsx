@@ -27,7 +27,7 @@ export function InstallCommand() {
   }
 
   return (
-    <div className="arc-ring rounded-2xl border border-white/10 bg-[#0f1318] p-3">
+    <div className="arc-ring rounded-[14px] border border-white/10 bg-[#0f1318] p-3">
       <div role="group" aria-label="Gestor de paquetes" className="flex flex-wrap gap-2">
         {managers.map((m) => (
           <Button
