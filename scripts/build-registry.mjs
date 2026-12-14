@@ -64,17 +64,20 @@ rmSync(out, { recursive: true, force: true })
 mkdirSync(join(out, 'components'), { recursive: true })
 mkdirSync(join(out, 'manifests'), { recursive: true })
 
-const manifests = [
-  // Ayuda compartida: casi todos los componentes la importan.
-  {
-    name: 'cx',
+// Ayudas compartidas: cada src/ui/*.js (cx.js, plain.js, chartMath.js...) tiene su propio manifiesto, y los
+// componentes que las importan las listan en `requires`.
+const helpers = readdirSync(ui)
+  .filter((f) => f.endsWith('.js'))
+  .sort()
+  .map((f) => ({
+    name: idOf(f),
     version: pkg.version,
-    files: [{ ...entry('cx.js'), source: '../components/cx.js' }],
+    files: [{ ...entry(f), source: `../components/${f}` }],
     dependencies: [],
     requires: [],
-  },
-  ...names.map(manifestOf),
-]
+  }))
+
+const manifests = [...helpers, ...names.map(manifestOf)]
 
 // Si un componente necesita a otro que usa Tailwind, también lo necesita él (Alert usa Button).
 const byName = Object.fromEntries(manifests.map((m) => [m.name, m]))

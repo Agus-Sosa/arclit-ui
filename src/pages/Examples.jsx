@@ -14,7 +14,7 @@ const examples = [
     label: 'Landing',
     src: landing,
     title: 'El sitio de un producto',
-    text: 'Barra superior, título con formulario, cifras con su rastro de luz, planes con selector mensual y anual, y preguntas frecuentes.',
+    text: 'Barra superior, título con formulario, cifras con su rastro de luz, un panel de producto con gráficos y actividad, planes y preguntas frecuentes.',
     alt: 'Un sitio web de producto hecho con Arclit: barra superior, título, formulario, cifras con su rastro de luz y planes.',
   },
   {
@@ -22,7 +22,7 @@ const examples = [
     label: 'Tablero',
     src: tablero,
     title: 'Un tablero de proyectos',
-    text: 'Barra lateral, cifras, una tabla con barra de título, acciones por fila y pie, y un calendario.',
+    text: 'Barra lateral, cifras, gráfico de avance y dona por estado, una tabla con filtros, actividad y una paleta de comandos con Ctrl K.',
     alt: 'Un tablero de proyectos hecho con Arclit: barra lateral, cifras, tabla de proyectos y calendario.',
   },
   {
@@ -30,7 +30,7 @@ const examples = [
     label: 'Ajustes',
     src: ajustes,
     title: 'Los ajustes de una cuenta',
-    text: 'Formularios con campos, selectores y área de texto, interruptores de avisos y barras de progreso del plan.',
+    text: 'Formularios con campos, un selector de zona horaria con búsqueda, interruptores de avisos, el plan con su detalle y un estado vacío para las claves.',
     alt: 'Una pantalla de ajustes de cuenta hecha con Arclit: perfil, notificaciones y plan.',
   },
   {
@@ -38,7 +38,7 @@ const examples = [
     label: 'Agenda',
     src: agenda,
     title: 'Una agenda de turnos',
-    text: 'Calendario, casillas para filtrar, un aviso encendido y una tabla ordenable con el estado de cada turno.',
+    text: 'Calendario, un aviso encendido, una lista de espera vacía, una tabla ordenable y una paleta Ctrl K para saltar a un paciente.',
     alt: 'Una agenda de turnos hecha con Arclit: calendario, filtros, aviso y tabla de turnos.',
   },
 ]

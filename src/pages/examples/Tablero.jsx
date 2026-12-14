@@ -1,6 +1,6 @@
-import { useState } from 'react'
-import { CalendarClock, ChartLine, Ellipsis, FolderOpen, Plus, SlidersHorizontal } from 'lucide-react'
-import { Alert, AvatarGroup, Button, Calendar, Progress, Segmented, Stat, Table } from '../../ui.jsx'
+import { useEffect, useMemo, useState } from 'react'
+import { CalendarClock, ChartLine, CircleCheck, Ellipsis, FileUp, FolderOpen, MessageSquare, Plus, Rocket, Search, SlidersHorizontal, UserPlus } from 'lucide-react'
+import { ActivityFeed, AvatarGroup, Button, Combobox, CommandPalette, DonutChart, Kbd, LineChart, Popover, Progress, Segmented, Stat, Table } from '../../ui.jsx'
 import { Sidebar, SidebarUser } from '../../nav/sidebar/Sidebar.jsx'
 import { demoBrand, demoGroups, demoMark } from '../docs/sidebarDemo.jsx'
 
@@ -71,9 +71,55 @@ const columns = [
   { key: 'due', label: 'Entrega', align: 'right', render: (p) => <span className="whitespace-nowrap">{p.due}</span> },
 ]
 
+const clients = [...new Set(projects.map((p) => p.client))].sort().map((c) => ({ value: c, label: c }))
+
+const progress = [41, 45, 50, 52, 58, 62, 64, 68].map((value, i) => ({ label: `Sem ${i + 1}`, value }))
+const byState = [
+  { label: 'En curso', value: 6 },
+  { label: 'En revisión', value: 3 },
+  { label: 'En pausa', value: 2 },
+  { label: 'Por vencer', value: 1 },
+]
+const activity = [
+  { id: 1, icon: Rocket, title: 'Se publicó «Panel de ventas»', text: 'Entró a revisión con Ferretería Rey.', time: 'hace 12 min' },
+  { id: 2, icon: MessageSquare, title: 'Sofía comentó en «Rediseño del sitio web»', time: 'hace 1 h' },
+  { id: 3, icon: CircleCheck, title: 'Se cerró «Informe anual»', time: 'hace 3 h' },
+  { id: 4, icon: FileUp, title: 'Luis subió 3 archivos', time: 'ayer' },
+  { id: 5, icon: UserPlus, title: 'Inés se sumó a «Catálogo digital»', time: 'ayer' },
+]
+
+// El molde de las tarjetas de esta pantalla (el mismo de Ajustes).
+const panel = 'min-w-0 rounded-[14px] bg-surface p-5 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.1)]'
+
 export default function Tablero() {
   const [item, setItem] = useState('proyectos')
   const [range, setRange] = useState('mes')
+  const [searching, setSearching] = useState(false)
+  const [client, setClient] = useState(null)
+  const [state, setState] = useState('todos')
+
+  // Ctrl K (o Cmd K) abre la paleta.
+  useEffect(() => {
+    const onKey = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        setSearching(true)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
+  const paletteGroups = useMemo(
+    () => [
+      {
+        heading: 'Ir a',
+        items: demoGroups.flatMap((g) => g.items).map((i) => ({ id: i.id, label: i.label, icon: i.icon, onSelect: () => setItem(i.id) })),
+      },
+      { heading: 'Acciones', items: [{ id: 'new', label: 'Nuevo proyecto', icon: Plus, shortcut: ['N'] }] },
+    ],
+    [],
+  )
 
   return (
     <div data-example className="flex min-h-screen gap-4 p-4">
@@ -97,6 +143,11 @@ export default function Tablero() {
             <p className="mt-1 text-[15px] text-muted">12 activos · 3 con entrega esta semana</p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
+            <Button variant="off" shape="rect" size="sm" onClick={() => setSearching(true)}>
+              <Search size={15} />
+              Buscar…
+              <Kbd keys={['Ctrl', 'K']} />
+            </Button>
             <Segmented
               label="Período"
               size="sm"
@@ -121,7 +172,20 @@ export default function Tablero() {
           <Stat label="Avance general" value="68%" delta="+6%" icon={ChartLine} trend={[41, 45, 50, 52, 58, 62, 68]} />
         </div>
 
-        <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_19rem]">
+        <div className="grid items-stretch gap-4 md:grid-cols-2 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+          <section className={panel} aria-label="Avance del equipo">
+            <h2 className="m-0 text-[15px] font-semibold text-white">Avance del equipo</h2>
+            <p className="mt-0.5 mb-4 text-sm text-muted">Últimas ocho semanas</p>
+            <LineChart data={progress} label="Avance general por semana" format={(v) => `${v}%`} height={170} />
+          </section>
+          <section className={panel} aria-label="Proyectos por estado">
+            <h2 className="m-0 text-[15px] font-semibold text-white">Proyectos por estado</h2>
+            <p className="mt-0.5 mb-4 text-sm text-muted">12 activos</p>
+            <DonutChart data={byState} label="Proyectos por estado" centerValue="12" centerLabel="activos" height={136} />
+          </section>
+        </div>
+
+        <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_19rem]">
           <Table
             label="Proyectos"
             title="Proyectos activos"
@@ -129,10 +193,31 @@ export default function Tablero() {
             search="Buscar proyecto…"
             pageSize={5}
             toolbar={
-              <Button variant="off" shape="rect" size="sm">
-                <SlidersHorizontal size={15} />
-                Filtros
-              </Button>
+              <Popover
+                label="Filtros"
+                placement="bottom-end"
+                trigger={(p) => (
+                  <Button variant="off" shape="rect" size="sm" {...p}>
+                    <SlidersHorizontal size={15} />
+                    Filtros
+                  </Button>
+                )}
+              >
+                <div className="grid w-64 gap-4">
+                  <Combobox label="Cliente" options={clients} value={client} onChange={setClient} placeholder="Todos" />
+                  <Segmented
+                    label="Estado"
+                    size="sm"
+                    value={state}
+                    onChange={setState}
+                    options={[
+                      { value: 'todos', label: 'Todos' },
+                      { value: 'curso', label: 'En curso' },
+                      { value: 'revision', label: 'Revisión' },
+                    ]}
+                  />
+                </div>
+              </Popover>
             }
             columns={columns}
             rows={projects}
@@ -142,11 +227,14 @@ export default function Tablero() {
               </Button>
             )}
           />
-          <div className="grid gap-4">
-            <Calendar defaultValue={new Date(2026, 11, 10)} />
-            <Alert tone="lit" title="Rediseño del sitio web">Vence mañana. Falta la revisión final.</Alert>
-          </div>
+          <section className={panel} aria-label="Actividad">
+            <h2 className="m-0 text-[15px] font-semibold text-white">Actividad</h2>
+            <p className="mt-0.5 mb-5 text-sm text-muted">Lo último, arriba</p>
+            <ActivityFeed label="Actividad del equipo" items={activity} />
+          </section>
         </div>
+
+        <CommandPalette open={searching} onClose={() => setSearching(false)} groups={paletteGroups} label="Buscar en el tablero" />
       </main>
     </div>
   )

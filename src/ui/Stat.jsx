@@ -1,24 +1,15 @@
 import { useId } from 'react'
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react'
+import { smoothPath } from './chartMath.js'
 import { cx } from './cx.js'
 
-// Convierte una lista de números en un trazo suave (curva de Catmull-Rom pasada a Bézier) dentro de 100 x 32.
+// Convierte una lista de números en un trazo suave dentro de 100 x 32.
 function trace(values) {
   const min = Math.min(...values)
   const max = Math.max(...values)
   const span = max - min || 1
   const pts = values.map((v, i) => [(i / (values.length - 1)) * 100, 4 + (1 - (v - min) / span) * 24])
-  let d = `M ${pts[0][0]} ${pts[0][1]}`
-  for (let i = 0; i < pts.length - 1; i++) {
-    const p0 = pts[i - 1] ?? pts[i]
-    const p1 = pts[i]
-    const p2 = pts[i + 1]
-    const p3 = pts[i + 2] ?? p2
-    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6]
-    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6]
-    d += ` C ${c1[0]} ${c1[1]} ${c2[0]} ${c2[1]} ${p2[0]} ${p2[1]}`
-  }
-  return { d, last: pts[pts.length - 1] }
+  return { d: smoothPath(pts), last: pts[pts.length - 1] }
 }
 
 /**

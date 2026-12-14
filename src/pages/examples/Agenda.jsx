@@ -1,6 +1,6 @@
-import { useState } from 'react'
-import { CircleCheck, Ellipsis, Plus, X } from 'lucide-react'
-import { Alert, Avatar, Badge, Button, Calendar, Checkbox, Segmented, Table } from '../../ui.jsx'
+import { useEffect, useMemo, useState } from 'react'
+import { CalendarPlus, CircleCheck, Ellipsis, Plus, Search, UserRoundPlus, X } from 'lucide-react'
+import { Alert, Avatar, Badge, Button, Calendar, Checkbox, Combobox, CommandPalette, EmptyState, Kbd, Popover, Segmented, Table } from '../../ui.jsx'
 import Navbar from '../../nav/navbar/Navbar.jsx'
 
 // Una agenda de turnos hecha solo con componentes de Arclit. Sirve de ejemplo y, con una captura, de imagen de la
@@ -12,6 +12,13 @@ const turns = [
   { id: 3, time: '11:15', client: 'Camila Soto', service: 'Estudio completo', pro: 'Dra. Paz', state: 'En sala', lit: true },
   { id: 4, time: '12:00', client: 'Tomás Acuña', service: 'Consulta inicial', pro: 'Dr. Rey', state: 'Pendiente' },
   { id: 5, time: '15:30', client: 'Valentina Ríos', service: 'Control mensual', pro: 'Dra. Paz', state: 'Pendiente' },
+]
+
+const patients = [...turns.map((t) => t.client), 'Ramiro Quiroga', 'Julieta Páez', 'Nicolás Vega'].map((name) => ({ value: name, label: name }))
+const pros = [
+  { value: 'paz', label: 'Dra. Paz' },
+  { value: 'rey', label: 'Dr. Rey' },
+  { value: 'ferrer', label: 'Lic. Ferrer' },
 ]
 
 const columns = [
@@ -47,6 +54,35 @@ export default function Agenda() {
   const [page, setPage] = useState('agenda')
   const [view, setView] = useState('dia')
   const [chosen, setChosen] = useState(() => new Set())
+  const [searching, setSearching] = useState(false)
+  const [patient, setPatient] = useState(null)
+  const [pro, setPro] = useState('paz')
+
+  // Ctrl K (o Cmd K) abre la paleta.
+  useEffect(() => {
+    const onKey = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        setSearching(true)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
+  const paletteGroups = useMemo(
+    () => [
+      { heading: 'Pacientes', items: turns.map((t) => ({ id: 'p' + t.id, label: t.client, hint: t.time, icon: UserRoundPlus })) },
+      {
+        heading: 'Acciones',
+        items: [
+          { id: 'new', label: 'Nuevo turno', icon: CalendarPlus, shortcut: ['N'] },
+          { id: 'week', label: 'Ver la semana', icon: Plus },
+        ],
+      },
+    ],
+    [],
+  )
 
   return (
     <div data-example className="min-h-screen">
@@ -66,7 +102,18 @@ export default function Agenda() {
             { id: 'informes', label: 'Informes' },
             { id: 'ajustes', label: 'Ajustes' },
           ]}
-          actions={<Avatar name="Agustín Sosa" size="sm" status="online" />}
+          actions={
+            <>
+              <Button variant="off" shape="rect" size="sm" aria-label="Ir a… (Ctrl K)" onClick={() => setSearching(true)}>
+                <Search size={15} />
+                <span className="hidden sm:inline">Ir a…</span>
+                <span className="hidden sm:inline-flex">
+                  <Kbd keys={['Ctrl', 'K']} />
+                </span>
+              </Button>
+              <Avatar name="Agustín Sosa" size="sm" status="online" />
+            </>
+          }
         />
 
         <header className="flex flex-wrap items-center justify-between gap-4 pt-12 pb-8">
@@ -86,16 +133,36 @@ export default function Agenda() {
                 { value: 'mes', label: 'Mes' },
               ]}
             />
-            <Button shape="rect" size="sm">
-              <Plus size={16} />
-              Nuevo turno
-            </Button>
+            <Popover
+              label="Nuevo turno"
+              placement="bottom-end"
+              trigger={(p) => (
+                <Button shape="rect" size="sm" {...p}>
+                  <Plus size={16} />
+                  Nuevo turno
+                </Button>
+              )}
+            >
+              <div className="grid w-72 gap-4">
+                <Combobox label="Paciente" options={patients} value={patient} onChange={setPatient} placeholder="Buscar paciente" />
+                <Combobox label="Profesional" options={pros} value={pro} onChange={setPro} />
+                <Button shape="rect" size="sm">
+                  Reservar a las 16:30
+                </Button>
+              </div>
+            </Popover>
           </div>
         </header>
 
         <div className="grid items-start gap-6 lg:grid-cols-[19rem_minmax(0,1fr)]">
           <div className="grid gap-5">
             <Calendar defaultValue={new Date(2026, 11, 10)} />
+            <div className="rounded-[14px] bg-surface shadow-[inset_0_0_0_1px_rgb(255_255_255/0.1)]">
+              <p className="m-0 px-5 pt-5 text-sm font-semibold text-white">Lista de espera</p>
+              <EmptyState icon={CalendarPlus} title="Nadie en lista de espera" action={<Button shape="rect" size="sm">Agregar paciente</Button>}>
+                Si se libera un horario, lo vas a ver acá.
+              </EmptyState>
+            </div>
             <div className="grid gap-3 rounded-[14px] bg-surface p-5 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.1)]">
               <p className="m-0 text-sm font-semibold text-white">Profesionales</p>
               <Checkbox defaultChecked>Dra. Paz</Checkbox>
@@ -142,6 +209,7 @@ export default function Agenda() {
           </div>
         </div>
       </div>
+      <CommandPalette open={searching} onClose={() => setSearching(false)} groups={paletteGroups} label="Ir a un paciente o una acción" />
     </div>
   )
 }

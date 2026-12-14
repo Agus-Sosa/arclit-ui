@@ -5,6 +5,7 @@
   /* La tarjeta: barra arriba (opcional), la tabla en el medio y un pie (opcional). */
   .table-card {
     --row-y: 0.8rem;
+    position: relative; /* contiene los textos solo-lectores (absolutos); si no, uno de la última columna ensanchaba la página */
     overflow: hidden;
     width: 100%;
     border-radius: var(--r-lg);

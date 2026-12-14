@@ -1,0 +1,171 @@
+/* Campo con búsqueda. Se carga desde arclit.css con @import. El campo usa el mismo aspecto que el Campo
+   (.field + .arc-ring, de arclit.css); la lista aparece debajo (o arriba, si abajo no hay lugar). */
+@layer components {
+  .combobox {
+    position: relative;
+    width: 100%;
+  }
+  .combobox-anchor {
+    position: relative;
+  }
+  .combobox-label {
+    display: block;
+    margin-bottom: 0.375rem;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .combobox-field {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    height: 3rem;
+    padding: 0 1rem;
+  }
+  .combobox-input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    outline: none;
+  }
+  .combobox-input::placeholder {
+    color: rgb(138 148 158 / 0.6);
+  }
+  .combobox-input:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .combobox-chevron {
+    flex: none;
+    color: var(--muted);
+    transition:
+      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.3s ease;
+  }
+  .combobox-field[data-open] .combobox-chevron {
+    color: rgb(var(--glow-light));
+    transform: rotate(180deg);
+  }
+  /* Con el foco o abierto, el arco se enciende, igual que en el Campo. */
+  .combobox-field:focus-within,
+  .combobox-field[data-open] {
+    border-color: rgb(190 228 255 / 0.85);
+    box-shadow: inset 0 -16px 18px -12px rgb(var(--glow) / 0.85);
+  }
+  .combobox-field:focus-within::after,
+  .combobox-field[data-open]::after {
+    opacity: 1;
+  }
+
+  .combobox-list {
+    position: absolute;
+    z-index: 30;
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: 6px;
+    overflow-y: auto;
+    list-style: none;
+    border-radius: var(--r-lg);
+    background: #171c23;
+    border: 1px solid rgb(255 255 255 / 0.14);
+    box-shadow:
+      0 24px 48px -16px rgb(0 0 0 / 0.8),
+      0 0 0 1px rgb(0 0 0 / 0.35);
+    scrollbar-width: thin;
+    scrollbar-color: rgb(255 255 255 / 0.18) transparent;
+    animation: combobox-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .combobox-list[data-side="bottom"] {
+    top: calc(100% + 0.5rem);
+    transform-origin: 50% 0;
+  }
+  .combobox-list[data-side="top"] {
+    bottom: calc(100% + 0.5rem);
+    transform-origin: 50% 100%;
+    animation-name: combobox-in-up;
+  }
+
+  .combobox-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: var(--r-sm);
+    color: #d5dbe1;
+    font-size: 14.5px;
+    cursor: pointer;
+    transition:
+      background-color 0.18s ease,
+      color 0.18s ease;
+  }
+  /* La opción con la luz puesta: la mejor coincidencia, o donde está el mouse o el teclado. */
+  .combobox-option[data-active] {
+    background: linear-gradient(90deg, rgb(var(--glow) / 0.3), rgb(var(--glow) / 0.08));
+    box-shadow: inset 0 0 0 1px rgb(var(--glow-light) / 0.2);
+    color: #fff;
+  }
+  .combobox-option[aria-disabled="true"] {
+    opacity: 0.35;
+    cursor: default;
+  }
+  /* Al escribir, lo que no coincide se apaga y lo que coincide se enciende. */
+  .combobox-text[data-searching] {
+    color: #8a949e;
+  }
+  .combobox-option[data-active] .combobox-text[data-searching] {
+    color: #b8c0c8;
+  }
+  .combobox-match {
+    background: none;
+    color: rgb(var(--glow-light));
+    text-shadow: 0 0 12px rgb(var(--glow) / 0.9);
+    font-weight: 600;
+  }
+  /* La opción elegida deja un punto encendido. */
+  .combobox-dot {
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: rgb(var(--glow-light));
+    box-shadow: 0 0 10px rgb(var(--glow) / 0.95);
+  }
+  .combobox-empty {
+    padding: 0.9rem 0.75rem;
+    color: var(--muted);
+    font-size: 14px;
+    text-align: center;
+  }
+
+  @keyframes combobox-in {
+    from {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.98);
+    }
+  }
+  @keyframes combobox-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(6px) scale(0.98);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .combobox-list,
+    .combobox-list[data-side] {
+      animation: none;
+    }
+    .combobox-chevron,
+    .combobox-option {
+      transition: none;
+    }
+  }
+}

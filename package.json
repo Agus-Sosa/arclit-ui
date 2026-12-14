@@ -33,7 +33,8 @@
     "preview": "vite preview",
     "build:lib": "vite build -c vite.lib.config.js",
     "build:registry": "node scripts/build-registry.mjs",
-    "capture:hero": "node scripts/capture-hero.mjs"
+    "capture:hero": "node scripts/capture-hero.mjs",
+    "test": "node --test"
   },
   "peerDependencies": {
     "lucide-react": ">=0.400.0",

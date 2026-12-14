@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { BellRing, CreditCard, Shield, UserRound } from 'lucide-react'
-import { Avatar, Badge, Button, Field, Progress, Segmented, Select, Switch, Textarea } from '../../ui.jsx'
+import { BellRing, CreditCard, KeyRound, Shield, UserRound } from 'lucide-react'
+import { Avatar, Badge, Button, Combobox, EmptyState, Field, Popover, Progress, Segmented, Select, Switch, Textarea } from '../../ui.jsx'
 import { Sidebar, SidebarUser } from '../../nav/sidebar/Sidebar.jsx'
 import { demoBrand, demoMark } from '../docs/sidebarDemo.jsx'
 
@@ -25,8 +25,17 @@ const languages = [
 ]
 const zones = [
   { value: 'ba', label: 'Buenos Aires (GMT-3)' },
+  { value: 'sp', label: 'São Paulo (GMT-3)' },
+  { value: 'scl', label: 'Santiago (GMT-3)' },
+  { value: 'bog', label: 'Bogotá (GMT-5)' },
+  { value: 'lim', label: 'Lima (GMT-5)' },
   { value: 'mx', label: 'Ciudad de México (GMT-6)' },
+  { value: 'ny', label: 'Nueva York (GMT-5)' },
+  { value: 'la', label: 'Los Ángeles (GMT-8)' },
+  { value: 'lis', label: 'Lisboa (GMT+0)' },
   { value: 'mad', label: 'Madrid (GMT+1)' },
+  { value: 'ber', label: 'Berlín (GMT+1)' },
+  { value: 'rom', label: 'Roma (GMT+1)' },
 ]
 
 function Card({ title, description, children }) {
@@ -92,32 +101,39 @@ export default function Ajustes() {
         </header>
 
         <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-          <Card title="Perfil" description="Así te ve el resto del equipo.">
-            <div className="flex items-center gap-4">
-              <Avatar name="Agustín Sosa" size="lg" status="online" />
-              <div className="flex flex-wrap gap-2">
-                <Button variant="off" shape="rect" size="sm">
-                  Cambiar foto
-                </Button>
-                <Button variant="ghost" shape="rect" size="sm">
-                  Quitar
-                </Button>
+          <div className="grid gap-5">
+            <Card title="Perfil" description="Así te ve el resto del equipo.">
+              <div className="flex items-center gap-4">
+                <Avatar name="Agustín Sosa" size="lg" status="online" />
+                <div className="flex flex-wrap gap-2">
+                  <Button variant="off" shape="rect" size="sm">
+                    Cambiar foto
+                  </Button>
+                  <Button variant="ghost" shape="rect" size="sm">
+                    Quitar
+                  </Button>
+                </div>
               </div>
-            </div>
-            <div className="grid grid-cols-[minmax(0,1fr)] gap-5 sm:grid-cols-2">
-              <Field label="Nombre" defaultValue="Agustín Sosa" />
-              <Field label="Correo" type="email" defaultValue="agus@estudio.com" />
-              <Select label="Idioma" options={languages} defaultValue="es" />
-              <Select label="Zona horaria" options={zones} defaultValue="ba" />
-            </div>
-            <Textarea label="Sobre mí" rows={3} defaultValue="Desarrollo interfaces y me gusta que cada pantalla tenga una sola cosa importante." />
-            <div className="flex justify-end gap-3">
-              <Button variant="off" shape="rect">
-                Descartar
-              </Button>
-              <Button shape="rect">Guardar cambios</Button>
-            </div>
-          </Card>
+              <div className="grid grid-cols-[minmax(0,1fr)] gap-5 sm:grid-cols-2">
+                <Field label="Nombre" defaultValue="Agustín Sosa" />
+                <Field label="Correo" type="email" defaultValue="agus@estudio.com" />
+                <Select label="Idioma" options={languages} defaultValue="es" />
+                <Combobox label="Zona horaria" options={zones} defaultValue="ba" />
+              </div>
+              <Textarea label="Sobre mí" rows={3} defaultValue="Desarrollo interfaces y me gusta que cada pantalla tenga una sola cosa importante." />
+              <div className="flex justify-end gap-3">
+                <Button variant="off" shape="rect">
+                  Descartar
+                </Button>
+                <Button shape="rect">Guardar cambios</Button>
+              </div>
+            </Card>
+              <Card title="Claves de acceso" description="Para conectar Faro con tus herramientas.">
+                <EmptyState icon={KeyRound} title="Todavía no creaste claves" action={<Button shape="rect" size="sm">Crear una clave</Button>} className="!py-4">
+                  Una clave deja que otra herramienta lea tus informes.
+                </EmptyState>
+              </Card>
+          </div>
 
           <div className="grid gap-5">
             <Card title="Notificaciones" description="Elegí qué querés recibir.">
@@ -137,9 +153,28 @@ export default function Ajustes() {
             <Card title="Tu plan" description="Se renueva el 28 de diciembre.">
               <div className="flex items-center justify-between gap-3">
                 <span className="text-[15px] font-medium text-white">Equipo</span>
-                <Badge tone="lit" dot>
-                  Activo
-                </Badge>
+                <div className="flex items-center gap-2">
+                  <Popover
+                    label="Qué incluye el plan Equipo"
+                    placement="bottom-end"
+                    trigger={(p) => (
+                      <Button variant="ghost" shape="rect" size="xs" {...p}>
+                        ¿Qué incluye?
+                      </Button>
+                    )}
+                  >
+                    <p className="m-0 mb-2 font-medium text-white">Plan Equipo</p>
+                    <ul className="m-0 grid list-none gap-1.5 p-0 text-sm text-muted">
+                      <li>10 sitios</li>
+                      <li>500.000 visitas al mes</li>
+                      <li>Objetivos y alertas</li>
+                      <li>Soporte por correo</li>
+                    </ul>
+                  </Popover>
+                  <Badge tone="lit" dot>
+                    Activo
+                  </Badge>
+                </div>
               </div>
               <div className="grid gap-4">
                 <Progress value={72} label="Visitas del mes" showValue />

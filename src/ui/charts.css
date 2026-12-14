@@ -1,0 +1,315 @@
+/* Gráficos. Se carga desde arclit.css con @import. Un solo dato está encendido; el resto, apagado. */
+@layer components {
+  .chart {
+    --chart-h: 160px;
+    display: grid;
+    gap: 0.6rem;
+    border-radius: var(--r-md);
+    outline: none;
+    touch-action: pan-y;
+  }
+  .chart:focus-visible {
+    box-shadow: 0 0 0 2px rgb(var(--glow-light) / 0.6);
+  }
+
+  .chart-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    min-height: 1.75rem;
+  }
+  .chart-readout {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .chart-readout-label {
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .chart-readout-value {
+    color: #fff;
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .chart-plot {
+    position: relative;
+    height: var(--chart-h);
+  }
+  .chart-plot svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  /* Línea */
+  .chart-grid {
+    stroke: rgb(255 255 255 / 0.05);
+    stroke-width: 1;
+  }
+  .chart-zero-line {
+    stroke: rgb(255 255 255 / 0.12);
+    stroke-width: 1;
+  }
+  .chart-stop-dim {
+    stop-color: rgb(var(--glow));
+    stop-opacity: 0.14;
+  }
+  .chart-stop-lit {
+    stop-color: rgb(var(--glow-light));
+    stop-opacity: 1;
+  }
+  .chart-stop-after {
+    stop-color: rgb(var(--glow));
+    stop-opacity: 0.26;
+  }
+  .chart-area-top {
+    stop-color: rgb(var(--glow));
+    stop-opacity: 0.26;
+  }
+  .chart-area-bottom {
+    stop-color: rgb(var(--glow));
+    stop-opacity: 0;
+  }
+  .chart-dot {
+    position: absolute;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: rgb(var(--glow-light));
+    box-shadow:
+      0 0 0 4px rgb(var(--glow) / 0.25),
+      0 0 14px rgb(var(--glow));
+    transform: translate(-50%, -50%);
+    transition:
+      left 0.16s ease-out,
+      top 0.16s ease-out;
+    pointer-events: none;
+  }
+  .chart-beam {
+    position: absolute;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, rgb(var(--glow-light) / 0.55), transparent);
+    transform: translateX(-50%);
+    transition: left 0.16s ease-out;
+    pointer-events: none;
+  }
+
+  /* Barras */
+  .chart-bars {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: 6px;
+  }
+  .chart-zero {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgb(255 255 255 / 0.12);
+  }
+  .chart-bar {
+    position: relative;
+    border-radius: var(--r-sm);
+  }
+  .chart-bar[data-active]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(to top, rgb(var(--glow) / 0.16), transparent 85%);
+  }
+  .chart-bar-fill {
+    position: absolute;
+    left: 14%;
+    right: 14%;
+    min-height: 2px;
+    border-radius: 6px 6px 2px 2px;
+    background: rgb(var(--glow) / 0.3);
+    transition:
+      background 0.16s ease-out,
+      box-shadow 0.16s ease-out;
+  }
+  .chart-bar[data-negative] .chart-bar-fill {
+    border-radius: 2px 2px 6px 6px;
+  }
+  .chart-bar[data-near] .chart-bar-fill {
+    box-shadow: inset 0 1px 0 rgb(var(--glow-light) / 0.3);
+  }
+  .chart-bar[data-active] .chart-bar-fill {
+    background: linear-gradient(to top, rgb(var(--glow) / 0.7), rgb(var(--glow-light)));
+    box-shadow:
+      0 0 20px -2px rgb(var(--glow) / 0.95),
+      inset 0 1px 0 rgb(255 255 255 / 0.4);
+  }
+
+  /* Dona */
+  .chart-donut {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .chart-donut-plot {
+    position: relative;
+    width: var(--chart-h);
+    height: var(--chart-h);
+  }
+  .chart-donut-plot svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .chart-arc {
+    stroke: rgb(var(--glow) / var(--tint, 0.3));
+    stroke-width: 9;
+    stroke-linecap: butt;
+    pointer-events: stroke;
+    transition:
+      stroke 0.16s ease-out,
+      stroke-width 0.16s ease-out,
+      filter 0.16s ease-out;
+  }
+  .chart-arc[data-active] {
+    stroke: rgb(var(--glow-light));
+    stroke-width: 12;
+    filter: drop-shadow(0 0 6px rgb(var(--glow) / 0.95));
+  }
+  .chart-donut-center {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 0.15rem;
+    margin: 0;
+    text-align: center;
+    pointer-events: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .chart-donut-center strong {
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .chart-donut-center span {
+    max-width: 70%;
+    overflow: hidden;
+    color: var(--muted);
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .chart-legend {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .chart-legend li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.35rem 0.6rem;
+    border-radius: var(--r-sm);
+    color: #aab4be;
+    font-size: 14px;
+    outline: none;
+    transition: background 0.16s ease-out;
+  }
+  .chart-legend li:focus-visible {
+    box-shadow: 0 0 0 2px rgb(var(--glow-light) / 0.6);
+  }
+  .chart-legend li[data-active] {
+    background: rgb(255 255 255 / 0.06);
+    color: #fff;
+  }
+  .chart-swatch {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: rgb(var(--glow) / var(--tint, 0.3));
+  }
+  .chart-legend li[data-active] .chart-swatch {
+    background: rgb(var(--glow-light));
+    box-shadow: 0 0 10px rgb(var(--glow));
+  }
+  .chart-legend-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .chart-legend-value {
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 30rem) {
+    .chart-donut {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+    }
+    .chart-legend {
+      width: 100%;
+    }
+  }
+
+  /* Eje */
+  .chart-axis {
+    position: relative;
+    height: 1.1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .chart-axis li {
+    position: absolute;
+    top: 0;
+    color: #6f7882;
+    font-size: 11px;
+    white-space: nowrap;
+    transform: translateX(-50%);
+  }
+  .chart-axis li[hidden] {
+    display: none;
+  }
+  .chart-axis li[data-edge="start"] {
+    transform: none;
+  }
+  .chart-axis li[data-edge="end"] {
+    transform: translateX(-100%);
+  }
+  .chart-axis li[data-active] {
+    color: rgb(var(--glow-light));
+  }
+
+  .chart-empty {
+    min-height: var(--chart-h);
+    place-items: center;
+    border: 1px dashed rgb(255 255 255 / 0.12);
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .chart-empty p {
+    margin: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chart-dot,
+    .chart-beam,
+    .chart-bar-fill,
+    .chart-arc,
+    .chart-legend li {
+      transition: none;
+    }
+  }
+}

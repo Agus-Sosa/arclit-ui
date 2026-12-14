@@ -2,6 +2,10 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, Calendar, ChartColumn, LayoutDashboard, Settings, Table2, ToggleRight, Globe, Layers, SquareMousePointer } from 'lucide-react'
 import Navbar from '../nav/navbar/Navbar.jsx'
 import { Button } from '../ui.jsx'
+import { groups } from './docs/DocsLayout.jsx'
+
+// Cuántos componentes hay: las páginas del grupo "Componentes" del menú de la documentación (sin los rótulos de subcategoría).
+const componentCount = groups.find((g) => g.title === 'Componentes').items.filter((item) => item.to).length
 
 // La barra del sitio, en la portada: la propia Barra superior de Arclit, con los enlaces a la vista.
 // (En la documentación sigue la isla, que ahí acompaña a la barra lateral.)
@@ -16,7 +20,7 @@ const items = [
       { id: 'calendario', label: 'Calendario', desc: 'Elegí un día, con teclado', icon: Calendar, to: '/componentes/calendario' },
       { id: 'cifra', label: 'Cifra', desc: 'Un número con su rastro de luz', icon: ChartColumn, to: '/componentes/cifra' },
       { id: 'interruptor', label: 'Interruptor', desc: 'Encendido o apagado', icon: ToggleRight, to: '/componentes/interruptor' },
-      { id: 'todos', label: 'Ver todos', desc: 'Los 39 componentes', icon: Layers, to: '/componentes' },
+      { id: 'todos', label: 'Ver todos', desc: `Los ${componentCount} componentes`, icon: Layers, to: '/componentes' },
     ],
   },
   {

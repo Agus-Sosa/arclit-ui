@@ -29,6 +29,12 @@ import ControlSegmentado from './pages/docs/ControlSegmentado.jsx'
 import CampoNumerico from './pages/docs/CampoNumerico.jsx'
 import TarjetaDePlan from './pages/docs/TarjetaDePlan.jsx'
 import Cifra from './pages/docs/Cifra.jsx'
+import Actividad from './pages/docs/Actividad.jsx'
+import Graficos from './pages/docs/Graficos.jsx'
+import PaletaDeComandos from './pages/docs/PaletaDeComandos.jsx'
+import CampoConBusqueda from './pages/docs/CampoConBusqueda.jsx'
+import EstadoVacio from './pages/docs/EstadoVacio.jsx'
+import PopoverPage from './pages/docs/PopoverPage.jsx'
 import Etiqueta from './pages/docs/Etiqueta.jsx'
 import DeslizadorDeRango from './pages/docs/DeslizadorDeRango.jsx'
 import Progreso from './pages/docs/Progreso.jsx'
@@ -107,6 +113,12 @@ export default function App() {
           <Route path="campo-numerico" element={<CampoNumerico />} />
           <Route path="tarjeta-de-plan" element={<TarjetaDePlan />} />
           <Route path="cifra" element={<Cifra />} />
+          <Route path="graficos" element={<Graficos />} />
+          <Route path="actividad" element={<Actividad />} />
+          <Route path="paleta-de-comandos" element={<PaletaDeComandos />} />
+          <Route path="popover" element={<PopoverPage />} />
+          <Route path="estado-vacio" element={<EstadoVacio />} />
+          <Route path="campo-con-busqueda" element={<CampoConBusqueda />} />
           <Route path="etiqueta" element={<Etiqueta />} />
           <Route path="deslizador-de-rango" element={<DeslizadorDeRango />} />
           <Route path="progreso" element={<Progreso />} />

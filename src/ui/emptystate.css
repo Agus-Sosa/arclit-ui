@@ -1,0 +1,66 @@
+/* Estado vacío. Se carga desde arclit.css con @import. Una lámpara apagada: solo la acción tiene luz. */
+@layer components {
+  .empty {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  /* El halo: tres anillos de líneas finas, apagados. */
+  .empty-halo {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    margin-bottom: 0.75rem;
+    border-radius: 50%;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    color: #6f7882;
+  }
+  .empty-halo::before,
+  .empty-halo::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    border: 1px dashed rgb(255 255 255 / 0.08);
+  }
+  .empty-halo::before {
+    inset: -0.65rem;
+  }
+  .empty-halo::after {
+    inset: -1.4rem;
+    border-style: solid;
+    border-color: rgb(255 255 255 / 0.04);
+  }
+  .empty-title {
+    margin: 0;
+    color: #c4cbd2;
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+  .empty-text {
+    margin: 0;
+    max-width: 26rem;
+    color: #8a949e;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  /* La acción es lo único encendido: tiene una luz debajo. */
+  .empty-action {
+    position: relative;
+    margin-top: 1rem;
+    isolation: isolate;
+  }
+  .empty-action::before {
+    content: "";
+    position: absolute;
+    inset: -1.25rem -2rem;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(var(--glow) / 0.4), transparent);
+    pointer-events: none;
+  }
+}

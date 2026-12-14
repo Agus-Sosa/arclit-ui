@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ArrowRight, ChartColumn, Clock3, Gauge, Layers, ShieldCheck, Users, Zap } from 'lucide-react'
-import { Accordion, Badge, Button, Field, PricingCard, Segmented, Stat } from '../../ui.jsx'
+import { Accordion, ActivityFeed, Badge, BarChart, Button, DonutChart, Field, PricingCard, Segmented, Stat } from '../../ui.jsx'
 import Navbar from '../../nav/navbar/Navbar.jsx'
 
 // Una web completa de un producto inventado ("Faro"), hecha solo con componentes de Arclit. Sirve de ejemplo y, con una
@@ -11,6 +11,22 @@ const features = [
   { icon: Zap, title: 'Listo en cinco minutos', text: 'Pegás una línea en tu sitio y empezás a ver visitas el mismo día.' },
   { icon: ShieldCheck, title: 'Privado por defecto', text: 'No usa cookies ni guarda datos personales de tus visitantes.' },
   { icon: Layers, title: 'Un panel para todo', text: 'Sitios, equipos y objetivos, ordenados en un solo lugar.' },
+]
+
+const visits = [
+  { label: 'Lun', value: 3200 },
+  { label: 'Mar', value: 3550 },
+  { label: 'Mié', value: 3400 },
+  { label: 'Jue', value: 4100 },
+  { label: 'Vie', value: 4650 },
+  { label: 'Sáb', value: 2800 },
+  { label: 'Dom', value: 3100 },
+]
+const sources = [
+  { label: 'Orgánico', value: 4200 },
+  { label: 'Directo', value: 2600 },
+  { label: 'Redes', value: 1500 },
+  { label: 'Correo', value: 900 },
 ]
 
 const plans = [
@@ -90,20 +106,52 @@ export default function Landing() {
           <Stat label="Tiempo en la página" value="2m 14s" delta="+8%" icon={Clock3} trend={[1.5, 1.7, 1.6, 1.9, 2.0, 2.1, 2.2]} />
         </section>
 
-        <section className="pb-24">
-          <h2 className="m-0 max-w-xl text-3xl font-semibold tracking-tight text-white">Todo lo que necesitás, y nada más.</h2>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2">
-            {features.map(({ icon: Icon, title, text }) => (
-              <div key={title} className="flex gap-4 rounded-[14px] bg-surface p-6 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.1)]">
-                <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-white/[0.06] text-glow">
-                  <Icon size={20} aria-hidden="true" />
-                </span>
-                <div>
-                  <h3 className="m-0 text-[17px] font-semibold text-white">{title}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-muted">{text}</p>
-                </div>
+        <section className="grid items-center gap-12 pb-24 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+          <div>
+            <h2 className="m-0 max-w-md text-3xl font-semibold tracking-tight text-white">Lo importante, en una pantalla.</h2>
+            <ul className="mt-9 grid gap-6 p-0">
+              {features.map(({ icon: Icon, title, text }) => (
+                <li key={title} className="flex list-none gap-4">
+                  <span className="mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-white/[0.06] text-glow">
+                    <Icon size={18} aria-hidden="true" />
+                  </span>
+                  <div>
+                    <h3 className="m-0 text-base font-semibold text-white">{title}</h3>
+                    <p className="mt-1 text-[15px] leading-relaxed text-muted">{text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="min-w-0 rounded-[18px] bg-surface p-5 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.12),0_30px_80px_-30px_rgb(var(--glow)/0.5)]" role="group" aria-label="Vista del panel de Faro">
+            <div className="mb-5 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-1.5" aria-hidden="true">
+                <span className="size-2.5 rounded-full bg-white/15" />
+                <span className="size-2.5 rounded-full bg-white/15" />
+                <span className="size-2.5 rounded-full bg-white/15" />
               </div>
-            ))}
+              <span className="text-sm text-muted">Esta semana · faro.app</span>
+            </div>
+            <div className="grid gap-6">
+              <div className="min-w-0">
+                <p className="m-0 mb-3 text-sm font-medium text-white">Visitas por día</p>
+                <BarChart data={visits} label="Visitas por día" height={130} />
+              </div>
+              <div className="min-w-0">
+                <p className="m-0 mb-3 text-sm font-medium text-white">De dónde llegan</p>
+                <DonutChart data={sources} label="Fuentes de tráfico" centerLabel="visitas" height={120} />
+              </div>
+            </div>
+            <div className="mt-6 border-t border-line pt-5">
+              <ActivityFeed
+                label="Lo que cambió"
+                items={[
+                  { id: 1, title: 'La conversión subió a 3,4 %', time: 'hoy' },
+                  { id: 2, title: 'Nuevo objetivo cumplido: registros', time: 'ayer' },
+                ]}
+              />
+            </div>
           </div>
         </section>
 

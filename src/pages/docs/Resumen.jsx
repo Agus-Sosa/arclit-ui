@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, ClipboardCheck, Copy, House, Plus, Users } from 'lucide-react'
+import { ArrowRight, ChevronDown, ClipboardCheck, Copy, House, Inbox, Plus, Users } from 'lucide-react'
 import IslandPreview from '../../nav/island/IslandPreview.jsx'
 import DockPreview from '../../nav/dock/DockPreview.jsx'
 import Navbar from '../../nav/navbar/Navbar.jsx'
@@ -7,7 +7,9 @@ import { Sidebar } from '../../nav/sidebar/Sidebar.jsx'
 import Tabs from '../../nav/tabs/Tabs.jsx'
 import {
   Accordion,
+  ActivityFeed,
   Alert,
+  EmptyState,
   AvatarGroup,
   Badge,
   Button,
@@ -17,6 +19,7 @@ import {
   Divider,
   Kbd,
   Field,
+  LineChart,
   Progress,
   RadioGroup,
   Skeleton,
@@ -160,6 +163,49 @@ export default function Resumen() {
             </div>
           </Card>
 
+          <Card to="/componentes/campo-con-busqueda" title="Campo con búsqueda" meta="Las letras que coinciden se encienden">
+            <div className="combobox w-full max-w-[14rem]">
+              <div className="combobox-anchor">
+                <div className="field arc-ring combobox-field" data-open="true">
+                  <span className="combobox-input flex items-center">ac</span>
+                  <ChevronDown size={18} aria-hidden="true" className="combobox-chevron" />
+                </div>
+                <ul className="combobox-list" style={{ position: 'relative', top: 'auto', marginTop: '0.5rem', animation: 'none' }}>
+                  <li className="combobox-option" data-active="true">
+                    <span className="combobox-text" data-searching="true">
+                      <mark className="combobox-match">Ac</mark>
+                      <span>ción</span>
+                    </span>
+                  </li>
+                  <li className="combobox-option">
+                    <span className="combobox-text" data-searching="true">
+                      <span>Re</span>
+                      <mark className="combobox-match">ac</mark>
+                      <span>ción</span>
+                    </span>
+                    <span className="combobox-dot" aria-hidden="true" />
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </Card>
+
+          <Card to="/componentes/estado-vacio" title="Estado vacío" meta="Todo apagado, salvo la acción">
+            <EmptyState icon={Inbox} title="Sin mensajes" action={<Button size="xs" tabIndex={-1}>Escribir</Button>} className="!p-2" />
+          </Card>
+
+          <Card to="/componentes/popover" title="Popover" meta="Un haz de luz une el botón con el panel">
+            <div className="grid justify-items-center">
+              <Button variant="off" size="xs" tabIndex={-1}>
+                Más información
+              </Button>
+              <div className="popover" data-side="bottom" style={{ position: 'relative', marginTop: '10px', '--ax': '50%', width: '13rem', animation: 'none' }}>
+                <span className="popover-beam" aria-hidden="true" />
+                <p className="m-0 text-sm text-muted">El plan se renueva solo cada mes.</p>
+              </div>
+            </div>
+          </Card>
+
           <Card to="/componentes/aviso" title="Aviso" meta="Se expande · línea de luz que se consume">
             <div className="toast" data-tone="lit" data-expanded="true" style={{ width: '16rem', animation: 'none' }}>
               <div className="toast-main">
@@ -267,6 +313,39 @@ export default function Resumen() {
 
           <Card to="/componentes/tecla" title="Tecla" meta="Un atajo de teclado">
             <Kbd keys={['Ctrl', 'K']} />
+          </Card>
+
+          <Card to="/componentes/paleta-de-comandos" title="Paleta de comandos" meta="Buscá y elegí con el teclado · Ctrl K">
+            <Kbd keys={['Ctrl', 'K']} />
+          </Card>
+
+          <Card to="/componentes/actividad" title="Actividad" meta="Una mecha: la luz en lo último">
+            <div className="w-full max-w-[14rem]">
+              <ActivityFeed
+                label="Ejemplo"
+                items={[
+                  { id: 1, title: 'Se publicó la versión', time: '5 min' },
+                  { id: 2, title: 'Se cerró una tarea', time: '2 h' },
+                  { id: 3, title: 'Luis se sumó', time: 'ayer' },
+                ]}
+              />
+            </div>
+          </Card>
+
+          <Card to="/componentes/graficos" title="Gráficos" meta="Línea · barras · el dato activo brilla">
+            <div className="w-full max-w-[16rem]">
+              <LineChart
+                label="Ejemplo"
+                height={70}
+                data={[
+                  { label: 'L', value: 12 },
+                  { label: 'M', value: 18 },
+                  { label: 'X', value: 15 },
+                  { label: 'J', value: 26 },
+                  { label: 'V', value: 31 },
+                ]}
+              />
+            </div>
           </Card>
 
           <Card to="/componentes/progreso" title="Progreso" meta="Con valor · indeterminado">
