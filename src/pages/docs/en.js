@@ -971,6 +971,7 @@ export default {
   "Rediseño": "Redesign",
   "Aplicar": "Apply",
   "Sin filtros aplicados.": "No filters applied.",
+  "Filtro aplicado: {name}": "Filter applied: {name}",
   "Escape cierra solo el popover.": "Escape closes only the popover.",
   "Abrir el modal": "Open the modal",
   "Invitar al equipo": "Invite the team",
