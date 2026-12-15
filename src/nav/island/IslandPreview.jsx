@@ -1,6 +1,8 @@
 import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react'
 import Tabs from '../tabs/Tabs.jsx'
 import { home, sections } from './islandData.js'
+import { useT } from '../../ui/Language.jsx'
+import { d } from '../../pages/docs/i18n.js'
 
 // Versión quieta de la isla, solo para mostrarla (la real flota arriba de la página y se anima).
 // Usa las mismas clases y los mismos datos que la isla de verdad.
@@ -9,6 +11,7 @@ import { home, sections } from './islandData.js'
 // - view="<clave de una sección>" (por ejemplo "components"): abierta, con las tarjetas de esa sección.
 // - group: la pestaña que se muestra (la clave de un grupo); si no se indica, la primera.
 export default function IslandPreview({ open = true, view = 'menu', label = 'Componentes', group }) {
+  const t = useT()
   const section = sections.find((s) => s.key === view)
   const wide = open && Boolean(section)
   const activeGroup = group ?? section?.groups?.[0]?.key
@@ -36,8 +39,8 @@ export default function IslandPreview({ open = true, view = 'menu', label = 'Com
       {open && !section && (
         <div className="grid gap-1 px-2.5 pt-1 pb-3">
           <div className="island-link flex flex-col rounded-2xl px-3.5 py-2.5">
-            <span className="text-[15px] font-medium">{home.label}</span>
-            <span className="text-[13px] opacity-70">{home.desc}</span>
+            <span className="text-[15px] font-medium">{d(home.label)}</span>
+            <span className="text-[13px] opacity-70">{d(home.desc)}</span>
           </div>
           {sections.map((s) => (
             <div
@@ -46,8 +49,8 @@ export default function IslandPreview({ open = true, view = 'menu', label = 'Com
               aria-current={s.label === label ? 'page' : undefined}
             >
               <span className="flex flex-col">
-                <span className="text-[15px] font-medium">{s.label}</span>
-                <span className="text-[13px] opacity-70">{s.desc}</span>
+                <span className="text-[15px] font-medium">{d(s.label)}</span>
+                <span className="text-[13px] opacity-70">{d(s.desc)}</span>
               </span>
               <ChevronRight size={18} />
             </div>
@@ -60,13 +63,13 @@ export default function IslandPreview({ open = true, view = 'menu', label = 'Com
           <div className="flex items-center justify-between pb-2">
             <span className="btn-ghost inline-flex h-9 items-center gap-1 rounded-full pr-3 pl-2 text-sm font-medium">
               <ChevronLeft size={18} />
-              {section.label}
+              {d(section.label)}
             </span>
             <div className="flex items-center">
               {loose.map((item) => (
                 <span key={item.to} className="btn-ghost inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium">
                   <item.icon size={15} />
-                  {item.label}
+                  {d(item.label)}
                 </span>
               ))}
               {section.overview && (
@@ -83,8 +86,8 @@ export default function IslandPreview({ open = true, view = 'menu', label = 'Com
                 preview
                 size="sm"
                 variant="line"
-                label={`Grupos de ${section.label.toLowerCase()}`}
-                items={section.groups.map((g) => ({ id: g.key, label: g.label }))}
+                label={t('nav.groups', d(section.label).toLowerCase())}
+                items={section.groups.map((g) => ({ id: g.key, label: d(g.label) }))}
                 value={activeGroup}
               />
             </div>
@@ -96,8 +99,8 @@ export default function IslandPreview({ open = true, view = 'menu', label = 'Com
                   <item.icon size={18} />
                 </span>
                 <span className="flex min-w-0 flex-col">
-                  <span className="text-[15px] font-medium">{item.label}</span>
-                  <span className="text-[13px] opacity-70">{item.desc}</span>
+                  <span className="text-[15px] font-medium">{d(item.label)}</span>
+                  <span className="text-[13px] opacity-70">{d(item.desc)}</span>
                 </span>
               </div>
             ))}

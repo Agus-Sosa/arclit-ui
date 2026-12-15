@@ -1,17 +1,17 @@
 import { useId, useRef, useState } from 'react'
 import { barRects, donutArcs, linePoints, smoothPath } from './chartMath.js'
 import { cx } from './cx.js'
+import { useLocaleTag, useT } from './Language.jsx'
 
-const defaultFormat = (v) => new Intl.NumberFormat('es-AR').format(v)
 const clamp = (n, lo, hi) => Math.min(Math.max(n, lo), hi)
 
 // Lo que dice el gráfico en palabras, para quien no lo ve.
-function summarize(data, fmt) {
+function summarize(data, fmt, t) {
   const first = data[0]
   const last = data[data.length - 1]
   if (data.length === 1) return `${first.label}: ${fmt(first.value)}.`
   const top = data.reduce((a, b) => (b.value > a.value ? b : a))
-  return `De ${first.label} (${fmt(first.value)}) a ${last.label} (${fmt(last.value)}). Máximo: ${fmt(top.value)} en ${top.label}.`
+  return t('chart.summary', first.label, fmt(first.value), last.label, fmt(last.value), fmt(top.value), top.label)
 }
 
 /**
@@ -20,16 +20,18 @@ function summarize(data, fmt) {
  * que pediste con `highlight` (por defecto, el último).
  */
 function Frame({ kind, data, label, format, height, highlight, className, style, children, ...props }) {
+  const t = useT()
+  const tag = useLocaleTag()
   const plotRef = useRef(null)
   const [picked, setPicked] = useState(null)
-  const fmt = format ?? defaultFormat
+  const fmt = format ?? ((v) => new Intl.NumberFormat(tag).format(v))
   const n = data.length
   const vars = { '--chart-h': `${height}px`, ...style }
 
   if (!n) {
     return (
       <div role="group" aria-label={label} className={cx('chart chart-empty', className)} style={vars} {...props}>
-        <p>Sin datos</p>
+        <p>{t('chart.noData')}</p>
       </div>
     )
   }
@@ -58,7 +60,7 @@ function Frame({ kind, data, label, format, height, highlight, className, style,
     <div
       role="group"
       aria-label={label}
-      aria-roledescription="gráfico"
+      aria-roledescription={t('chart.role')}
       tabIndex={0}
       data-kind={kind}
       className={cx('chart', className)}
@@ -76,7 +78,7 @@ function Frame({ kind, data, label, format, height, highlight, className, style,
         </p>
       </div>
 
-      <div ref={plotRef} className="chart-plot" role="img" aria-label={summarize(data, fmt)}>
+      <div ref={plotRef} className="chart-plot" role="img" aria-label={summarize(data, fmt, t)}>
         {children(active)}
       </div>
 
@@ -196,15 +198,17 @@ const CIRCLE = 2 * Math.PI * RADIUS
  * enciende ese segmento.
  */
 export function DonutChart({ data, label, format, height = 160, highlight, centerValue, centerLabel, className, style, ...props }) {
+  const t = useT()
+  const tag = useLocaleTag()
   const [picked, setPicked] = useState(null)
-  const fmt = format ?? defaultFormat
+  const fmt = format ?? ((v) => new Intl.NumberFormat(tag).format(v))
   const arcs = donutArcs(data.map((d) => d.value))
   const vars = { '--chart-h': `${height}px`, ...style }
 
   if (!arcs.length) {
     return (
       <div role="group" aria-label={label} className={cx('chart chart-empty', className)} style={vars} {...props}>
-        <p>Sin datos</p>
+        <p>{t('chart.noData')}</p>
       </div>
     )
   }
@@ -216,7 +220,7 @@ export function DonutChart({ data, label, format, height = 160, highlight, cente
   const drawn = arcs.filter((a) => a.fraction > 0).length
   const gap = drawn > 1 ? 1.2 : 0
   const showOwn = picked !== null || (centerValue === undefined && centerLabel === undefined)
-  const summary = `Total ${fmt(total)}. ${data.map((d, i) => `${d.label}: ${fmt(d.value)} (${percent(arcs[i])})`).join('; ')}.`
+  const summary = `${t('chart.total', fmt(total))} ${data.map((d, i) => `${d.label}: ${fmt(d.value)} (${percent(arcs[i])})`).join('; ')}.`
 
   return (
     <div role="group" aria-label={label} className={cx('chart chart-donut', className)} style={vars} {...props}>

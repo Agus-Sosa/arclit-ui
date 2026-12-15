@@ -5,26 +5,27 @@ import { Button, ConfirmModal, Field, Modal } from '../../ui.jsx'
 import modalCode from '../../ui/Modal.jsx?raw'
 import modalStyles from '../../ui/modal.css?raw'
 import { PageHeader, Preview, Section } from './parts.jsx'
+import { d, localized } from './i18n.js'
 
 const modalSource = modalCode + modalStyles
 
-const behaviors = [
-  ['Fondo', 'La página de atrás se desenfoca y se oscurece con un fundido, igual que cuando se abre la isla. La barra de scroll conserva su lugar, así que nada se corre al abrir.'],
-  ['Entrada', 'La ventana sube desde abajo con un poco de elasticidad y trae la luz subiendo desde su borde inferior. Al mismo tiempo, el arco de luz del borde se enciende desde abajo hacia los costados.'],
-  ['Tonos', 'tone="danger" vuelve la luz roja y tone="success" la vuelve verde: cambia el borde, el ícono y el botón principal de adentro. Sin tono, la luz es la del sistema.'],
-  ['Cerrar', 'Con la cruz, con Escape, con un clic en el fondo o con los botones de abajo. Todo llama a `onClose`: quien lo usa decide qué hacer.'],
-  ['Obligatorio', 'Con dismissible={false} no hay cruz, y Escape o un clic en el fondo no lo cierran: solo sacuden la ventana para avisar que hay que elegir. Se cierra únicamente desde los botones de abajo.'],
-  ['Con espera', 'ConfirmModal tiene una propiedad busy: mientras es verdadera, los botones se apagan, el principal muestra que está trabajando y el modal no se puede cerrar.'],
-  ['Foco', 'Al abrir, el foco queda atrapado adentro y el resto de la página no responde. Al cerrar, vuelve al botón que lo abrió. Esto lo hace el <dialog> nativo del navegador. El foco cae en el primer elemento (la cruz); en una confirmación cae en "Cancelar", la opción más segura, y en cualquier modal podés elegirlo con `data-autofocus`.'],
-  ['Scroll', 'Si el contenido es largo, se desplaza solo el cuerpo: la cabecera y los botones quedan a la vista, y el borde se desvanece del lado donde hay contenido escondido.'],
-  ['Pantalla angosta', 'Por debajo de 32 rem de ancho, la ventana ocupa todo el ancho y sube desde el borde de abajo, como una hoja, con los botones repartidos a lo ancho.'],
-  ['Tamaños', 'size="sm", "md" (por defecto) o "lg".'],
-  ['Movimiento reducido', 'Si el sistema lo pide, la ventana y el fondo aparecen sin animación, y el arco queda encendido de entrada.'],
-]
+const behaviors = localized(() => ([
+  [d("Fondo"), d("La página de atrás se desenfoca y se oscurece con un fundido, igual que cuando se abre la isla. La barra de scroll conserva su lugar, así que nada se corre al abrir.")],
+  [d("Entrada"), d("La ventana sube desde abajo con un poco de elasticidad y trae la luz subiendo desde su borde inferior. Al mismo tiempo, el arco de luz del borde se enciende desde abajo hacia los costados.")],
+  [d("Tonos"), d("tone=\"danger\" vuelve la luz roja y tone=\"success\" la vuelve verde: cambia el borde, el ícono y el botón principal de adentro. Sin tono, la luz es la del sistema.")],
+  [d("Cerrar"), d("Con la cruz, con Escape, con un clic en el fondo o con los botones de abajo. Todo llama a `onClose`: quien lo usa decide qué hacer.")],
+  [d("Obligatorio"), d("Con dismissible={false} no hay cruz, y Escape o un clic en el fondo no lo cierran: solo sacuden la ventana para avisar que hay que elegir. Se cierra únicamente desde los botones de abajo.")],
+  [d("Con espera"), d("ConfirmModal tiene una propiedad busy: mientras es verdadera, los botones se apagan, el principal muestra que está trabajando y el modal no se puede cerrar.")],
+  [d("Foco"), d("Al abrir, el foco queda atrapado adentro y el resto de la página no responde. Al cerrar, vuelve al botón que lo abrió. Esto lo hace el <dialog> nativo del navegador. El foco cae en el primer elemento (la cruz); en una confirmación cae en \"Cancelar\", la opción más segura, y en cualquier modal podés elegirlo con `data-autofocus`.")],
+  [d("Scroll"), d("Si el contenido es largo, se desplaza solo el cuerpo: la cabecera y los botones quedan a la vista, y el borde se desvanece del lado donde hay contenido escondido.")],
+  [d("Pantalla angosta"), d("Por debajo de 32 rem de ancho, la ventana ocupa todo el ancho y sube desde el borde de abajo, como una hoja, con los botones repartidos a lo ancho.")],
+  [d("Tamaños"), d("size=\"sm\", \"md\" (por defecto) o \"lg\".")],
+  [d("Movimiento reducido"), d("Si el sistema lo pide, la ventana y el fondo aparecen sin animación, y el arco queda encendido de entrada.")],
+]))
 
 const clauses = Array.from({ length: 9 }, (_, i) => ({
   n: i + 1,
-  text: 'El servicio se presta tal como está descripto en este documento. Cualquier cambio se comunica con anticipación y queda registrado junto con la fecha en que entra en vigencia.',
+  text: d("El servicio se presta tal como está descripto en este documento. Cualquier cambio se comunica con anticipación y queda registrado junto con la fecha en que entra en vigencia."),
 }))
 
 export default function ModalPage() {
@@ -45,14 +46,11 @@ export default function ModalPage() {
   return (
     <>
       <PageHeader
-        title="Modal"
+        title={d("Modal")}
         stamp={{ version: 'v2', name: 'modal', file: 'src/ui/ (Modal.jsx + modal.css)', source: modalSource }}
-      >
-        Una ventana sobre la página, con el fondo desenfocado y el arco de luz que se enciende al abrir. Se apoya
-        en el diálogo nativo del navegador, que resuelve el foco y el teclado.
-      </PageHeader>
+      >{d("Una ventana sobre la página, con el fondo desenfocado y el arco de luz que se enciende al abrir. Se apoya en el diálogo nativo del navegador, que resuelve el foco y el teclado.")}</PageHeader>
 
-      <Section n="01" title="Probalo" note="Cerralo con Escape, con la cruz o con un clic afuera." layout="stack"
+      <Section n="01" title={d("Probalo")} note={d("Cerralo con Escape, con la cruz o con un clic afuera.")} layout="stack"
         code={`<Modal
   open={open}
   onClose={close}
@@ -69,17 +67,13 @@ export default function ModalPage() {
 />`}
       >
         <Preview className="flex-wrap gap-4 py-12">
-          <Button onClick={() => setWhich('simple')}>Un aviso</Button>
-          <Button variant="off" onClick={() => setWhich('form')}>
-            Un formulario
-          </Button>
-          <Button variant="off" onClick={() => setWhich('long')}>
-            Contenido largo
-          </Button>
+          <Button onClick={() => setWhich('simple')}>{d("Un aviso")}</Button>
+          <Button variant="off" onClick={() => setWhich('form')}>{d("Un formulario")}</Button>
+          <Button variant="off" onClick={() => setWhich('long')}>{d("Contenido largo")}</Button>
         </Preview>
       </Section>
 
-      <Section n="02" title="Tonos" note="La luz cambia de color según de qué se trata." layout="stack"
+      <Section n="02" title={d("Tonos")} note={d("La luz cambia de color según de qué se trata.")} layout="stack"
         code={`<ConfirmModal
   open={open}
   onCancel={close}
@@ -92,16 +86,12 @@ export default function ModalPage() {
 />`}
       >
         <Preview className="flex-wrap gap-4 py-12">
-          <Button variant="off" onClick={() => setWhich('danger')}>
-            Peligro
-          </Button>
-          <Button variant="off" onClick={() => setWhich('success')}>
-            Éxito
-          </Button>
+          <Button variant="off" onClick={() => setWhich('danger')}>{d("Peligro")}</Button>
+          <Button variant="off" onClick={() => setWhich('success')}>{d("Éxito")}</Button>
         </Preview>
       </Section>
 
-      <Section n="03" title="Obligatorio y con espera" note="Probá cerrarlos con Escape o con un clic afuera." layout="stack"
+      <Section n="03" title={d("Obligatorio y con espera")} note={d("Probá cerrarlos con Escape o con un clic afuera.")} layout="stack"
         code={`<Modal open={open} onClose={close} dismissible={false} title="Elegí cómo seguir" />
 // dismissible={false}: Escape y el fondo no lo cierran
 
@@ -109,32 +99,24 @@ export default function ModalPage() {
 // busy: mientras trabaja, no se puede cerrar`}
       >
         <Preview className="flex-wrap gap-4 py-12">
-          <Button variant="off" onClick={() => setWhich('required')}>
-            Obligatorio
-          </Button>
-          <Button variant="off" onClick={() => setWhich('busy')}>
-            Con espera
-          </Button>
+          <Button variant="off" onClick={() => setWhich('required')}>{d("Obligatorio")}</Button>
+          <Button variant="off" onClick={() => setWhich('busy')}>{d("Con espera")}</Button>
         </Preview>
       </Section>
 
-      <Section n="04" title="Tamaños" layout="stack"
+      <Section n="04" title={d("Tamaños")} layout="stack"
         code={`<Modal size="sm" title="Tamaño chico" />   // 24 rem
 <Modal size="lg" title="Tamaño grande" />   // 40 rem`}
       >
         <Preview className="flex-wrap gap-4 py-12">
-          <Button variant="off" onClick={() => setWhich('sm')}>
-            Chico
-          </Button>
-          <Button variant="off" onClick={() => setWhich('lg')}>
-            Grande
-          </Button>
+          <Button variant="off" onClick={() => setWhich('sm')}>{d("Chico")}</Button>
+          <Button variant="off" onClick={() => setWhich('lg')}>{d("Grande")}</Button>
         </Preview>
       </Section>
 
-      <Section n="05" title="Cómo se comporta" layout="stack">
+      <Section n="05" title={d("Cómo se comporta")} layout="stack">
         <dl className="grid w-full max-w-2xl gap-x-8 gap-y-4 sm:grid-cols-[10rem_1fr]">
-          {behaviors.map(([term, text]) => (
+          {behaviors().map(([term, text]) => (
             <div key={term} className="contents">
               <dt className="font-medium text-fg">{term}</dt>
               <dd className="text-muted">{text}</dd>
@@ -150,14 +132,12 @@ export default function ModalPage() {
         onClose={close}
         size="sm"
         icon={Save}
-        title="¿Guardar los cambios?"
-        description="Se aplican a todo el proyecto y no se pueden deshacer desde acá."
+        title={d("¿Guardar los cambios?")}
+        description={d("Se aplican a todo el proyecto y no se pueden deshacer desde acá.")}
         footer={
           <>
-            <Button variant="off" onClick={close}>
-              Cancelar
-            </Button>
-            <Button onClick={close}>Guardar</Button>
+            <Button variant="off" onClick={close}>{d("Cancelar")}</Button>
+            <Button onClick={close}>{d("Guardar")}</Button>
           </>
         }
       />
@@ -166,34 +146,30 @@ export default function ModalPage() {
         open={which === 'form'}
         onClose={close}
         icon={UserPlus}
-        title="Nuevo cliente"
-        description="Completá los datos. Después los podés cambiar."
+        title={d("Nuevo cliente")}
+        description={d("Completá los datos. Después los podés cambiar.")}
         footer={
           <>
-            <Button variant="off" onClick={close}>
-              Cancelar
-            </Button>
-            <Button onClick={close}>Crear cliente</Button>
+            <Button variant="off" onClick={close}>{d("Cancelar")}</Button>
+            <Button onClick={close}>{d("Crear cliente")}</Button>
           </>
         }
       >
         <div className="grid gap-4 pt-1">
-          <Field label="Nombre" placeholder="Nombre del cliente" />
-          <Field label="Correo" type="email" placeholder="nombre@correo.com" />
+          <Field label={d("Nombre")} placeholder={d("Nombre del cliente")} />
+          <Field label={d("Correo")} type="email" placeholder="nombre@correo.com" />
         </div>
       </Modal>
 
       <Modal
         open={which === 'long'}
         onClose={close}
-        title="Condiciones del servicio"
-        description="Leelas hasta el final: el contenido se desplaza y los botones quedan a la vista."
+        title={d("Condiciones del servicio")}
+        description={d("Leelas hasta el final: el contenido se desplaza y los botones quedan a la vista.")}
         footer={
           <>
-            <Button variant="off" onClick={close}>
-              Ahora no
-            </Button>
-            <Button onClick={close}>Acepto</Button>
+            <Button variant="off" onClick={close}>{d("Ahora no")}</Button>
+            <Button onClick={close}>{d("Acepto")}</Button>
           </>
         }
       >
@@ -213,9 +189,9 @@ export default function ModalPage() {
         onConfirm={close}
         tone="danger"
         icon={Trash2}
-        title="¿Borrar el proyecto?"
-        description="Se borran sus 42 archivos. No se puede deshacer."
-        confirmLabel="Borrar"
+        title={d("¿Borrar el proyecto?")}
+        description={d("Se borran sus 42 archivos. No se puede deshacer.")}
+        confirmLabel={d("Borrar")}
       />
 
       <Modal
@@ -224,9 +200,9 @@ export default function ModalPage() {
         size="sm"
         tone="success"
         icon={Check}
-        title="Cliente creado"
-        description="Ya figura en tu lista y puede recibir facturas."
-        footer={<Button onClick={close}>Listo</Button>}
+        title={d("Cliente creado")}
+        description={d("Ya figura en tu lista y puede recibir facturas.")}
+        footer={<Button onClick={close}>{d("Listo")}</Button>}
       />
 
       <Modal
@@ -234,14 +210,12 @@ export default function ModalPage() {
         onClose={close}
         dismissible={false}
         size="sm"
-        title="Elegí cómo seguir"
-        description="Esta ventana es obligatoria: Escape y el fondo no la cierran. Probalo."
+        title={d("Elegí cómo seguir")}
+        description={d("Esta ventana es obligatoria: Escape y el fondo no la cierran. Probalo.")}
         footer={
           <>
-            <Button variant="off" onClick={close}>
-              Más tarde
-            </Button>
-            <Button onClick={close}>Continuar</Button>
+            <Button variant="off" onClick={close}>{d("Más tarde")}</Button>
+            <Button onClick={close}>{d("Continuar")}</Button>
           </>
         }
       />
@@ -253,33 +227,33 @@ export default function ModalPage() {
         onConfirm={deleteSlowly}
         tone="danger"
         icon={Trash2}
-        title="¿Vaciar la papelera?"
-        description="Mientras trabaja, no se puede cerrar."
-        confirmLabel="Vaciar"
+        title={d("¿Vaciar la papelera?")}
+        description={d("Mientras trabaja, no se puede cerrar.")}
+        confirmLabel={d("Vaciar")}
       />
 
       <Modal
         open={which === 'sm'}
         onClose={close}
         size="sm"
-        title="Tamaño chico"
-        description="24 rem de ancho: para avisos y confirmaciones."
-        footer={<Button onClick={close}>Entendido</Button>}
+        title={d("Tamaño chico")}
+        description={d("24 rem de ancho: para avisos y confirmaciones.")}
+        footer={<Button onClick={close}>{d("Entendido")}</Button>}
       />
 
       <Modal
         open={which === 'lg'}
         onClose={close}
         size="lg"
-        title="Tamaño grande"
-        description="40 rem de ancho: para formularios con varias columnas o contenido más rico."
-        footer={<Button onClick={close}>Entendido</Button>}
+        title={d("Tamaño grande")}
+        description={d("40 rem de ancho: para formularios con varias columnas o contenido más rico.")}
+        footer={<Button onClick={close}>{d("Entendido")}</Button>}
       >
         <div className="grid gap-4 pt-1 sm:grid-cols-2">
-          <Field label="Nombre" placeholder="Nombre" />
-          <Field label="Apellido" placeholder="Apellido" />
-          <Field label="Correo" type="email" placeholder="nombre@correo.com" />
-          <Field label="Teléfono" type="tel" placeholder="341 000 0000" />
+          <Field label={d("Nombre")} placeholder={d("Nombre")} />
+          <Field label={d("Apellido")} placeholder={d("Apellido")} />
+          <Field label={d("Correo")} type="email" placeholder="nombre@correo.com" />
+          <Field label={d("Teléfono")} type="tel" placeholder="341 000 0000" />
         </div>
       </Modal>
     </>

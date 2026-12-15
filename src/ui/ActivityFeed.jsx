@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Avatar } from './Avatar.jsx'
 import { cx } from './cx.js'
+import { useT } from './Language.jsx'
 
 /**
  * Feed de actividad: lo que fue pasando, lo más nuevo arriba. Es una mecha: la luz está en lo último que pasó
@@ -14,6 +15,7 @@ import { cx } from './cx.js'
  * Los textos largos se parten en lugar de ensanchar la lista.
  */
 export function ActivityFeed({ items, label, className, ...props }) {
+  const t = useT()
   const seen = useRef(null)
   const ids = items.map((i) => i.id)
 
@@ -26,7 +28,7 @@ export function ActivityFeed({ items, label, className, ...props }) {
   if (!items.length) {
     return (
       <div role="group" aria-label={label} className={cx('feed feed-empty', className)} {...props}>
-        <p>Sin actividad todavía</p>
+        <p>{t('feed.empty')}</p>
       </div>
     )
   }

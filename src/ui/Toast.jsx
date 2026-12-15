@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { X } from 'lucide-react'
 import { Button } from './Button.jsx'
+import { useT } from './Language.jsx'
 
 // Cuántos avisos se ven a la vez: al llegar uno nuevo, se va el más viejo.
 const MAX_VISIBLE = 4
@@ -31,6 +32,7 @@ let nextId = 0
  * Devuelve el id del aviso, que se puede pasar a `dismiss(id)` para cerrarlo.
  */
 export function ToastProvider({ children }) {
+  const t = useT()
   const [toasts, setToasts] = useState([])
 
   const dismiss = useCallback((id) => {
@@ -50,7 +52,7 @@ export function ToastProvider({ children }) {
   return (
     <ToastContext.Provider value={value}>
       {children}
-      <section className="toast-viewport" aria-label="Avisos" aria-live="polite">
+      <section className="toast-viewport" aria-label={t('toast.region')} aria-live="polite">
         {toasts.map((t) => (
           <ToastItem key={t.id} toast={t} onDismiss={dismiss} onRemove={remove} />
         ))}
@@ -66,6 +68,7 @@ export function useToast() {
 }
 
 function ToastItem({ toast, onDismiss, onRemove }) {
+  const t = useT()
   const { id, title, description, action, tone, duration, leaving } = toast
   const [expanded, setExpanded] = useState(false)
 
@@ -103,7 +106,7 @@ function ToastItem({ toast, onDismiss, onRemove }) {
     >
       <div className="toast-main">
         <p className="toast-title">{title}</p>
-        <Button variant="off" shape="circle" size="xs" aria-label="Cerrar aviso" onClick={() => onDismiss(id)}>
+        <Button variant="off" shape="circle" size="xs" aria-label={t('toast.close')} onClick={() => onDismiss(id)}>
           <X size={16} aria-hidden="true" />
         </Button>
       </div>

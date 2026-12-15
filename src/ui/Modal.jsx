@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { Loader2, X } from 'lucide-react'
 import { Button } from './Button.jsx'
 import { cx } from './cx.js'
+import { useT } from './Language.jsx'
 
 // Lo que dura la animación de salida (tiene que ser un poco más que la transición del CSS).
 const EXIT_MS = 340
@@ -47,6 +48,7 @@ export function Modal({
   className,
   ...props
 }) {
+  const t = useT()
   const ref = useRef(null)
   const bodyRef = useRef(null)
   const innerRef = useRef(null)
@@ -153,7 +155,7 @@ export function Modal({
             )}
           </div>
           {dismissible && (
-            <Button variant="off" shape="circle" size="xs" aria-label="Cerrar" onClick={() => onClose?.()}>
+            <Button variant="off" shape="circle" size="xs" aria-label={t('modal.close')} onClick={() => onClose?.()}>
               <X size={16} aria-hidden="true" />
             </Button>
           )}
@@ -192,12 +194,15 @@ export function ConfirmModal({
   description,
   icon,
   tone = 'default',
-  confirmLabel = 'Confirmar',
-  cancelLabel = 'Cancelar',
+  confirmLabel,
+  cancelLabel,
   busy = false,
   children,
   ...props
 }) {
+  const t = useT()
+  confirmLabel ??= t('modal.confirm')
+  cancelLabel ??= t('modal.cancel')
   return (
     <Modal
       {...props}

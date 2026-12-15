@@ -1,5 +1,6 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Button } from '../../ui/Button.jsx'
+import { useT } from '../../ui/Language.jsx'
 
 /**
  * Qué páginas mostrar: siempre la primera, la última, la actual y las `siblings` de cada lado. Los huecos
@@ -38,14 +39,16 @@ export function pageRange(current, count, siblings = 1) {
  * Accesibilidad: es un <nav> con una lista; la página actual lleva aria-current="page" y cada botón dice a
  * qué página lleva ("Ir a la página 4").
  */
-export default function Pagination({ page, pageCount, onChange, siblings = 1, label = 'Paginación' }) {
+export default function Pagination({ page, pageCount, onChange, siblings = 1, label }) {
+  const t = useT()
+  label ??= t('pagination.label')
   const go = (target) => onChange?.(Math.min(pageCount, Math.max(1, target)))
 
   return (
     <nav aria-label={label}>
       <ul className="pagination">
         <li>
-          <Button variant="off" shape="circle" size="sm" aria-label="Página anterior" disabled={page <= 1} onClick={() => go(page - 1)}>
+          <Button variant="off" shape="circle" size="sm" aria-label={t('pagination.prev')} disabled={page <= 1} onClick={() => go(page - 1)}>
             <ChevronLeft size={18} aria-hidden="true" />
           </Button>
         </li>
@@ -60,7 +63,7 @@ export default function Pagination({ page, pageCount, onChange, siblings = 1, la
                 variant={item === page ? 'glow' : 'off'}
                 shape="square"
                 size="sm"
-                aria-label={`Ir a la página ${item}`}
+                aria-label={t('pagination.goTo', item)}
                 aria-current={item === page ? 'page' : undefined}
                 onClick={() => go(item)}
               >
@@ -70,7 +73,7 @@ export default function Pagination({ page, pageCount, onChange, siblings = 1, la
           </li>
         ))}
         <li>
-          <Button variant="off" shape="circle" size="sm" aria-label="Página siguiente" disabled={page >= pageCount} onClick={() => go(page + 1)}>
+          <Button variant="off" shape="circle" size="sm" aria-label={t('pagination.next')} disabled={page >= pageCount} onClick={() => go(page + 1)}>
             <ChevronRight size={18} aria-hidden="true" />
           </Button>
         </li>

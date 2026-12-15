@@ -2,6 +2,8 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { home, sectionFor, sections } from '../island/islandData.js'
+import { useT } from '../../ui/Language.jsx'
+import { d } from '../../pages/docs/i18n.js'
 
 // Tiempo de gracia antes de cerrar al sacar el mouse: corto, pero evita que se cierre por rozar el borde.
 const CLOSE_DELAY_MS = 120
@@ -22,7 +24,9 @@ const SELECT_CLOSE_DELAY_MS = 180
  * Reglas: las mismas que la isla (mouse, clic, teclado, Escape, tocar afuera, elegir cierra, secciones).
  * Para usarlo como la navegación de toda la página, poné <Dock /> en lugar de <Island /> en App.jsx.
  */
-export default function Dock({ placement = 'fixed', scrollRef, label = 'Principal' }) {
+export default function Dock({ placement = 'fixed', scrollRef, label }) {
+  const t = useT()
+  label ??= t('nav.main')
   const { pathname } = useLocation()
   const panelId = useId()
   const ref = useRef(null)
@@ -180,7 +184,7 @@ export default function Dock({ placement = 'fixed', scrollRef, label = 'Principa
           <NavLink
             to="/"
             onClick={onNavigate}
-            aria-label="Arclit, inicio"
+            aria-label={t('nav.home')}
             className="font-display text-base font-bold tracking-tight text-white"
           >
             arc<span className="text-glow">lit</span>
@@ -191,7 +195,7 @@ export default function Dock({ placement = 'fixed', scrollRef, label = 'Principa
             className="island-trigger"
             aria-expanded={open}
             aria-controls={panelId}
-            aria-label={open ? 'Cerrar menú' : `Abrir menú (estás en ${current.label})`}
+            aria-label={open ? t('menu.close') : t('nav.openIn', d(current.label))}
             onClick={() => {
               if (open) {
                 lock.current = hovering.current
@@ -204,7 +208,7 @@ export default function Dock({ placement = 'fixed', scrollRef, label = 'Principa
           >
             <span className="island-dot mr-2.5 ml-3 size-1.5 shrink-0 rounded-full bg-glow" aria-hidden="true" />
             <span className="text-sm text-muted" aria-hidden="true">
-              {current.label}
+              {d(current.label)}
             </span>
             <ChevronDown size={18} className="island-chevron ml-2" />
           </button>
@@ -230,8 +234,8 @@ export default function Dock({ placement = 'fixed', scrollRef, label = 'Principa
                       onClick={onNavigate}
                       className="island-link flex flex-col items-start rounded-2xl px-3.5 py-2.5 text-left"
                     >
-                      <span className="text-[15px] font-medium">{home.label}</span>
-                      <span className="text-[13px] opacity-70">{home.desc}</span>
+                      <span className="text-[15px] font-medium">{d(home.label)}</span>
+                      <span className="text-[13px] opacity-70">{d(home.desc)}</span>
                     </NavLink>
                   </li>
                   {sections.map((s, i) => (
@@ -244,8 +248,8 @@ export default function Dock({ placement = 'fixed', scrollRef, label = 'Principa
                         className="island-link flex w-full items-center justify-between rounded-2xl px-3.5 py-2.5 text-left"
                       >
                         <span className="flex flex-col items-start">
-                          <span className="text-[15px] font-medium">{s.label}</span>
-                          <span className="text-[13px] opacity-70">{s.desc}</span>
+                          <span className="text-[15px] font-medium">{d(s.label)}</span>
+                          <span className="text-[13px] opacity-70">{d(s.desc)}</span>
                         </span>
                         <ChevronRight size={18} className="island-drill" aria-hidden="true" />
                       </button>
@@ -273,7 +277,7 @@ export default function Dock({ placement = 'fixed', scrollRef, label = 'Principa
                         className="btn-ghost inline-flex h-9 items-center gap-1 rounded-full pr-3 pl-2 text-sm font-medium"
                       >
                         <ChevronLeft size={18} aria-hidden="true" />
-                        {s.label}
+                        {d(s.label)}
                       </button>
                       {s.overview && (
                         <NavLink
@@ -299,8 +303,8 @@ export default function Dock({ placement = 'fixed', scrollRef, label = 'Principa
                               <item.icon size={18} />
                             </span>
                             <span className="flex min-w-0 flex-col">
-                              <span className="text-[15px] font-medium">{item.label}</span>
-                              <span className="text-[13px] opacity-70">{item.desc}</span>
+                              <span className="text-[15px] font-medium">{d(item.label)}</span>
+                              <span className="text-[13px] opacity-70">{d(item.desc)}</span>
                             </span>
                           </NavLink>
                         </li>

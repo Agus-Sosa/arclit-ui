@@ -1,4 +1,5 @@
 import { Check } from 'lucide-react'
+import { useT } from '../../ui/Language.jsx'
 
 /**
  * Pasos: el avance de un proceso largo (un registro, una compra…). Los pasos ya hechos están encendidos y unidos
@@ -13,7 +14,9 @@ import { Check } from 'lucide-react'
  * Accesibilidad: es una lista ordenada; el paso actual lleva aria-current="step" y el estado de cada uno se
  * dice en palabras ("hecho", "actual", "pendiente").
  */
-export default function Stepper({ steps, current, onStepClick, label = 'Pasos' }) {
+export default function Stepper({ steps, current, onStepClick, label }) {
+  const t = useT()
+  label ??= t('stepper.label')
   return (
     <ol className="stepper" aria-label={label}>
       {steps.map((step, i) => {

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { cx } from './cx.js'
+import { useT } from './Language.jsx'
 
 // Las iniciales: la primera letra de las dos primeras palabras ("Ana Pérez" -> "AP").
 const initials = (name = '') =>
@@ -11,7 +12,6 @@ const initials = (name = '') =>
     .map((word) => word[0].toUpperCase())
     .join('')
 
-const statusText = { online: 'en línea', away: 'ausente' }
 
 /**
  * Avatar: un círculo con el arco de luz. Muestra la imagen y, si no hay o no carga, las iniciales.
@@ -22,10 +22,12 @@ const statusText = { online: 'en línea', away: 'ausente' }
  * - status: 'online' (un punto de luz encendido) | 'away' (un anillo, medio apagado) | 'offline' o nada
  */
 export function Avatar({ name, src, size = 'md', status, className, ...props }) {
+  const t = useT()
   const [failed, setFailed] = useState(false)
   useEffect(() => setFailed(false), [src])
 
-  const label = statusText[status] ? `${name}, ${statusText[status]}` : name
+  const statusText = status === 'online' || status === 'away' ? t(`avatar.${status}`) : null
+  const label = statusText ? `${name}, ${statusText}` : name
   return (
     <span role="img" aria-label={label} data-size={size} className={cx('avatar', className)} {...props}>
       {src && !failed ? (
@@ -33,7 +35,7 @@ export function Avatar({ name, src, size = 'md', status, className, ...props }) 
       ) : (
         <span aria-hidden="true">{initials(name) || '?'}</span>
       )}
-      {statusText[status] && <span className="avatar-status" data-status={status} aria-hidden="true" />}
+      {statusText && <span className="avatar-status" data-status={status} aria-hidden="true" />}
     </span>
   )
 }
@@ -43,6 +45,7 @@ export function Avatar({ name, src, size = 'md', status, className, ...props }) 
  * `people` es una lista de { name, src?, status? }.
  */
 export function AvatarGroup({ people, max = 4, size = 'md', label, className, ...props }) {
+  const t = useT()
   const shown = people.slice(0, max)
   const rest = people.length - shown.length
   return (
@@ -51,7 +54,7 @@ export function AvatarGroup({ people, max = 4, size = 'md', label, className, ..
         <Avatar key={person.name} size={size} {...person} />
       ))}
       {rest > 0 && (
-        <span role="img" aria-label={`y ${rest} más`} data-size={size} className="avatar avatar-more">
+        <span role="img" aria-label={t('avatar.more', rest)} data-size={size} className="avatar avatar-more">
           <span aria-hidden="true">+{rest}</span>
         </span>
       )}

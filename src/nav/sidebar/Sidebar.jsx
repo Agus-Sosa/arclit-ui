@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { ChevronRight, ChevronsLeft, ChevronsRight, X } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 import { Avatar } from '../../ui/Avatar.jsx'
+import { useT } from '../../ui/Language.jsx'
 
 /**
  * Barra lateral: un menú vertical con íconos, que se puede colapsar a una columna angosta de solo íconos.
@@ -31,7 +32,7 @@ import { Avatar } from '../../ui/Avatar.jsx'
  * expandido (aria-expanded). Con expandOnHover, el foco del teclado también la abre. Colapsada, cada ítem muestra su nombre como ayuda al pasar el mouse.
  */
 export function Sidebar({
-  label = 'Menú',
+  label,
   mark,
   brand,
   groups = [],
@@ -47,6 +48,8 @@ export function Sidebar({
   embedded = false,
   className = '',
 }) {
+  const t = useT()
+  label ??= t('sidebar.label')
   const navId = useId()
   const [inner, setInner] = useState(defaultCollapsed)
   const controlled = collapsedProp !== undefined
@@ -146,7 +149,7 @@ export function Sidebar({
           {brand && <span className="sidebar-brand-text">{brand}</span>}
         </div>
         {onClose ? (
-          <button type="button" className="sidebar-toggle" aria-label="Cerrar menú" onClick={onClose}>
+          <button type="button" className="sidebar-toggle" aria-label={t('menu.close')} onClick={onClose}>
             <X size={18} aria-hidden="true" />
           </button>
         ) : (
@@ -157,7 +160,7 @@ export function Sidebar({
               className="sidebar-toggle"
               aria-expanded={!collapsed}
               aria-controls={navId}
-              aria-label={collapsed ? 'Expandir menú' : 'Colapsar menú'}
+              aria-label={collapsed ? t('sidebar.expand') : t('sidebar.collapse')}
               onClick={() => setCollapsed(!collapsed)}
             >
               {collapsed ? (

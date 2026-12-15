@@ -5,33 +5,34 @@ import {
   Switch,
 } from '../ui.jsx'
 import { groups } from './docs/DocsLayout.jsx'
+import { useSiteLanguage } from './SiteLanguage.jsx'
 
 // El total sale del menú de la documentación: cuenta todas las páginas de componentes.
 const total = groups.find((g) => g.title === 'Componentes').items.filter((i) => i.to).length
 
 // Cada tile ocupa un lugar y un tamaño distinto en la grilla de 6 columnas (desde lg). `span` son clases completas
 // de Tailwind, escritas enteras para que las encuentre.
-const tiles = [
+const buildTiles = (c) => [
   {
-    label: 'Calendario',
+    label: c.calendar,
     to: '/componentes/calendario',
     span: 'row-span-2 lg:col-span-2',
     view: <Calendar defaultValue={new Date()} />,
   },
   {
-    label: 'Botón',
+    label: c.button,
     to: '/componentes/boton',
     span: 'lg:col-span-2',
     view: (
       <div className="flex flex-wrap items-center justify-center gap-3">
-        <Button shape="rect">Guardar</Button>
-        <Button shape="rect" variant="off">Cancelar</Button>
-        <Button shape="rect" selected>Elegido</Button>
+        <Button shape="rect">{c.save}</Button>
+        <Button shape="rect" variant="off">{c.cancel}</Button>
+        <Button shape="rect" selected>{c.chosen}</Button>
       </div>
     ),
   },
   {
-    label: 'Tarjeta de plan',
+    label: c.plan,
     to: '/componentes/tarjeta-de-plan',
     span: 'row-span-2 lg:col-span-2',
     view: (
@@ -39,56 +40,56 @@ const tiles = [
         className="w-full max-w-[17rem]"
         name="Pro"
         price="$12"
-        period="/mes"
-        badge="Más elegido"
+        period={c.planPeriod}
+        badge={c.planBadge}
         featured
-        features={['Proyectos ilimitados', 'Todos los componentes']}
-        action={<Button shape="rect">Elegir Pro</Button>}
+        features={c.planFeatures}
+        action={<Button shape="rect">{c.planAction}</Button>}
       />
     ),
   },
   {
-    label: 'Control segmentado',
+    label: c.segmented,
     to: '/componentes/control-segmentado',
     span: 'lg:col-span-2',
-    view: <Segmented label="Vista" defaultValue="semana" options={[{ value: 'dia', label: 'Día' }, { value: 'semana', label: 'Semana' }, { value: 'mes', label: 'Mes' }]} />,
+    view: <Segmented label={c.view} defaultValue="semana" options={[{ value: 'dia', label: c.day }, { value: 'semana', label: c.week }, { value: 'mes', label: c.month }]} />,
   },
   {
-    label: 'Deslizador de rango',
+    label: c.range,
     to: '/componentes/deslizador-de-rango',
     span: 'lg:col-span-3',
-    view: <RangeSlider label="Precio" min={0} max={580} step={10} defaultValue={[60, 420]} format={(v) => '$' + v} className="max-w-sm" />,
+    view: <RangeSlider label={c.price} min={0} max={580} step={10} defaultValue={[60, 420]} format={(v) => '$' + v} className="max-w-sm" />,
   },
   {
-    label: 'Interruptor',
+    label: c.switch,
     to: '/componentes/interruptor',
     span: '',
-    view: <Switch defaultChecked aria-label="Activo" />,
+    view: <Switch defaultChecked aria-label={c.active} />,
   },
   {
-    label: 'Etiquetas',
+    label: c.chips,
     to: '/componentes/etiqueta',
     span: 'lg:col-span-2',
     view: (
       <div className="flex flex-wrap items-center justify-center gap-2.5">
-        <Chip onRemove={() => {}}>Rojo</Chip>
-        <Chip onRemove={() => {}}>Naranja</Chip>
-        <Chip tone="glow">Nuevo</Chip>
-        <Badge tone="lit" dot>Activo</Badge>
+        <Chip onRemove={() => {}}>{c.red}</Chip>
+        <Chip onRemove={() => {}}>{c.orange}</Chip>
+        <Chip tone="glow">{c.fresh}</Chip>
+        <Badge tone="lit" dot>{c.active}</Badge>
       </div>
     ),
   },
   {
-    label: 'Campo',
+    label: c.field,
     to: '/componentes/campo',
     span: 'lg:col-span-2',
-    view: <Field label="Cliente" placeholder="Mesa o nombre" className="w-full max-w-xs" />,
+    view: <Field label={c.client} placeholder={c.fieldPlaceholder} className="w-full max-w-xs" />,
   },
   {
-    label: 'Alerta',
+    label: c.alert,
     to: '/componentes/alerta',
     span: 'lg:col-span-2',
-    view: <Alert tone="lit" title="Cambios guardados">Se aplicaron a todo el equipo.</Alert>,
+    view: <Alert tone="lit" title={c.alertTitle}>{c.alertText}</Alert>,
   },
 ]
 
@@ -114,11 +115,13 @@ function Tile({ label, to, span, view }) {
 }
 
 export default function Catalog() {
+  const c = useSiteLanguage().c.catalog
+  const tiles = buildTiles(c)
   return (
     <section className="py-6">
-      <h2 className="m-0 text-2xl font-semibold tracking-tight text-white">Lo que hay hoy</h2>
+      <h2 className="m-0 text-2xl font-semibold tracking-tight text-white">{c.title}</h2>
       <p className="mt-3 max-w-lg text-muted">
-        Algunos de los {total} componentes, tal como se ven. Cada uno tiene su página con el código y cómo se comporta.
+        {c.text(total)}
       </p>
 
       <div className="mt-10 grid auto-rows-[12.5rem] grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">
@@ -132,7 +135,7 @@ export default function Catalog() {
         >
           <span className="text-5xl leading-none font-semibold tracking-tight text-white">{total}</span>
           <span className="flex items-center justify-between gap-3 text-[15px] font-medium text-white">
-            Ver todos los componentes
+            {c.all}
             <ArrowRight size={18} aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1" />
           </span>
         </Link>

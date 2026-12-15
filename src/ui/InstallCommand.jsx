@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Check, Copy } from 'lucide-react'
 import { Button } from './Button.jsx'
+import { useT } from './Language.jsx'
 
 // El comando es de ejemplo: todavía no hay nada publicado con ese nombre.
 const managers = [
@@ -12,6 +13,7 @@ const managers = [
 
 /** Caja con el comando de instalación, con pestañas por gestor de paquetes y botón de copiar. */
 export function InstallCommand() {
+  const t = useT()
   const [pm, setPm] = useState('pnpm')
   const [copied, setCopied] = useState(false)
   const current = managers.find((m) => m.id === pm)
@@ -28,7 +30,7 @@ export function InstallCommand() {
 
   return (
     <div className="arc-ring rounded-[14px] border border-white/10 bg-[#0f1318] p-3">
-      <div role="group" aria-label="Gestor de paquetes" className="flex flex-wrap gap-2">
+      <div role="group" aria-label={t('install.manager')} className="flex flex-wrap gap-2">
         {managers.map((m) => (
           <Button
             key={m.id}
@@ -46,14 +48,14 @@ export function InstallCommand() {
           <span className="text-muted select-none">$ </span>
           {current.cmd}
         </code>
-        <Button variant="off" shape="square" onClick={copy} aria-label="Copiar comando">
+        <Button variant="off" shape="square" onClick={copy} aria-label={t('install.copy')}>
           {copied ? <Check size={18} /> : <Copy size={18} />}
         </Button>
       </div>
       <p className="sr-only" role="status">
-        {copied ? 'Comando copiado' : ''}
+        {copied ? t('install.copied') : ''}
       </p>
-      <p className="mt-3 font-mono text-[11px] text-muted">Comando de ejemplo: todavía no está publicado.</p>
+      <p className="mt-3 font-mono text-[11px] text-muted">{t('install.note')}</p>
     </div>
   )
 }

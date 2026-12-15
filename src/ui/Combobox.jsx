@@ -3,6 +3,7 @@ import { ChevronDown } from 'lucide-react'
 import { cx } from './cx.js'
 import { pickSide } from './placement.js'
 import { highlightMatch, matchOptions } from './plain.js'
+import { useT } from './Language.jsx'
 
 const LIST_HEIGHT = 260 // lo que hace falta de lugar para abrir hacia abajo (alto máximo de la lista)
 
@@ -41,13 +42,16 @@ export function Combobox({
   value,
   defaultValue,
   onChange,
-  placeholder = 'Escribí para buscar',
-  emptyText = 'Sin coincidencias',
+  placeholder,
+  emptyText,
   name,
   className,
   style,
   ...props
 }) {
+  const t = useT()
+  placeholder ??= t('combobox.placeholder')
+  emptyText ??= t('combobox.empty')
   const uid = useId()
   const rootRef = useRef(null)
   const inputRef = useRef(null)

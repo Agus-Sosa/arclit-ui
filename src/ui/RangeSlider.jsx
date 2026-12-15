@@ -1,5 +1,6 @@
 import { useId, useState } from 'react'
 import { cx } from './cx.js'
+import { useT } from './Language.jsx'
 
 /**
  * Deslizador de rango: elige un mínimo y un máximo arrastrando dos perillas. El tramo entre las dos se enciende.
@@ -27,6 +28,7 @@ export function RangeSlider({
   style,
   ...props
 }) {
+  const t = useT()
   const id = useId()
   const controlled = value !== undefined
   const [inner, setInner] = useState(defaultValue ?? [min, max])
@@ -64,7 +66,7 @@ export function RangeSlider({
           type="range"
           className="range-input"
           style={{ zIndex: loOnTop ? 2 : 1 }}
-          aria-label={`${label}, mínimo`}
+          aria-label={t('range.min', label)}
           min={min}
           max={max}
           step={step}
@@ -75,7 +77,7 @@ export function RangeSlider({
         <input
           type="range"
           className="range-input"
-          aria-label={`${label}, máximo`}
+          aria-label={t('range.max', label)}
           min={min}
           max={max}
           step={step}

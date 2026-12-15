@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Search, X } from 'lucide-react'
 import { Checkbox } from './Checkbox.jsx'
 import { cx } from './cx.js'
+import { useLocaleTag, useT } from './Language.jsx'
 
 // Para buscar sin importar mayúsculas ni tildes.
 const plain = (text) => String(text ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
@@ -60,6 +61,8 @@ export function Table({
   className,
   ...props
 }) {
+  const t = useT()
+  const tag = useLocaleTag()
   const [sort, setSort] = useState(defaultSort)
   const [query, setQuery] = useState('')
   const [page, setPage] = useState(1)
@@ -80,10 +83,10 @@ export function Table({
       const x = value(a)
       const y = value(b)
       if (typeof x === 'number' && typeof y === 'number') return x - y
-      return String(x).localeCompare(String(y), 'es', { numeric: true })
+      return String(x).localeCompare(String(y), tag, { numeric: true })
     })
     return sort.dir === 'desc' ? out.reverse() : out
-  }, [rows, columns, sort])
+  }, [rows, columns, sort, tag])
 
   const filtered = useMemo(() => {
     const q = plain(query.trim())
@@ -131,11 +134,11 @@ export function Table({
           {bulk ? (
             <>
               <div className="table-bulk">
-                <button type="button" className="table-icon-button" aria-label="Soltar la selección" onClick={() => setSelected(new Set())}>
+                <button type="button" className="table-icon-button" aria-label={t('table.clear')} onClick={() => setSelected(new Set())}>
                   <X size={16} aria-hidden="true" />
                 </button>
                 <span className="table-bulk-count" role="status">
-                  {count === 1 ? '1 elegida' : count + ' elegidas'}
+                  {t('table.selected', count)}
                 </span>
               </div>
               <div className="table-toolbar">{typeof bulkActions === 'function' ? bulkActions([...current]) : bulkActions}</div>
@@ -154,8 +157,8 @@ export function Table({
                       <input
                         type="search"
                         value={query}
-                        placeholder={typeof search === 'string' ? search : 'Buscar…'}
-                        aria-label={typeof search === 'string' ? search : 'Buscar en la tabla'}
+                        placeholder={typeof search === 'string' ? search : t('table.search')}
+                        aria-label={typeof search === 'string' ? search : t('table.searchLabel')}
                         onChange={(e) => {
                           setQuery(e.target.value)
                           setPage(1)
@@ -178,7 +181,7 @@ export function Table({
           <tr>
             {selectable && (
               <th scope="col" className="table-check">
-                <Checkbox checked={allSelected} indeterminate={someSelected && !allSelected} onChange={toggleAll} aria-label="Elegir todas las filas" />
+                <Checkbox checked={allSelected} indeterminate={someSelected && !allSelected} onChange={toggleAll} aria-label={t('table.selectAll')} />
               </th>
             )}
             {columns.map((column) => {
@@ -206,7 +209,7 @@ export function Table({
             })}
             {rowActions && (
               <th scope="col" className="table-actions">
-                <span className="sr-only">Acciones</span>
+                <span className="sr-only">{t('table.actions')}</span>
               </th>
             )}
           </tr>
@@ -226,7 +229,7 @@ export function Table({
               <tr key={id} data-selected={isSelected}>
                 {selectable && (
                   <td className="table-check">
-                    <Checkbox checked={isSelected} onChange={(checked) => toggleRow(id, checked)} aria-label={`Elegir ${nameOf(row)}`} />
+                    <Checkbox checked={isSelected} onChange={(checked) => toggleRow(id, checked)} aria-label={t('table.pick', nameOf(row))} />
                   </td>
                 )}
                 {columns.map((column) => (
@@ -247,16 +250,16 @@ export function Table({
       </div>
       {(footer || pageSize) && (
         <div className="table-footer">
-          <div aria-live="polite">{footer ?? (filtered.length > 0 ? first + '–' + last + ' de ' + filtered.length : '')}</div>
+          <div aria-live="polite">{footer ?? (filtered.length > 0 ? t('table.range', first, last, filtered.length) : '')}</div>
           {pageSize && pageCount > 1 && (
-            <nav className="table-pager" aria-label="Páginas">
-              <button type="button" className="table-icon-button" aria-label="Página anterior" disabled={safePage === 1} onClick={() => setPage(safePage - 1)}>
+            <nav className="table-pager" aria-label={t('table.pages')}>
+              <button type="button" className="table-icon-button" aria-label={t('pagination.prev')} disabled={safePage === 1} onClick={() => setPage(safePage - 1)}>
                 <ChevronLeft size={16} aria-hidden="true" />
               </button>
               <span className="table-pager-text">
                 {safePage} / {pageCount}
               </span>
-              <button type="button" className="table-icon-button" aria-label="Página siguiente" disabled={safePage === pageCount} onClick={() => setPage(safePage + 1)}>
+              <button type="button" className="table-icon-button" aria-label={t('pagination.next')} disabled={safePage === pageCount} onClick={() => setPage(safePage + 1)}>
                 <ChevronRight size={16} aria-hidden="true" />
               </button>
             </nav>

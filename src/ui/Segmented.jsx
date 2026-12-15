@@ -82,6 +82,8 @@ export function Segmented({
             role="radio"
             aria-checked={i === index}
             aria-disabled={option.disabled || undefined}
+            aria-label={option['aria-label']}
+            lang={option.lang}
             tabIndex={i === tabStop ? 0 : -1}
             className="segmented-option"
             onClick={() => choose(i)}

@@ -2,12 +2,16 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { ChevronDown, UserRound } from 'lucide-react'
 import { Avatar } from '../../ui/Avatar.jsx'
 import { Button } from '../../ui/Button.jsx'
+import { useT } from '../../ui/Language.jsx'
 
 /**
  * Los botones de quien no inició sesión. Sirven en la barra y, en una barra angosta, dentro del menú
  * (<Navbar menuActions={<SignInButtons … />}>).
  */
-export function SignInButtons({ onSignIn, onSignUp, signInLabel = 'Iniciar sesión', signUpLabel = 'Registrarse', className = '' }) {
+export function SignInButtons({ onSignIn, onSignUp, signInLabel, signUpLabel, className = '' }) {
+  const t = useT()
+  signInLabel ??= t('account.signIn')
+  signUpLabel ??= t('account.signUp')
   return (
     <>
       <Button variant="ghost" size="sm" className={className} onClick={onSignIn}>
@@ -42,9 +46,12 @@ export default function NavbarAccount({
   items = [],
   onSignIn,
   onSignUp,
-  signInLabel = 'Iniciar sesión',
-  signUpLabel = 'Registrarse',
+  signInLabel,
+  signUpLabel,
 }) {
+  const t = useT()
+  signInLabel ??= t('account.signIn')
+  signUpLabel ??= t('account.signUp')
   const panelId = useId()
   const rootRef = useRef(null)
   const triggerRef = useRef(null)
@@ -93,7 +100,7 @@ export default function NavbarAccount({
         className="navbar-avatar-button"
         aria-expanded={open}
         aria-controls={panelId}
-        aria-label={`Cuenta de ${user.name}`}
+        aria-label={t('account.of', user.name)}
         onClick={() => setOpen((o) => !o)}
       >
         <Avatar name={user.name} src={user.src} status={user.status} size="sm" />

@@ -66,7 +66,7 @@ export function Button({
       )}
       {...props}
     >
-      {loading && <Spinner size="sm" label="Cargando" color="currentColor" />}
+      {loading && <Spinner size="sm" color="currentColor" />}
       {children}
     </Comp>
   )

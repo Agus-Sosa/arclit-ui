@@ -1,6 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { ChevronDown, Menu, X } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
+import { useT } from '../../ui/Language.jsx'
 
 // El ancho máximo del panel desplegable, igual que en el CSS (27 rem), y el aire que le queda a los costados.
 const PANEL_MAX_PX = 432
@@ -44,12 +45,14 @@ export default function Navbar({
   onChange,
   actions,
   menuActions,
-  label = 'Principal',
+  label,
   sticky = false,
   layout = 'auto',
   preview = false,
   className = '',
 }) {
+  const t = useT()
+  label ??= t('nav.main')
   const menuId = useId()
   const rootRef = useRef(null)
   const linksRef = useRef(null)
@@ -338,7 +341,7 @@ export default function Navbar({
             className="navbar-menu-button btn-off"
             aria-expanded={menuOpen}
             aria-controls={menuId}
-            aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
+            aria-label={menuOpen ? t('menu.close') : t('menu.open')}
             onClick={() => setMenuOpen((o) => !o)}
           >
             {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}

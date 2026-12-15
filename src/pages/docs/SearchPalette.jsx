@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { History } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { CommandPalette } from '../../ui.jsx'
+import { d } from './i18n.js'
 
 const RECENT_KEY = 'arclit-recent'
 const readRecent = () => {
@@ -41,8 +42,8 @@ export default function SearchPalette({ groups, open, onClose }) {
     () =>
       flatten(groups).map((item) => ({
         id: item.to,
-        label: item.label,
-        hint: item.category,
+        label: d(item.label),
+        hint: d(item.category),
         onSelect: () => {
           localStorage.setItem(RECENT_KEY, JSON.stringify([item.to, ...readRecent().filter((t) => t !== item.to)].slice(0, 5)))
           navigate(item.to)
@@ -54,18 +55,18 @@ export default function SearchPalette({ groups, open, onClose }) {
   // Sin texto: lo último que elegiste y después todo. Con texto: una sola lista de resultados.
   const idle = useMemo(() => {
     const recents = recent.map((to) => all.find((i) => i.id === to)).filter(Boolean)
-    return [...(recents.length ? [{ heading: 'Búsquedas recientes', icon: History, items: recents }] : []), { heading: 'Todos los componentes', items: all }]
+    return [...(recents.length ? [{ heading: d("Búsquedas recientes"), icon: History, items: recents }] : []), { heading: d("Todos los componentes"), items: all }]
   }, [all, recent])
 
   return (
     <CommandPalette
       open={open}
       onClose={onClose}
-      label="Buscar en la documentación"
-      groups={[{ heading: 'Componentes', items: all }]}
+      label={d("Buscar en la documentación")}
+      groups={[{ heading: d("Componentes"), items: all }]}
       idleGroups={idle}
-      resultsHeading={(n) => `${n} ${n === 1 ? 'resultado' : 'resultados'}`}
-      emptyText={(q) => `No hay componentes que coincidan con «${q}».`}
+      resultsHeading={(n) => `${n} ${n === 1 ? d('resultado') : d('resultados')}`}
+      emptyText={(q) => d('No hay componentes que coincidan con «{q}».').replace('{q}', q)}
     />
   )
 }

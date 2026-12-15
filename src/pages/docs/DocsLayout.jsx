@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react'
 import { AlignLeft, Search } from 'lucide-react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import SearchPalette from './SearchPalette.jsx'
+import LanguageSwitch from '../LanguageSwitch.jsx'
+import { useSiteLanguage } from '../SiteLanguage.jsx'
+import { d } from './i18n.js'
 
 // Un ítem con `subtitle` es un rótulo de subcategoría (no un enlace); los ítems con `indent` quedan debajo de él.
 export const groups = [
@@ -46,6 +49,7 @@ export const groups = [
       { to: '/componentes/graficos', label: 'Gráficos', indent: true },
       { to: '/componentes/actividad', label: 'Actividad', indent: true },
       { to: '/componentes/estado-vacio', label: 'Estado vacío', indent: true },
+      { to: '/componentes/pie-de-pagina', label: 'Pie de página', indent: true },
       { to: '/componentes/progreso', label: 'Progreso', indent: true },
       { to: '/componentes/cargando', label: 'Cargando', indent: true },
       { subtitle: 'Superposiciones' },
@@ -72,6 +76,7 @@ export const groups = [
 /** Índice "En esta página": lista las secciones de la pantalla y marca la que estás leyendo. */
 function PageIndex() {
   const { pathname } = useLocation()
+  const { locale } = useSiteLanguage()
   const [heads, setHeads] = useState([])
   const [active, setActive] = useState('')
 
@@ -88,16 +93,16 @@ function PageIndex() {
     )
     els.forEach((el) => obs.observe(el))
     return () => obs.disconnect()
-  }, [pathname])
+  }, [pathname, locale])
 
   if (heads.length < 2) return null
 
   // Botones y no enlaces con "#": la dirección de esta página ya usa el "#" para la ruta.
   return (
-    <nav aria-label="En esta página" className="fixed top-24 right-0 hidden w-60 pr-6 xl:block">
+    <nav aria-label={d("En esta página")} className="fixed top-24 right-0 hidden w-60 pr-6 xl:block">
       <p className="mb-3 flex items-center gap-2 text-sm font-medium text-fg">
         <AlignLeft size={16} className="text-muted" />
-        En esta página
+        {d("En esta página")}
       </p>
       <ul className="border-l border-line">
         {heads.map((h) => (
@@ -125,6 +130,7 @@ function PageIndex() {
  */
 export default function DocsLayout() {
   const [searching, setSearching] = useState(false)
+  const { locale } = useSiteLanguage()
 
   // Ctrl K (o Cmd K) y "/" abren el buscador.
   useEffect(() => {
@@ -145,29 +151,34 @@ export default function DocsLayout() {
       <aside className="docs-aside px-6 pt-24 pb-2 lg:fixed lg:inset-y-0 lg:left-0 lg:z-40 lg:w-64 lg:overflow-y-auto lg:p-0">
         <NavLink
           to="/"
-          aria-label="Arclit, inicio"
+          aria-label={d("Arclit, inicio")}
           className="hidden h-16 items-center px-7 font-display text-lg font-bold tracking-tight lg:flex"
         >
           arc<span className="text-glow">lit</span>
         </NavLink>
 
-        <div className="hidden px-4 pt-1 pb-2 lg:block">
+        <div className="flex justify-end pb-2 lg:hidden">
+          <LanguageSwitch />
+        </div>
+
+        <div className="hidden items-center gap-2 px-4 pt-1 pb-2 lg:flex">
           <button
             type="button"
             onClick={() => setSearching(true)}
-            aria-label="Buscar componente"
+            aria-label={d("Buscar componente")}
             aria-keyshortcuts="Control+K"
-            className="field arc-ring flex h-10 w-full cursor-pointer items-center gap-2.5 px-3 text-left"
+            className="field arc-ring flex h-10 min-w-0 flex-1 cursor-pointer items-center gap-2.5 px-3 text-left"
             style={{ '--field-radius': '10px' }}
           >
             <Search size={16} aria-hidden="true" className="shrink-0 text-muted" />
-            <span className="flex-1 text-[14px] text-muted">Buscar…</span>
-            <kbd className="rounded border border-line px-1.5 text-[11px] text-muted">Ctrl K</kbd>
+            <span className="flex-1 text-[14px] text-muted">{d("Buscar…")}</span>
+            <kbd className="rounded border border-line px-1.5 text-[11px] whitespace-nowrap text-muted">Ctrl K</kbd>
           </button>
+          <LanguageSwitch align="start" />
         </div>
 
         <nav
-          aria-label="Documentación"
+          aria-label={d("Documentación")}
           className="flex gap-2 overflow-x-auto pb-2 lg:block lg:overflow-visible lg:px-4 lg:pt-3 lg:pb-8"
         >
           {groups.map((g, i) => (
@@ -175,14 +186,14 @@ export default function DocsLayout() {
               key={g.title}
               className={`contents lg:block ${i > 0 ? 'lg:mt-6 lg:border-t lg:border-dashed lg:border-line lg:pt-6' : ''}`}
             >
-              <p className="mb-2 hidden px-3 text-xs font-medium tracking-wide text-muted lg:block">{g.title}</p>
+              <p className="mb-2 hidden px-3 text-xs font-medium tracking-wide text-muted lg:block">{d(g.title)}</p>
               {g.items.map((item) =>
                 item.subtitle ? (
                   <p
                     key={item.subtitle}
                     className="mt-4 mb-1 hidden px-3 text-[11px] font-medium tracking-[0.14em] text-muted/70 uppercase lg:block"
                   >
-                    {item.subtitle}
+                    {d(item.subtitle)}
                   </p>
                 ) : (
                 <NavLink
@@ -194,7 +205,7 @@ export default function DocsLayout() {
                   {({ isActive }) => (
                     <>
                       <span className={`size-1.5 shrink-0 rounded-full ${isActive ? 'bg-glow' : 'bg-white/15'}`} />
-                      {item.label}
+                      {d(item.label)}
                     </>
                   )}
                 </NavLink>
@@ -210,7 +221,7 @@ export default function DocsLayout() {
       {/* El contenido va centrado en el espacio entre el menú y el índice (arriba queda lugar para la isla, que flota encima). */}
       <main className="px-6 pt-6 pb-20 lg:px-10 lg:pt-24 xl:pr-72">
         <div className="mx-auto max-w-5xl">
-          <Outlet />
+          <Outlet key={locale} />
         </div>
       </main>
     </div>

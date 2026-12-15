@@ -1,6 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react'
 import { cx } from './cx.js'
+import { useLocaleTag, useT } from './Language.jsx'
 
 // Fechas siempre a medianoche, en hora local (sin horas ni zonas horarias de por medio).
 const startOfDay = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate())
@@ -27,7 +28,7 @@ const capitalize = (text) => text.charAt(0).toUpperCase() + text.slice(1)
  * - isDateDisabled(date): devuelve true para los días que no se pueden elegir (por ejemplo, los domingos).
  * - years:                [desde, hasta] años que muestra la grilla de años (por defecto, 100 años atrás y 20 adelante).
  * - locale:               idioma de los nombres ('es-AR' por defecto).
- * - weekStart:            primer día de la semana: 0 domingo, 1 lunes (por defecto).
+ * - weekStart:            primer día de la semana: 0 domingo, 1 lunes (lunes en español y domingo en inglés, por defecto).
  * - switchLabel, backLabel: textos del título para lectores de pantalla ('Elegir mes y año', 'Volver a los días').
  * - sheetSide:            de qué lado del calendario se abre el mini modal de año y mes: 'top' (arriba, por defecto) o 'bottom'.
  * - autoFocus:            al aparecer, lleva el foco al día (lo usa el campo de fecha al abrirse).
@@ -42,19 +43,29 @@ export function Calendar({
   max,
   isDateDisabled,
   years,
-  locale = 'es-AR',
-  weekStart = 1,
-  prevLabel = 'Mes anterior',
-  nextLabel = 'Mes siguiente',
-  prevYearLabel = 'Año anterior',
-  nextYearLabel = 'Año siguiente',
-  switchLabel = 'Elegir mes y año',
-  backLabel = 'Volver a los días',
+  locale,
+  weekStart,
+  prevLabel,
+  nextLabel,
+  prevYearLabel,
+  nextYearLabel,
+  switchLabel,
+  backLabel,
   sheetSide = 'top',
   autoFocus = false,
   className,
   ...props
 }) {
+  const t = useT()
+  const tag = useLocaleTag()
+  locale ??= tag
+  weekStart ??= tag === 'en-US' ? 0 : 1
+  prevLabel ??= t('calendar.prev')
+  nextLabel ??= t('calendar.next')
+  prevYearLabel ??= t('calendar.prevYear')
+  nextYearLabel ??= t('calendar.nextYear')
+  switchLabel ??= t('calendar.switch')
+  backLabel ??= t('calendar.back')
   const uid = useId()
   const today = useMemo(() => startOfDay(new Date()), [])
   const minDay = min ? startOfDay(min) : null
@@ -317,7 +328,7 @@ export function Calendar({
         <div
           ref={yearsBox}
           role="group"
-          aria-label="Años"
+          aria-label={t('calendar.years')}
           className="calendar-sheet calendar-years"
           data-side={sheetSide}
           data-leaving={closing || undefined}
@@ -348,7 +359,7 @@ export function Calendar({
       {sheet === 'months' && (
         <div
           role="group"
-          aria-label="Meses"
+          aria-label={t('calendar.months')}
           className="calendar-sheet calendar-months"
           data-side={sheetSide}
           data-leaving={closing || undefined}
@@ -367,7 +378,7 @@ export function Calendar({
                 ref={(el) => (monthRefs.current[m] = el)}
                 tabIndex={m === focused.getMonth() ? 0 : -1}
                 className="calendar-pick"
-                aria-label={`${capitalize(monthLong.format(monthStart))} de ${year}`}
+                aria-label={t('calendar.monthOfYear', capitalize(monthLong.format(monthStart)), year)}
                 aria-pressed={Boolean(isSelected)}
                 aria-disabled={disabled || undefined}
                 data-selected={isSelected || undefined}
