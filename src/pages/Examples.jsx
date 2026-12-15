@@ -8,19 +8,27 @@ import landing from '../assets/hero-landing.webp'
 import tablero from '../assets/hero-tablero.webp'
 import ajustes from '../assets/hero-ajustes.webp'
 import agenda from '../assets/hero-agenda.webp'
+import landingEn from '../assets/hero-landing-en.webp'
+import tableroEn from '../assets/hero-tablero-en.webp'
+import ajustesEn from '../assets/hero-ajustes-en.webp'
+import agendaEn from '../assets/hero-agenda-en.webp'
 
 // Cada ejemplo: su captura. Los textos salen de copy.js, por idioma.
-const shots = { landing, tablero, ajustes, agenda }
+const shots = {
+  es: { landing, tablero, ajustes, agenda },
+  en: { landing: landingEn, tablero: tableroEn, ajustes: ajustesEn, agenda: agendaEn },
+}
 const ids = ['landing', 'tablero', 'ajustes', 'agenda']
 
 // `page`: cuando es la página propia de /ejemplos, el título es el encabezado principal (h1).
 export default function Examples({ page = false }) {
   const Heading = page ? 'h1' : 'h2'
-  const t = useSiteLanguage().c.examples
+  const { c, locale } = useSiteLanguage()
+  const t = c.examples
   const [id, setId] = useState('landing')
   const examples = ids.map((k) => {
     const [label, title, text, alt] = t.items[k]
-    return { id: k, label, title, text, alt, src: shots[k] }
+    return { id: k, label, title, text, alt, src: shots[locale][k] }
   })
   const current = examples.find((e) => e.id === id)
 

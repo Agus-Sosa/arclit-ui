@@ -2,6 +2,7 @@
 // src/assets/hero-landing.webp. Antes hay que haber corrido `pnpm build` (usa la versión construida).
 //   pnpm capture:hero            (usa google-chrome; con otro: CHROME=chromium pnpm capture:hero)
 //   pnpm capture:hero tablero    (otra página de ejemplo: /ejemplos/tablero -> src/assets/hero-tablero.webp)
+//   pnpm capture:hero tablero en (la misma página en inglés -> src/assets/hero-tablero-en.webp)
 import { spawn } from 'node:child_process'
 import { mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -10,7 +11,8 @@ import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const page = process.argv[2] ?? 'landing'
-const out = join(root, `src/assets/hero-${page}.webp`)
+const lang = process.argv[3] === 'en' ? 'en' : 'es'
+const out = join(root, `src/assets/hero-${page}${lang === 'en' ? '-en' : ''}.webp`)
 const PORT = 4791
 const DEBUG = 9791
 const wait = (ms) => new Promise((r) => setTimeout(r, ms))
@@ -47,6 +49,8 @@ try {
   await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 2, mobile: false })
   await send('Page.navigate', { url: `http://127.0.0.1:${PORT}/#/ejemplos/${page}` })
   await wait(2000)
+  // El idioma de la página sale de lo guardado en el navegador: se fija antes de recargar.
+  await send('Runtime.evaluate', { expression: `localStorage.setItem('arclit-lang', '${lang}')` })
   await send('Page.reload', { ignoreCache: true })
   await wait(4500)
   // La isla flota arriba de la página: en la captura sobra.

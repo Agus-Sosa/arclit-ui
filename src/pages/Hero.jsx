@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { InstallCommand } from '../ui.jsx'
 import tablero from '../assets/hero-tablero.webp'
+import tableroEn from '../assets/hero-tablero-en.webp'
 import { useSiteLanguage } from './SiteLanguage.jsx'
 
 export default function Hero() {
@@ -33,7 +34,8 @@ export default function Hero() {
 
 /* La imagen fuerte: el Tablero de /ejemplos, con la luz saliendo desde atrás. */
 export function HeroShot() {
-  const h = useSiteLanguage().c.hero
+  const { c, locale } = useSiteLanguage()
+  const h = c.hero
   return (
     <section aria-label={h.shotLabel} className="relative pb-20">
       <div
@@ -46,7 +48,7 @@ export function HeroShot() {
         className="group relative block aspect-[16/10] overflow-hidden rounded-[14px] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.14),0_40px_90px_-40px_rgb(0_0_0/0.8)]"
       >
         <img
-          src={tablero}
+          src={locale === 'en' ? tableroEn : tablero}
           alt={h.shotAlt}
           width="1440"
           height="900"

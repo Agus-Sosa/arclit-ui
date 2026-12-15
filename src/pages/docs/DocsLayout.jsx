@@ -174,7 +174,6 @@ export default function DocsLayout() {
             <span className="flex-1 text-[14px] text-muted">{d("Buscar…")}</span>
             <kbd className="rounded border border-line px-1.5 text-[11px] whitespace-nowrap text-muted">Ctrl K</kbd>
           </button>
-          <LanguageSwitch align="start" />
         </div>
 
         <nav
@@ -217,6 +216,11 @@ export default function DocsLayout() {
 
       <SearchPalette groups={groups} open={searching} onClose={() => setSearching(false)} />
       <PageIndex />
+
+      {/* En escritorio el idioma va arriba a la derecha, fuera del menú; en el celular queda sobre la lista (arriba). */}
+      <div className="fixed top-4 right-6 z-40 hidden lg:block">
+        <LanguageSwitch />
+      </div>
 
       {/* El contenido va centrado en el espacio entre el menú y el índice (arriba queda lugar para la isla, que flota encima). */}
       <main className="px-6 pt-6 pb-20 lg:px-10 lg:pt-24 xl:pr-72">

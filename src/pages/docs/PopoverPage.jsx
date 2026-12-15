@@ -44,8 +44,8 @@ export default function PopoverPage() {
       <Section n="02" title={d("Con un formulario adentro")} note={d("El foco cae en el primer campo.")} layout="stack"
         code={'<Popover label="Filtrar" placement="bottom-end" trigger={(p) => <Button {...p}>Filtrar</Button>}>\n  <Field label="Nombre" />\n</Popover>'}
       >
-        <Preview className="py-14">
-          <div className="flex w-full max-w-md justify-end">
+        <Preview className="min-h-80 flex-col justify-start pt-14">
+          <div className="flex justify-center">
             <Popover
               label={d("Filtrar proyectos")}
               placement="bottom-end"
@@ -67,7 +67,7 @@ export default function PopoverPage() {
             </Popover>
           </div>
           <p className="m-0 mt-4 text-sm text-muted" role="status">
-            {saved ? `Filtro aplicado: ${saved}` : d("Sin filtros aplicados.")}
+            {saved ? d("Filtro aplicado: {name}").replace('{name}', saved) : d("Sin filtros aplicados.")}
           </p>
         </Preview>
       </Section>
