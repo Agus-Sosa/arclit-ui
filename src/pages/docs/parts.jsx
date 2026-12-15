@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { Check, Copy } from 'lucide-react'
 import { Button, Stamp } from '../../ui.jsx'
+import { d, dc } from './i18n.js'
 
 const slugify = (text) =>
   text
@@ -83,7 +84,7 @@ export function CodeBlock({ code, attached = false, className = '' }) {
   const [copied, setCopied] = useState(false)
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(code)
+      await navigator.clipboard.writeText(dc(code))
       setCopied(true)
       setTimeout(() => setCopied(false), 1600)
     } catch {
@@ -97,15 +98,15 @@ export function CodeBlock({ code, attached = false, className = '' }) {
           attached ? 'border-t border-white/10 bg-[#0c1014]' : 'rounded-2xl border border-white/10 bg-black/40'
         }`}
       >
-        <code>{highlight(code)}</code>
+        <code>{highlight(dc(code))}</code>
       </pre>
       <div className="absolute top-3 right-3">
-        <Button variant="off" shape="square" size="xs" onClick={copy} aria-label="Copiar código">
+        <Button variant="off" shape="square" size="xs" onClick={copy} aria-label={d('Copiar código')}>
           {copied ? <Check size={16} /> : <Copy size={16} />}
         </Button>
       </div>
       <p className="sr-only" role="status">
-        {copied ? 'Código copiado' : ''}
+        {copied ? d('Código copiado') : ''}
       </p>
     </div>
   )

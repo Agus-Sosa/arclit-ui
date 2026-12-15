@@ -3,6 +3,8 @@ import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react
 import { NavLink, useLocation } from 'react-router-dom'
 import Tabs, { panelId, tabId } from '../tabs/Tabs.jsx'
 import { groupFor, home, sectionFor, sections } from './islandData.js'
+import { useT } from '../../ui/Language.jsx'
+import { d } from '../../pages/docs/i18n.js'
 
 // Tiempo de gracia antes de cerrar al sacar el mouse: corto, pero evita que se cierre por rozar el borde.
 const CLOSE_DELAY_MS = 120
@@ -25,6 +27,7 @@ const SELECT_CLOSE_DELAY_MS = 180
  * - Al cerrarse vuelve a la vista del menú (después de la animación).
  */
 export default function Island() {
+  const t = useT()
   const { pathname } = useLocation()
   const ref = useRef(null)
   const timer = useRef(null)
@@ -151,7 +154,7 @@ export default function Island() {
     >
       <nav
         ref={ref}
-        aria-label="Principal"
+        aria-label={t('nav.main')}
         data-open={open}
         data-view={view}
         className="island pointer-events-auto"
@@ -188,7 +191,7 @@ export default function Island() {
           <NavLink
             to="/"
             onClick={onNavigate}
-            aria-label="Arclit, inicio"
+            aria-label={t('nav.home')}
             className="font-display text-base font-bold tracking-tight text-white"
           >
             arc<span className="text-glow">lit</span>
@@ -200,7 +203,7 @@ export default function Island() {
             className="island-trigger"
             aria-expanded={open}
             aria-controls="island-panel"
-            aria-label={open ? 'Cerrar menú' : `Abrir menú (estás en ${current.label})`}
+            aria-label={open ? t('menu.close') : t('nav.openIn', d(current.label))}
             onClick={() => {
               if (open) {
                 lock.current = hovering.current
@@ -213,7 +216,7 @@ export default function Island() {
           >
             <span className="island-dot mr-2.5 ml-3 size-1.5 shrink-0 rounded-full bg-glow" aria-hidden="true" />
             <span className="text-sm text-muted" aria-hidden="true">
-              {current.label}
+              {d(current.label)}
             </span>
             <ChevronDown size={18} className="island-chevron ml-2" />
           </button>
@@ -239,8 +242,8 @@ export default function Island() {
                       onClick={onNavigate}
                       className="island-link flex flex-col items-start rounded-2xl px-3.5 py-2.5 text-left"
                     >
-                      <span className="text-[15px] font-medium">{home.label}</span>
-                      <span className="text-[13px] opacity-70">{home.desc}</span>
+                      <span className="text-[15px] font-medium">{d(home.label)}</span>
+                      <span className="text-[13px] opacity-70">{d(home.desc)}</span>
                     </NavLink>
                   </li>
                   {sections.map((s, i) => (
@@ -253,8 +256,8 @@ export default function Island() {
                         className="island-link flex w-full items-center justify-between rounded-2xl px-3.5 py-2.5 text-left"
                       >
                         <span className="flex flex-col items-start">
-                          <span className="text-[15px] font-medium">{s.label}</span>
-                          <span className="text-[13px] opacity-70">{s.desc}</span>
+                          <span className="text-[15px] font-medium">{d(s.label)}</span>
+                          <span className="text-[13px] opacity-70">{d(s.desc)}</span>
                         </span>
                         <ChevronRight size={18} className="island-drill" aria-hidden="true" />
                       </button>
@@ -282,7 +285,7 @@ export default function Island() {
                         className="btn-ghost inline-flex h-9 items-center gap-1 rounded-full pr-3 pl-2 text-sm font-medium"
                       >
                         <ChevronLeft size={18} aria-hidden="true" />
-                        {s.label}
+                        {d(s.label)}
                       </button>
                       <div className="flex items-center">
                         {looseOf(s).map((item) => (
@@ -293,7 +296,7 @@ export default function Island() {
                             className="btn-ghost inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium"
                           >
                             <item.icon size={15} aria-hidden="true" />
-                            {item.label}
+                            {d(item.label)}
                           </NavLink>
                         ))}
                         {s.overview && (
@@ -313,10 +316,10 @@ export default function Island() {
                     {s.groups && (
                       <div className="island-item flex justify-center pb-3" style={{ '--i': 1 }}>
                         <Tabs
-                          items={s.groups.map((g) => ({ id: g.key, label: g.label }))}
+                          items={s.groups.map((g) => ({ id: g.key, label: d(g.label) }))}
                           value={groupOf(s)}
                           onChange={(id) => setPicked((prev) => ({ ...prev, [s.key]: id }))}
-                          label={`Grupos de ${s.label.toLowerCase()}`}
+                          label={t('nav.groups', d(s.label).toLowerCase())}
                           idPrefix={`island-${s.key}`}
                           size="sm"
                           variant="line"
@@ -340,8 +343,8 @@ export default function Island() {
                               <item.icon size={18} />
                             </span>
                             <span className="flex min-w-0 flex-col">
-                              <span className="text-[15px] font-medium">{item.label}</span>
-                              <span className="text-[13px] opacity-70">{item.desc}</span>
+                              <span className="text-[15px] font-medium">{d(item.label)}</span>
+                              <span className="text-[13px] opacity-70">{d(item.desc)}</span>
                             </span>
                           </NavLink>
                         </li>

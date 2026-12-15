@@ -5,24 +5,25 @@ import { Button, Spinner } from '../../ui.jsx'
 import spinnerCode from '../../ui/Spinner.jsx?raw'
 import spinnerStyles from '../../ui/spinner.css?raw'
 import { PageHeader, Preview, Section } from './parts.jsx'
+import { d, localized } from './i18n.js'
 
 const spinnerSource = spinnerCode + spinnerStyles
 
-const variants = [
-  ['arc', 'Arco', 'El de siempre: un arco de luz que gira'],
-  ['dots', 'Puntos', 'Suben y se encienden en cadena'],
-  ['bars', 'Barras', 'Se estiran como un ecualizador'],
-  ['pulse', 'Pulso', 'Un punto de luz con un anillo que sale'],
-]
+const variants = localized(() => ([
+  ['arc', d("Arco"), d("El de siempre: un arco de luz que gira")],
+  ['dots', d("Puntos"), d("Suben y se encienden en cadena")],
+  ['bars', d("Barras"), d("Se estiran como un ecualizador")],
+  ['pulse', d("Pulso"), d("Un punto de luz con un anillo que sale")],
+]))
 
-const behaviors = [
-  ['Para qué', 'Para cuando algo trabaja y no se sabe cuánto falta. Si sabés el porcentaje, usá Progreso; si es contenido que llega, Esqueleto.'],
-  ['Estilos', 'Arco, puntos, barras y pulso. Todos usan la luz del sistema, así que cambian con el color del tema.'],
-  ['Color', 'Con `color` ponés cualquier color CSS. Dentro de un botón toma el color del texto, para que se vea sobre cualquier fondo.'],
-  ['En un botón', 'Con `loading` el botón muestra el ícono delante del texto, queda inactivo (no se puede apretar dos veces) y avisa aria-busy. Se ve entero, no apagado.'],
-  ['Movimiento reducido', 'No se detiene, porque quien lo ve tiene que saber que algo está pasando: gira o parpadea mucho más lento y sin desplazarse.'],
-  ['Accesibilidad', 'Es un role="status" con un nombre (`label`, por defecto "Cargando") que el lector de pantalla anuncia. El dibujo en sí es decorativo.'],
-]
+const behaviors = localized(() => ([
+  [d("Para qué"), d("Para cuando algo trabaja y no se sabe cuánto falta. Si sabés el porcentaje, usá Progreso; si es contenido que llega, Esqueleto.")],
+  [d("Estilos"), d("Arco, puntos, barras y pulso. Todos usan la luz del sistema, así que cambian con el color del tema.")],
+  [d("Color"), d("Con `color` ponés cualquier color CSS. Dentro de un botón toma el color del texto, para que se vea sobre cualquier fondo.")],
+  [d("En un botón"), d("Con `loading` el botón muestra el ícono delante del texto, queda inactivo (no se puede apretar dos veces) y avisa aria-busy. Se ve entero, no apagado.")],
+  [d("Movimiento reducido"), d("No se detiene, porque quien lo ve tiene que saber que algo está pasando: gira o parpadea mucho más lento y sin desplazarse.")],
+  [d("Accesibilidad"), d("Es un role=\"status\" con un nombre (`label`, por defecto \"Cargando\") que el lector de pantalla anuncia. El dibujo en sí es decorativo.")],
+]))
 
 export default function Cargando() {
   const [saving, setSaving] = useState(false)
@@ -44,18 +45,16 @@ export default function Cargando() {
   return (
     <>
       <PageHeader
-        title="Cargando"
+        title={d("Cargando")}
         stamp={{ version: 'v1', name: 'cargando', file: 'src/ui/ (Spinner.jsx + spinner.css)', source: spinnerSource }}
-      >
-        Un ícono animado para cuando algo trabaja. Cuatro estilos, tres tamaños y un botón que lo trae incluido.
-      </PageHeader>
+      >{d("Un ícono animado para cuando algo trabaja. Cuatro estilos, tres tamaños y un botón que lo trae incluido.")}</PageHeader>
 
-      <Section n="01" title="Estilos" note="Los cuatro, en el mismo tamaño." layout="stack"
+      <Section n="01" title={d("Estilos")} note={d("Los cuatro, en el mismo tamaño.")} layout="stack"
         code={`<Spinner variant="arc" label="Cargando" />   // arc, dots, bars o pulse`}
       >
         <Preview className="py-12">
           <div className="grid w-full max-w-2xl grid-cols-2 gap-8 sm:grid-cols-4">
-            {variants.map(([variant, name, desc]) => (
+            {variants().map(([variant, name, desc]) => (
               <div key={variant} className="grid justify-items-center gap-3 text-center">
                 <div className="grid h-14 place-items-center">
                   <Spinner variant={variant} label={name} />
@@ -70,7 +69,7 @@ export default function Cargando() {
         </Preview>
       </Section>
 
-      <Section n="02" title="Tamaños" layout="stack"
+      <Section n="02" title={d("Tamaños")} layout="stack"
         code={`<Spinner size="lg" label="Cargando" />   // sm, md o lg`}
       >
         <Preview className="py-12">
@@ -85,7 +84,7 @@ export default function Cargando() {
         </Preview>
       </Section>
 
-      <Section n="03" title="En un botón" note="Apretá y mirá: queda inactivo mientras carga." layout="stack"
+      <Section n="03" title={d("En un botón")} note={d("Apretá y mirá: queda inactivo mientras carga.")} layout="stack"
         code={`<Button loading={saving} onClick={save}>
   {saving ? 'Guardando…' : 'Guardar cambios'}
 </Button>
@@ -94,43 +93,42 @@ export default function Cargando() {
         <Preview className="flex-col gap-6 py-12">
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Button loading={saving} onClick={save}>
-              {saving ? 'Guardando…' : 'Guardar cambios'}
+              {saving ? d("Guardando…") : d("Guardar cambios")}
             </Button>
             <Button variant="off" loading={saving} onClick={save}>
-              {saving ? 'Guardando…' : 'Guardar'}
+              {saving ? d("Guardando…") : d("Guardar")}
             </Button>
-            <Button variant="ghost" shape="circle" loading aria-label="Cargando">
+            <Button variant="ghost" shape="circle" loading aria-label={d("Cargando")}>
               {null}
             </Button>
           </div>
           <p className="flex h-5 items-center gap-2 text-[14px] text-muted" aria-live="polite">
             {saved && (
               <>
-                <Check size={16} className="text-glow" aria-hidden="true" /> Listo, se guardó.
-              </>
+                <Check size={16} className="text-glow" aria-hidden="true" /> {d("Listo, se guardó.")}</>
             )}
           </p>
         </Preview>
       </Section>
 
-      <Section n="04" title="Con color" layout="stack"
+      <Section n="04" title={d("Con color")} layout="stack"
         code={`<Spinner color="rgb(190 228 255)" label="Cargando" />
 <Spinner variant="dots" color="rgb(86 212 160)" label="Cargando" />`}
       >
         <Preview className="py-12">
           <div className="flex flex-wrap items-center justify-center gap-10">
-            <Spinner label="Cargando" />
-            <Spinner color="rgb(190 228 255)" label="Cargando" />
-            <Spinner variant="dots" color="rgb(86 212 160)" label="Cargando" />
-            <Spinner variant="pulse" color="rgb(236 98 108)" label="Cargando" />
-            <Spinner variant="bars" color="#fff" label="Cargando" />
+            <Spinner label={d("Cargando")} />
+            <Spinner color="rgb(190 228 255)" label={d("Cargando")} />
+            <Spinner variant="dots" color="rgb(86 212 160)" label={d("Cargando")} />
+            <Spinner variant="pulse" color="rgb(236 98 108)" label={d("Cargando")} />
+            <Spinner variant="bars" color="#fff" label={d("Cargando")} />
           </div>
         </Preview>
       </Section>
 
-      <Section n="05" title="Cómo se comporta" layout="stack">
+      <Section n="05" title={d("Cómo se comporta")} layout="stack">
         <dl className="grid w-full max-w-2xl gap-x-8 gap-y-4 sm:grid-cols-[10rem_1fr]">
-          {behaviors.map(([term, text]) => (
+          {behaviors().map(([term, text]) => (
             <div key={term} className="contents">
               <dt className="font-medium text-fg">{term}</dt>
               <dd className="text-muted">{text}</dd>

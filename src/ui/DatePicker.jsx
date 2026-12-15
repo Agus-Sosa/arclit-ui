@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { CalendarDays } from 'lucide-react'
 import { Calendar } from './Calendar.jsx'
 import { cx } from './cx.js'
+import { useLocaleTag, useT } from './Language.jsx'
 
 /**
  * Campo de fecha: un campo que, al abrirlo, muestra el calendario debajo para elegir el día.
@@ -18,17 +19,21 @@ export function DatePicker({
   value,
   defaultValue = null,
   onChange,
-  placeholder = 'Elegí una fecha',
+  placeholder,
   min,
   max,
   isDateDisabled,
   years,
-  locale = 'es-AR',
+  locale,
   weekStart,
   className,
   style,
   ...props
 }) {
+  const t = useT()
+  const tag = useLocaleTag()
+  placeholder ??= t('datepicker.placeholder')
+  locale ??= tag
   const uid = useId()
   const rootRef = useRef(null)
   const triggerRef = useRef(null)

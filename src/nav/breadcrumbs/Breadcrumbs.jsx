@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Ellipsis } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
+import { useT } from '../../ui/Language.jsx'
 
 /**
  * Migas de luz: el camino donde estás, como una cadena de eslabones unidos por un hilo de luz. Solo el último
@@ -15,7 +16,9 @@ import { NavLink } from 'react-router-dom'
  *
  * Accesibilidad: es un <nav> con una lista ordenada, y la página actual lleva aria-current="page".
  */
-export default function Breadcrumbs({ items, label = 'Ruta', maxItems = 4 }) {
+export default function Breadcrumbs({ items, label, maxItems = 4 }) {
+  const t = useT()
+  label ??= t('breadcrumbs.label')
   const [expanded, setExpanded] = useState(false)
   const keep = Math.max(3, maxItems)
   const collapsed = !expanded && items.length > keep
@@ -34,7 +37,7 @@ export default function Breadcrumbs({ items, label = 'Ruta', maxItems = 4 }) {
                   {item.label}
                 </span>
               ) : item.ellipsis ? (
-                <button type="button" className="crumb" aria-label="Mostrar el camino completo" onClick={() => setExpanded(true)}>
+                <button type="button" className="crumb" aria-label={t('breadcrumbs.expand')} onClick={() => setExpanded(true)}>
                   <Ellipsis size={16} aria-hidden="true" />
                 </button>
               ) : item.to ? (

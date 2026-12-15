@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { Check, ChevronDown } from 'lucide-react'
 import { Chip } from './Chip.jsx'
 import { cx } from './cx.js'
+import { useT } from './Language.jsx'
 
 const EXIT_MS = 180
 const LIST_HEIGHT = 260 // lo que hace falta de lugar para abrir hacia abajo (alto máximo de la lista)
@@ -38,12 +39,14 @@ export function Select({
   defaultValue,
   onChange,
   multiple = false,
-  placeholder = 'Elegí una opción',
+  placeholder,
   name,
   className,
   style,
   ...props
 }) {
+  const t = useT()
+  placeholder ??= t('select.placeholder')
   const uid = useId()
   const rootRef = useRef(null)
   const triggerRef = useRef(null)

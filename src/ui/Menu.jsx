@@ -11,6 +11,9 @@ import { cx } from './cx.js'
  * - label:  el texto del botón
  * - items:  [{ id, label, icon?, onSelect?, disabled? }] o { separator: true } para una línea divisoria
  * - align:  'start' (por defecto: el menú nace en el borde izquierdo del botón) | 'end' (en el derecho)
+ * - size, shape: el tamaño y la forma del botón (los de Button). Con shape="circle" y un ícono de `label` queda un botón chico.
+ * - chevron: false para quitar la flecha del botón (por defecto se ve)
+ * - triggerLabel: el nombre del botón para lectores de pantalla (necesario si `label` es solo un ícono)
  *
  * Teclado (como pide la accesibilidad): Enter, Espacio o flecha abajo abren y llevan a la primera opción.
  * Flechas arriba y abajo recorren (saltando las desactivadas y dando la vuelta), Inicio y Fin van a los extremos,
@@ -18,7 +21,7 @@ import { cx } from './cx.js'
  *
  * Elegir una opción llama a su `onSelect` y cierra el menú.
  */
-export function Menu({ label, items, align = 'start', className, ...props }) {
+export function Menu({ label, items, align = 'start', size, shape, chevron = true, triggerLabel, className, ...props }) {
   const uid = useId()
   const rootRef = useRef(null)
   const triggerRef = useRef(null)
@@ -105,6 +108,9 @@ export function Menu({ label, items, align = 'start', className, ...props }) {
       <Button
         ref={triggerRef}
         variant="off"
+        size={size}
+        shape={shape}
+        aria-label={triggerLabel}
         id={`${uid}-trigger`}
         aria-haspopup="menu"
         aria-expanded={open}
@@ -113,7 +119,7 @@ export function Menu({ label, items, align = 'start', className, ...props }) {
         onKeyDown={onTriggerKeyDown}
       >
         {label}
-        <ChevronDown size={16} className="menu-chevron" aria-hidden="true" />
+        {chevron && <ChevronDown size={16} className="menu-chevron" aria-hidden="true" />}
       </Button>
 
       <div

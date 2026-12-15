@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Info, X } from 'lucide-react'
 import { Button } from './Button.jsx'
 import { cx } from './cx.js'
+import { useT } from './Language.jsx'
 
 // Lo que dura la animación de salida (un poco más que la transición del CSS).
 const EXIT_MS = 320
@@ -21,6 +22,7 @@ const EXIT_MS = 320
  * - onDismiss:   si se pasa, aparece una cruz; al cerrarla, la alerta sale con una animación y se llama a esta función
  */
 export function Alert({ title, children, tone = 'neutral', urgent = false, icon: Icon = Info, action, onDismiss, className, ...props }) {
+  const t = useT()
   const [leaving, setLeaving] = useState(false)
 
   // Cuando termina la animación de salida, avisamos a quien la usa para que la saque de la pantalla.
@@ -53,7 +55,7 @@ export function Alert({ title, children, tone = 'neutral', urgent = false, icon:
         )}
       </div>
       {onDismiss && (
-        <Button variant="off" shape="circle" size="xs" aria-label="Cerrar alerta" onClick={() => setLeaving(true)}>
+        <Button variant="off" shape="circle" size="xs" aria-label={t('alert.close')} onClick={() => setLeaving(true)}>
           <X size={16} aria-hidden="true" />
         </Button>
       )}

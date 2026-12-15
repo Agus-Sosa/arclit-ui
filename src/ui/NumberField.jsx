@@ -1,6 +1,7 @@
 import { useId, useState } from 'react'
 import { Minus, Plus } from 'lucide-react'
 import { cx } from './cx.js'
+import { useT } from './Language.jsx'
 
 /**
  * Campo numérico con botones de menos y más.
@@ -19,13 +20,16 @@ export function NumberField({
   min = -Infinity,
   max = Infinity,
   step = 1,
-  decrementLabel = 'Restar',
-  incrementLabel = 'Sumar',
+  decrementLabel,
+  incrementLabel,
   disabled = false,
   className,
   style,
   ...props
 }) {
+  const t = useT()
+  decrementLabel ??= t('number.decrement')
+  incrementLabel ??= t('number.increment')
   const id = useId()
   const controlled = value !== undefined
   const [inner, setInner] = useState(defaultValue)

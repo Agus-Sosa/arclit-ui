@@ -3,6 +3,9 @@ import { CalendarClock, ChartLine, CircleCheck, Ellipsis, FileUp, FolderOpen, Me
 import { ActivityFeed, AvatarGroup, Button, Combobox, CommandPalette, DonutChart, Kbd, LineChart, Popover, Progress, Segmented, Stat, Table } from '../../ui.jsx'
 import { Sidebar, SidebarUser } from '../../nav/sidebar/Sidebar.jsx'
 import { demoBrand, demoGroups, demoMark } from '../docs/sidebarDemo.jsx'
+import LanguageSwitch from '../LanguageSwitch.jsx'
+import { useSiteLanguage } from '../SiteLanguage.jsx'
+import { exampleText } from './text.js'
 
 // Una pantalla completa hecha solo con componentes de Arclit. Sirve de ejemplo y, con una captura, de imagen del hero
 // (la captura se regenera con `pnpm capture:hero`).
@@ -15,25 +18,24 @@ const team = {
   ines: { name: 'Inés Vera' },
 }
 
-const projects = [
-  { id: 1, name: 'Rediseño del sitio web', client: 'Casa Norte', people: [team.ana, team.luis, team.sofia], state: 'Vence mañana', lit: true, done: 86, due: '11 dic' },
-  { id: 2, name: 'App de reservas', client: 'Parrilla Sur', people: [team.marcos, team.ines], state: 'En curso', done: 54, due: '19 dic' },
-  { id: 3, name: 'Panel de ventas', client: 'Ferretería Rey', people: [team.luis, team.ana, team.marcos, team.ines], state: 'En revisión', done: 92, due: '15 dic' },
-  { id: 4, name: 'Tienda en línea', client: 'Moda Sol', people: [team.sofia, team.ines], state: 'En curso', done: 31, due: '08 ene' },
-  { id: 5, name: 'Identidad de marca', client: 'Café Faro', people: [team.sofia], state: 'En pausa', done: 18, due: '22 ene' },
-  { id: 6, name: 'Campaña de verano', client: 'Moda Sol', people: [team.ana, team.sofia], state: 'En curso', done: 47, due: '29 ene' },
-  { id: 7, name: 'Sistema de turnos', client: 'Clínica Alba', people: [team.luis, team.marcos], state: 'En revisión', done: 88, due: '17 dic' },
-  { id: 8, name: 'Catálogo digital', client: 'Ferretería Rey', people: [team.ines], state: 'En curso', done: 63, due: '12 ene' },
-  { id: 9, name: 'Portal de clientes', client: 'Estudio Brea', people: [team.marcos, team.ana, team.luis], state: 'En pausa', done: 25, due: '05 feb' },
-  { id: 10, name: 'Manual de marca', client: 'Café Faro', people: [team.sofia, team.ines], state: 'En curso', done: 72, due: '14 ene' },
-  { id: 11, name: 'App de pedidos', client: 'Parrilla Sur', people: [team.luis], state: 'En curso', done: 38, due: '26 ene' },
-  { id: 12, name: 'Informe anual', client: 'Casa Norte', people: [team.ana], state: 'En revisión', done: 95, due: '18 dic' },
+// Quién trabaja en cada proyecto, por posición (los nombres, estado y fecha salen de text.js).
+const peopleOf = [
+  [team.ana, team.luis, team.sofia], [team.marcos, team.ines], [team.luis, team.ana, team.marcos, team.ines], [team.sofia, team.ines],
+  [team.sofia], [team.ana, team.sofia], [team.luis, team.marcos], [team.ines], [team.marcos, team.ana, team.luis], [team.sofia, team.ines],
+  [team.luis], [team.ana],
 ]
+const doneOf = [86, 54, 92, 31, 18, 47, 88, 63, 25, 72, 38, 95]
+const progressValues = [41, 45, 50, 52, 58, 62, 64, 68]
+const byStateValues = [6, 3, 2, 1]
+const activityIcons = [Rocket, MessageSquare, CircleCheck, FileUp, UserPlus]
 
-const columns = [
+const buildProjects = (T) =>
+  T.projects.map(([name, client, state, due], i) => ({ id: i + 1, name, client, state, due, people: peopleOf[i], done: doneOf[i], lit: i === 0 }))
+
+const buildColumns = (T) => [
   {
     key: 'name',
-    label: 'Proyecto',
+    label: T.columns.project,
     sortable: true,
     searchValue: (p) => p.name + ' ' + p.client,
     render: (p) => (
@@ -43,10 +45,10 @@ const columns = [
       </div>
     ),
   },
-  { key: 'people', label: 'Equipo', searchValue: () => '', render: (p) => <AvatarGroup label={`Equipo de ${p.name}`} size="sm" max={3} people={p.people} /> },
+  { key: 'people', label: T.columns.team, searchValue: () => '', render: (p) => <AvatarGroup label={T.teamOf(p.name)} size="sm" max={3} people={p.people} /> },
   {
     key: 'state',
-    label: 'Estado',
+    label: T.columns.state,
     render: (p) => (
       <span className={`inline-flex items-center gap-2 whitespace-nowrap ${p.lit ? 'font-medium text-white' : 'text-muted'}`}>
         <span
@@ -59,39 +61,31 @@ const columns = [
   },
   {
     key: 'done',
-    label: 'Avance',
+    label: T.columns.progress,
     sortable: true,
     render: (p) => (
       <div className="flex items-center gap-3">
-        <Progress value={p.done} label={`Avance de ${p.name}`} size="sm" className="w-20 [&_.progress-head]:sr-only" />
+        <Progress value={p.done} label={T.progressOf(p.name)} size="sm" className="w-20 [&_.progress-head]:sr-only" />
         <span className="w-9 font-mono text-[13px] text-white">{p.done}%</span>
       </div>
     ),
   },
-  { key: 'due', label: 'Entrega', align: 'right', render: (p) => <span className="whitespace-nowrap">{p.due}</span> },
-]
-
-const clients = [...new Set(projects.map((p) => p.client))].sort().map((c) => ({ value: c, label: c }))
-
-const progress = [41, 45, 50, 52, 58, 62, 64, 68].map((value, i) => ({ label: `Sem ${i + 1}`, value }))
-const byState = [
-  { label: 'En curso', value: 6 },
-  { label: 'En revisión', value: 3 },
-  { label: 'En pausa', value: 2 },
-  { label: 'Por vencer', value: 1 },
-]
-const activity = [
-  { id: 1, icon: Rocket, title: 'Se publicó «Panel de ventas»', text: 'Entró a revisión con Ferretería Rey.', time: 'hace 12 min' },
-  { id: 2, icon: MessageSquare, title: 'Sofía comentó en «Rediseño del sitio web»', time: 'hace 1 h' },
-  { id: 3, icon: CircleCheck, title: 'Se cerró «Informe anual»', time: 'hace 3 h' },
-  { id: 4, icon: FileUp, title: 'Luis subió 3 archivos', time: 'ayer' },
-  { id: 5, icon: UserPlus, title: 'Inés se sumó a «Catálogo digital»', time: 'ayer' },
+  { key: 'due', label: T.columns.due, align: 'right', render: (p) => <span className="whitespace-nowrap">{p.due}</span> },
 ]
 
 // El molde de las tarjetas de esta pantalla (el mismo de Ajustes).
 const panel = 'min-w-0 rounded-[14px] bg-surface p-5 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.1)]'
 
 export default function Tablero() {
+  const { locale } = useSiteLanguage()
+  const T = exampleText[locale].tablero
+  const projects = useMemo(() => buildProjects(T), [T])
+  const columns = useMemo(() => buildColumns(T), [T])
+  const clients = useMemo(() => [...new Set(projects.map((p) => p.client))].sort().map((c) => ({ value: c, label: c })), [projects])
+  const progress = progressValues.map((value, i) => ({ label: T.week(i + 1), value }))
+  const byState = byStateValues.map((value, i) => ({ label: T.byState[i], value }))
+  const activity = T.activity.map(([title, text, time], i) => ({ id: i + 1, icon: activityIcons[i], title, text: text || undefined, time }))
+  const sidebarGroups = demoGroups().map((g) => ({ ...g, title: g.title ? T.more : undefined, items: g.items.map((i) => ({ ...i, label: T.nav[i.id] })) }))
   const [item, setItem] = useState('proyectos')
   const [range, setRange] = useState('mes')
   const [searching, setSearching] = useState(false)
@@ -113,107 +107,108 @@ export default function Tablero() {
   const paletteGroups = useMemo(
     () => [
       {
-        heading: 'Ir a',
-        items: demoGroups.flatMap((g) => g.items).map((i) => ({ id: i.id, label: i.label, icon: i.icon, onSelect: () => setItem(i.id) })),
+        heading: T.goTo,
+        items: sidebarGroups.flatMap((g) => g.items).map((i) => ({ id: i.id, label: i.label, icon: i.icon, onSelect: () => setItem(i.id) })),
       },
-      { heading: 'Acciones', items: [{ id: 'new', label: 'Nuevo proyecto', icon: Plus, shortcut: ['N'] }] },
+      { heading: T.actions, items: [{ id: 'new', label: T.newProject, icon: Plus, shortcut: ['N'] }] },
     ],
-    [],
+    [T],
   )
 
   return (
     <div data-example className="flex min-h-screen gap-4 p-4">
       <aside className="sticky top-4 hidden h-[calc(100vh-2rem)] shrink-0 lg:block">
         <Sidebar
-          label="Menú principal"
+          label={T.sidebar}
           mark={demoMark}
           brand={demoBrand}
-          groups={demoGroups}
+          groups={sidebarGroups}
           value={item}
           onChange={setItem}
           className="!rounded-[14px]"
-          footer={<SidebarUser name="Agustín Sosa" role="Administrador" onClick={() => {}} />}
+          footer={<SidebarUser name="Agustín Sosa" role={T.role} onClick={() => {}} />}
         />
       </aside>
 
       <main className="grid min-w-0 flex-1 content-start gap-6 py-2">
         <header className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="m-0 text-2xl font-semibold tracking-tight text-white">Proyectos</h1>
-            <p className="mt-1 text-[15px] text-muted">12 activos · 3 con entrega esta semana</p>
+            <h1 className="m-0 text-2xl font-semibold tracking-tight text-white">{T.title}</h1>
+            <p className="mt-1 text-[15px] text-muted">{T.subtitle}</p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
+            <LanguageSwitch />
             <Button variant="off" shape="rect" size="sm" onClick={() => setSearching(true)}>
               <Search size={15} />
-              Buscar…
+              {T.search}
               <Kbd keys={['Ctrl', 'K']} />
             </Button>
             <Segmented
-              label="Período"
+              label={T.period}
               size="sm"
               value={range}
               onChange={setRange}
               options={[
-                { value: 'semana', label: 'Semana' },
-                { value: 'mes', label: 'Mes' },
-                { value: 'trimestre', label: 'Trimestre' },
+                { value: 'semana', label: T.periods[0] },
+                { value: 'mes', label: T.periods[1] },
+                { value: 'trimestre', label: T.periods[2] },
               ]}
             />
             <Button shape="rect" size="sm">
               <Plus size={16} />
-              Nuevo proyecto
+              {T.newProject}
             </Button>
           </div>
         </header>
 
         <div className="grid gap-4 sm:grid-cols-3">
-          <Stat label="En curso" value="12" delta="+2" icon={FolderOpen} trend={[6, 7, 7, 9, 8, 10, 12]} trendLabel="Subió de 6 a 12 proyectos en siete semanas" />
-          <Stat label="Entregas esta semana" value="3" hint="Una vence mañana" icon={CalendarClock} featured trend={[1, 2, 2, 4, 3, 2, 3]} />
-          <Stat label="Avance general" value="68%" delta="+6%" icon={ChartLine} trend={[41, 45, 50, 52, 58, 62, 68]} />
+          <Stat label={T.stats[0][0]} value={T.stats[0][1]} delta={T.stats[0][2]} icon={FolderOpen} trend={[6, 7, 7, 9, 8, 10, 12]} trendLabel={T.trendLabel} />
+          <Stat label={T.stats[1][0]} value={T.stats[1][1]} hint={T.stats[1][2]} icon={CalendarClock} featured trend={[1, 2, 2, 4, 3, 2, 3]} />
+          <Stat label={T.stats[2][0]} value={T.stats[2][1]} delta={T.stats[2][2]} icon={ChartLine} trend={[41, 45, 50, 52, 58, 62, 68]} />
         </div>
 
         <div className="grid items-stretch gap-4 md:grid-cols-2 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-          <section className={panel} aria-label="Avance del equipo">
-            <h2 className="m-0 text-[15px] font-semibold text-white">Avance del equipo</h2>
-            <p className="mt-0.5 mb-4 text-sm text-muted">Últimas ocho semanas</p>
-            <LineChart data={progress} label="Avance general por semana" format={(v) => `${v}%`} height={170} />
+          <section className={panel} aria-label={T.progressTitle}>
+            <h2 className="m-0 text-[15px] font-semibold text-white">{T.progressTitle}</h2>
+            <p className="mt-0.5 mb-4 text-sm text-muted">{T.progressSub}</p>
+            <LineChart data={progress} label={T.progressLabel} format={(v) => `${v}%`} height={170} />
           </section>
-          <section className={panel} aria-label="Proyectos por estado">
-            <h2 className="m-0 text-[15px] font-semibold text-white">Proyectos por estado</h2>
-            <p className="mt-0.5 mb-4 text-sm text-muted">12 activos</p>
-            <DonutChart data={byState} label="Proyectos por estado" centerValue="12" centerLabel="activos" height={136} />
+          <section className={panel} aria-label={T.stateTitle}>
+            <h2 className="m-0 text-[15px] font-semibold text-white">{T.stateTitle}</h2>
+            <p className="mt-0.5 mb-4 text-sm text-muted">{T.stateSub}</p>
+            <DonutChart data={byState} label={T.stateLabel} centerValue="12" centerLabel={T.active} height={136} />
           </section>
         </div>
 
         <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_19rem]">
           <Table
-            label="Proyectos"
-            title="Proyectos activos"
-            description="Ordenados por fecha de entrega"
-            search="Buscar proyecto…"
+            label={T.tableLabel}
+            title={T.tableTitle}
+            description={T.tableDescription}
+            search={T.tableSearch}
             pageSize={5}
             toolbar={
               <Popover
-                label="Filtros"
+                label={T.filters}
                 placement="bottom-end"
                 trigger={(p) => (
                   <Button variant="off" shape="rect" size="sm" {...p}>
                     <SlidersHorizontal size={15} />
-                    Filtros
+                    {T.filters}
                   </Button>
                 )}
               >
                 <div className="grid w-64 gap-4">
-                  <Combobox label="Cliente" options={clients} value={client} onChange={setClient} placeholder="Todos" />
+                  <Combobox label={T.client} options={clients} value={client} onChange={setClient} placeholder={T.all} />
                   <Segmented
-                    label="Estado"
+                    label={T.stateLabel}
                     size="sm"
                     value={state}
                     onChange={setState}
                     options={[
-                      { value: 'todos', label: 'Todos' },
-                      { value: 'curso', label: 'En curso' },
-                      { value: 'revision', label: 'Revisión' },
+                      { value: 'todos', label: T.filterStates[0] },
+                      { value: 'curso', label: T.filterStates[1] },
+                      { value: 'revision', label: T.filterStates[2] },
                     ]}
                   />
                 </div>
@@ -222,19 +217,19 @@ export default function Tablero() {
             columns={columns}
             rows={projects}
             rowActions={(p) => (
-              <Button variant="ghost" shape="circle" size="xs" aria-label={`Más acciones de ${p.name}`}>
+              <Button variant="ghost" shape="circle" size="xs" aria-label={T.moreOf(p.name)}>
                 <Ellipsis size={16} />
               </Button>
             )}
           />
-          <section className={panel} aria-label="Actividad">
-            <h2 className="m-0 text-[15px] font-semibold text-white">Actividad</h2>
-            <p className="mt-0.5 mb-5 text-sm text-muted">Lo último, arriba</p>
-            <ActivityFeed label="Actividad del equipo" items={activity} />
+          <section className={panel} aria-label={T.activityTitle}>
+            <h2 className="m-0 text-[15px] font-semibold text-white">{T.activityTitle}</h2>
+            <p className="mt-0.5 mb-5 text-sm text-muted">{T.activitySub}</p>
+            <ActivityFeed label={T.activityLabel} items={activity} />
           </section>
         </div>
 
-        <CommandPalette open={searching} onClose={() => setSearching(false)} groups={paletteGroups} label="Buscar en el tablero" />
+        <CommandPalette open={searching} onClose={() => setSearching(false)} groups={paletteGroups} label={T.paletteLabel} />
       </main>
     </div>
   )

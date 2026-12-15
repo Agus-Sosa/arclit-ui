@@ -1,4 +1,5 @@
 import { cx } from './cx.js'
+import { useT } from './Language.jsx'
 
 /**
  * Cargando: un ícono animado para cuando algo está trabajando y no se sabe cuánto falta.
@@ -9,7 +10,9 @@ import { cx } from './cx.js'
  * - label:   lo que anuncia el lector de pantalla (por defecto "Cargando")
  * - color:   cualquier color CSS. Sin esto usa la luz del sistema; dentro de un botón toma el color del texto.
  */
-export function Spinner({ variant = 'arc', size = 'md', label = 'Cargando', color, className, style, ...props }) {
+export function Spinner({ variant = 'arc', size = 'md', label, color, className, style, ...props }) {
+  const t = useT()
+  label ??= t('loading')
   const parts = variant === 'dots' ? 3 : variant === 'bars' ? 4 : 0
   return (
     <span

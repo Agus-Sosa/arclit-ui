@@ -4,6 +4,7 @@ import { Kbd } from './Kbd.jsx'
 import { cx } from './cx.js'
 import { filterGroups, searchAll } from './paletteSearch.js'
 import { highlightMatch } from './plain.js'
+import { useT } from './Language.jsx'
 
 /**
  * Paleta de comandos: un cuadro centrado, con el fondo desenfocado, para buscar y elegir con el teclado.
@@ -27,12 +28,16 @@ export function CommandPalette({
   groups,
   idleGroups,
   resultsHeading,
-  label = 'Paleta de comandos',
-  placeholder = 'Escribí para buscar…',
-  emptyText = (q) => `No hay resultados para «${q}».`,
+  label,
+  placeholder,
+  emptyText,
   className,
   ...props
 }) {
+  const t = useT()
+  label ??= t('cmd.label')
+  placeholder ??= t('cmd.placeholder')
+  emptyText ??= (q) => t('cmd.empty', q)
   const uid = useId()
   const dialogRef = useRef(null)
   const inputRef = useRef(null)
@@ -116,7 +121,7 @@ export function CommandPalette({
         <Kbd>Esc</Kbd>
       </div>
 
-      <div id={`${uid}-list`} role="listbox" aria-label="Resultados" className="cmdk-list">
+      <div id={`${uid}-list`} role="listbox" aria-label={t('cmd.results')} className="cmdk-list">
         {flat.length > 0 && <span className="cmdk-light" aria-hidden="true" style={{ '--top': `${light.top}px`, '--height': `${light.height}px` }} />}
         {!flat.length && (
           <p role="status" className="cmdk-empty">

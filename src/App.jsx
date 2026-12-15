@@ -4,7 +4,9 @@ import { Link } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import Island from './nav/island/Island.jsx'
 import SiteHeader from './pages/SiteHeader.jsx'
+import { SiteLanguage, useSiteLanguage } from './pages/SiteLanguage.jsx'
 import Home from './pages/Home.jsx'
+import ExamplesPage from './pages/ExamplesPage.jsx'
 import Tablero from './pages/examples/Tablero.jsx'
 import Landing from './pages/examples/Landing.jsx'
 import Ajustes from './pages/examples/Ajustes.jsx'
@@ -34,6 +36,7 @@ import Graficos from './pages/docs/Graficos.jsx'
 import PaletaDeComandos from './pages/docs/PaletaDeComandos.jsx'
 import CampoConBusqueda from './pages/docs/CampoConBusqueda.jsx'
 import EstadoVacio from './pages/docs/EstadoVacio.jsx'
+import PieDePagina from './pages/docs/PieDePagina.jsx'
 import PopoverPage from './pages/docs/PopoverPage.jsx'
 import Etiqueta from './pages/docs/Etiqueta.jsx'
 import DeslizadorDeRango from './pages/docs/DeslizadorDeRango.jsx'
@@ -61,15 +64,24 @@ import BarraSuperior from './pages/docs/BarraSuperior.jsx'
 import BarraLateral from './pages/docs/BarraLateral.jsx'
 
 export default function App() {
+  return (
+    <SiteLanguage>
+      <AppBody />
+    </SiteLanguage>
+  )
+}
+
+function AppBody() {
+  const { c } = useSiteLanguage()
   const { pathname } = useLocation()
   const inDocs = pathname.startsWith('/componentes')
-  const inExamples = pathname.startsWith('/ejemplos')
+  const inExamples = pathname.startsWith('/ejemplos/')
 
   // Título por pantalla y vuelta arriba al cambiar.
   useEffect(() => {
-    document.title = pathname.startsWith('/componentes') ? 'Componentes · Arclit' : 'Arclit'
+    document.title = pathname.startsWith('/componentes') ? c.docsTitle : 'Arclit'
     window.scrollTo(0, 0)
-  }, [pathname])
+  }, [pathname, c.docsTitle])
 
   return (
     <ToastProvider>
@@ -88,7 +100,7 @@ export default function App() {
           className="fixed bottom-4 left-4 z-50 inline-flex items-center gap-2 rounded-[10px] bg-black/70 px-3.5 py-2 text-[13px] font-medium text-white no-underline shadow-[inset_0_0_0_1px_rgb(255_255_255/0.14)] backdrop-blur-md transition-colors hover:text-glow"
         >
           <ArrowLeft size={14} aria-hidden="true" />
-          Volver a Arclit
+          {c.back}
         </Link>
       )}
       <Routes>
@@ -118,6 +130,7 @@ export default function App() {
           <Route path="paleta-de-comandos" element={<PaletaDeComandos />} />
           <Route path="popover" element={<PopoverPage />} />
           <Route path="estado-vacio" element={<EstadoVacio />} />
+          <Route path="pie-de-pagina" element={<PieDePagina />} />
           <Route path="campo-con-busqueda" element={<CampoConBusqueda />} />
           <Route path="etiqueta" element={<Etiqueta />} />
           <Route path="deslizador-de-rango" element={<DeslizadorDeRango />} />
@@ -149,6 +162,15 @@ export default function App() {
         </Route>
         <Route path="/ejemplos/tablero" element={<Tablero />} />
         <Route path="/ejemplos/landing" element={<Landing />} />
+        <Route
+          path="/ejemplos"
+          element={
+            <div className="mx-auto max-w-7xl px-6 pb-20">
+              <SiteHeader />
+              <ExamplesPage />
+            </div>
+          }
+        />
         <Route path="/ejemplos/ajustes" element={<Ajustes />} />
         <Route path="/ejemplos/agenda" element={<Agenda />} />
         <Route

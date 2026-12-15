@@ -1,0 +1,123 @@
+/* Pie de página. Se carga desde arclit.css con @import. */
+@layer components {
+  .footer {
+    position: relative;
+    padding: 3.5rem 0 2.5rem;
+  }
+  /* La línea de luz de arriba. */
+  .footer::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgb(var(--glow-light) / 0.5), transparent);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem 1.5rem;
+  }
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+  @media (min-width: 640px) {
+    .footer-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .footer-grid {
+      grid-template-columns: 1.5fr repeat(3, minmax(0, 1fr));
+    }
+    .footer-brand {
+      grid-column: auto;
+    }
+  }
+  .footer-brand-name {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+  .footer-description {
+    max-width: 20rem;
+    margin: 0.75rem 0 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .footer-title {
+    margin: 0 0 0.75rem;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 0.8);
+  }
+  .footer-links {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .footer-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin: 0 -0.5rem;
+    padding: 0 0.5rem;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    font: inherit;
+    font-size: 15px;
+    color: var(--muted);
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.15s;
+  }
+  @media (min-width: 768px) {
+    .footer-link {
+      min-height: 2.25rem;
+    }
+  }
+  .footer-link:hover {
+    color: #fff;
+  }
+  .footer-link:focus-visible {
+    color: #fff;
+    outline: none;
+    box-shadow: 0 0 0 2px rgb(221 214 254);
+  }
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .footer-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .footer-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: rgb(var(--glow-light));
+    box-shadow: 0 0 10px rgb(var(--glow-light) / 0.8);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .footer-link {
+      transition: none;
+    }
+  }
+}

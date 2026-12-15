@@ -44,7 +44,7 @@ try {
       ws.send(JSON.stringify({ id: i, method, params }))
     })
 
-  await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: page === 'landing' ? 1500 : 900, deviceScaleFactor: 2, mobile: false })
+  await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 2, mobile: false })
   await send('Page.navigate', { url: `http://127.0.0.1:${PORT}/#/ejemplos/${page}` })
   await wait(2000)
   await send('Page.reload', { ignoreCache: true })
@@ -54,7 +54,12 @@ try {
     expression:
       "document.querySelectorAll('.island, [data-back-link]').forEach((e) => (e.style.display = 'none')); document.documentElement.style.scrollbarWidth = 'none'",
   })
-  await wait(300)
+  // Si la página marca una sección con data-capture, la captura empieza ahí (en vez de arriba de todo).
+  await send('Runtime.evaluate', {
+    expression:
+      "(() => { const el = document.querySelector('[data-capture]'); if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 90) })()",
+  })
+  await wait(500)
   const shot = await send('Page.captureScreenshot', { format: 'webp', quality: 88 })
   writeFileSync(out, Buffer.from(shot.result.data, 'base64'))
   console.log('captura guardada en', out)

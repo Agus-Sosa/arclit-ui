@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { X } from 'lucide-react'
 import { Button } from './Button.jsx'
 import { cx } from './cx.js'
+import { useT } from './Language.jsx'
 
 // Lo que dura la animación de salida (tiene que ser un poco más que la transición del CSS).
 const EXIT_MS = 360
@@ -27,6 +28,7 @@ const EXIT_MS = 360
  * contenido es largo; el título y los botones quedan fijos.
  */
 export function Drawer({ open, onClose, title, description, footer, side = 'right', size = 'md', bare = false, children, className, ...props }) {
+  const t = useT()
   const ref = useRef(null)
   const titleId = useId()
   const descId = useId()
@@ -89,7 +91,7 @@ export function Drawer({ open, onClose, title, description, footer, side = 'righ
                   </p>
                 )}
               </div>
-              <Button variant="off" shape="circle" size="xs" aria-label="Cerrar" onClick={() => onClose?.()}>
+              <Button variant="off" shape="circle" size="xs" aria-label={t('modal.close')} onClick={() => onClose?.()}>
                 <X size={16} aria-hidden="true" />
               </Button>
             </header>
