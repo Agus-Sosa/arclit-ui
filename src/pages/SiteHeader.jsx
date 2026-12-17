@@ -11,7 +11,7 @@ const buildItems = (h) => [
   { id: 'inicio', label: h.home, to: '/' },
   { id: 'componentes', label: h.components, to: '/componentes' },
   { id: 'ejemplos', label: h.examples, to: '/ejemplos' },
-  { id: 'instalacion', label: h.install, to: '/componentes/instalacion' },
+  { id: 'documentacion', label: h.docs, to: '/documentacion' },
 ]
 
 export default function SiteHeader() {

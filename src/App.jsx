@@ -58,6 +58,9 @@ import Separador from './pages/docs/Separador.jsx'
 import Tecla from './pages/docs/Tecla.jsx'
 import { ToastProvider } from './ui.jsx'
 import Isla from './pages/docs/Isla.jsx'
+import Documentacion from './pages/docs/Documentacion.jsx'
+import Luz from './pages/docs/Luz.jsx'
+import Novedades from './pages/docs/Novedades.jsx'
 import Dock from './pages/docs/Dock.jsx'
 import Pestanas from './pages/docs/Pestanas.jsx'
 import BarraSuperior from './pages/docs/BarraSuperior.jsx'
@@ -74,12 +77,12 @@ export default function App() {
 function AppBody() {
   const { c } = useSiteLanguage()
   const { pathname } = useLocation()
-  const inDocs = pathname.startsWith('/componentes')
+  const inDocs = pathname.startsWith('/componentes') || pathname.startsWith('/documentacion')
   const inExamples = pathname.startsWith('/ejemplos/')
 
   // Título por pantalla y vuelta arriba al cambiar.
   useEffect(() => {
-    document.title = pathname.startsWith('/componentes') ? c.docsTitle : 'Arclit'
+    document.title = pathname.startsWith('/componentes') || pathname.startsWith('/documentacion') ? c.docsTitle : 'Arclit'
     window.scrollTo(0, 0)
   }, [pathname, c.docsTitle])
 
@@ -159,6 +162,11 @@ function AppBody() {
             <Route path="paginacion" element={<Paginacion />} />
             <Route path="pasos" element={<Pasos />} />
           </Route>
+        </Route>
+        <Route path="/documentacion" element={<DocsLayout />}>
+          <Route index element={<Documentacion />} />
+          <Route path="luz" element={<Luz />} />
+          <Route path="novedades" element={<Novedades />} />
         </Route>
         <Route path="/ejemplos/tablero" element={<Tablero />} />
         <Route path="/ejemplos/landing" element={<Landing />} />

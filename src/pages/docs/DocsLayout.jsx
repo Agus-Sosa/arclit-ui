@@ -9,15 +9,18 @@ import { d } from './i18n.js'
 // Un ítem con `subtitle` es un rótulo de subcategoría (no un enlace); los ítems con `indent` quedan debajo de él.
 export const groups = [
   {
-    title: 'Empezar',
+    title: 'Documentación',
     items: [
-      { to: '/componentes', end: true, label: 'Resumen' },
+      { to: '/documentacion', end: true, label: 'Introducción' },
       { to: '/componentes/instalacion', label: 'Instalación' },
+      { to: '/documentacion/luz', label: 'Personalizar la luz' },
+      { to: '/documentacion/novedades', label: 'Novedades' },
     ],
   },
   {
     title: 'Componentes',
     items: [
+      { to: '/componentes', end: true, label: 'Resumen' },
       { subtitle: 'Entrada' },
       { to: '/componentes/boton', label: 'Botón', indent: true },
       { to: '/componentes/campo', label: 'Campo', indent: true },

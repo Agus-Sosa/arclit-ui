@@ -1,0 +1,36 @@
+import { CodeBlock, PageHeader, Section } from './parts.jsx'
+import { d } from './i18n.js'
+
+const text = 'w-full max-w-2xl text-muted'
+
+// Una versión: lo nuevo, en una lista corta.
+function Release({ children }) {
+  return <ul className={`${text} m-0 flex list-disc flex-col gap-2 pl-5`}>{children}</ul>
+}
+
+export default function Novedades() {
+  return (
+    <>
+      <PageHeader title={d("Novedades")}>{d("Qué trae cada versión de Arclit, de la más nueva a la más vieja.")}</PageHeader>
+
+      <Section n="01" title="0.1.1" note={d("17 de diciembre de 2026")} layout="stack">
+        <Release>
+          <li>{d("El panel lateral se rediseñó: la luz llega hasta el borde, el arco inferior se enciende al abrir, el lado por donde entra lleva un filo de luz y las divisiones se desvanecen hacia los costados.")}</li>
+          <li>{d("El panel lateral acepta una prop icon, que muestra un ícono en un círculo con luz, como el del Modal.")}</li>
+          <li>{d("Arclit tiene logo y favicon, y el paquete apunta a este sitio como página de inicio.")}</li>
+        </Release>
+        <CodeBlock code={`pnpm add arclit@0.1.1`} />
+      </Section>
+
+      <Section n="02" title="0.1.0" note={d("17 de diciembre de 2026")} layout="stack">
+        <Release>
+          <li>{d("Primera versión pública en npm, con licencia MIT.")}</li>
+          <li>{d("Componentes con luz que sube desde abajo y un borde con arco de luz.")}</li>
+          <li>{d("El color de toda la librería sale de dos variables de CSS.")}</li>
+          <li>{d("Documentación en español y en inglés.")}</li>
+        </Release>
+        <CodeBlock code={`pnpm add arclit@0.1.0`} />
+      </Section>
+    </>
+  )
+}

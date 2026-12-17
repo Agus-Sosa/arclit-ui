@@ -26,10 +26,12 @@ import {
   PanelTop,
   PanelTopOpen,
   PanelLeft,
+  Palette,
   PanelsTopLeft,
   RectangleHorizontal,
   Route as RouteIcon,
   SlidersHorizontal,
+  Sparkles,
   SquareCheck,
   Table as TableIcon,
   Tag,
@@ -50,6 +52,18 @@ export const home = { to: '/', label: 'Inicio', desc: 'Qué es Arclit y cómo se
 // - overview: dirección del resumen de la sección (si no tiene, no aparece "Ver todo")
 // Para sumar una navegación nueva, se agrega una sección acá y su carpeta en src/nav/.
 export const sections = [
+  {
+    key: 'docs',
+    label: 'Documentación',
+    desc: 'Guías, la luz y novedades',
+    base: '/documentacion',
+    overview: '/documentacion',
+    items: [
+      { to: '/componentes/instalacion', label: 'Instalación', desc: 'El comando y el color de la luz', icon: Download },
+      { to: '/documentacion/luz', label: 'Personalizar la luz', desc: 'Dos variables cambian todo', icon: Palette },
+      { to: '/documentacion/novedades', label: 'Novedades', desc: 'Qué trae cada versión', icon: Sparkles },
+    ],
+  },
   {
     key: 'components',
     label: 'Componentes',
