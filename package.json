@@ -1,6 +1,6 @@
 {
   "name": "arclit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "Componentes de interfaz para React donde la luz marca lo que importa.",
   "author": "Agustín Sosa",
@@ -9,7 +9,7 @@
     "type": "git",
     "url": "git+https://github.com/Agus-Sosa/arclit-ui.git"
   },
-  "homepage": "https://github.com/Agus-Sosa/arclit-ui#readme",
+  "homepage": "https://agus-sosa.github.io/arclit-ui/",
   "bugs": {
     "url": "https://github.com/Agus-Sosa/arclit-ui/issues"
   },
