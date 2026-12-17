@@ -11,7 +11,7 @@ const faq = localized(() => ([
   {
     id: 'instalar',
     title: d("¿Cómo se instala un componente?"),
-    content: d("Se instala el paquete (pnpm add arclit) y se importan los componentes. Todavía no está publicado: el comando es de ejemplo."),
+    content: d("Se instala el paquete (pnpm add arclit) y se importan los componentes."),
   },
   {
     id: 'luz',

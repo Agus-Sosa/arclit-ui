@@ -73,7 +73,6 @@ export const messages = {
     'install.manager': 'Gestor de paquetes',
     'install.copy': 'Copiar comando',
     'install.copied': 'Comando copiado',
-    'install.note': 'Comando de ejemplo: todavía no está publicado.',
   },
   en: {
     'alert.close': 'Close alert',
@@ -145,7 +144,6 @@ export const messages = {
     'install.manager': 'Package manager',
     'install.copy': 'Copy command',
     'install.copied': 'Command copied',
-    'install.note': 'Example command: not published yet.',
   },
 }
 

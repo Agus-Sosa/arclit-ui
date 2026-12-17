@@ -4,7 +4,27 @@ Componentes de interfaz para React con una idea simple: **la luz marca lo que im
 
 Todo está apagado y oscuro, salvo lo que está activo, elegido o importante. Ahí la luz sube desde abajo, y el borde se enciende con un **arco de luz**. No hay anillos de foco ni sombras duras: el foco, la selección y el hover se resuelven con luz.
 
-> Estado: en desarrollo. Todavía no está publicado en npm y no hay una versión estable.
+> Estado: en desarrollo. Versión 0.1.0: la API puede cambiar entre versiones.
+
+## Instalar
+
+```bash
+pnpm add arclit react react-dom lucide-react
+```
+
+(Con npm: `npm install arclit react react-dom lucide-react`.) Si usás la barra superior, el panel lateral o las migas, instalá también `react-router-dom`.
+
+```jsx
+// en tu archivo de entrada (main.jsx)
+import 'arclit/styles.css'
+
+// en cualquier componente
+import { Button } from 'arclit'
+
+<Button variant="glow">Guardar</Button>
+```
+
+La navegación se importa de `arclit/nav`. Las tipografías (`arclit/fonts.css`, con `@fontsource-variable/inter` y `@fontsource-variable/jetbrains-mono`) y el fondo con luz (`arclit/page.css`) son opcionales.
 
 ## Vista general
 
@@ -72,10 +92,9 @@ React 19 · Tailwind CSS 4 · Vite · react-router · lucide-react.
 
 Todavía no existe nada de esto:
 
-- Publicar el paquete en npm.
 - **Sacar un componente a tu proyecto** para modificarlo a fondo, y saber si lo tocaste o volver al original, comparando el hash (con Sigil, mi sistema de versiones).
 - Tema claro.
 
 ## Licencia
 
-Sin definir todavía.
+[MIT](LICENSE) © 2026 Agustín Sosa.

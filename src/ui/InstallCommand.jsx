@@ -3,7 +3,6 @@ import { Check, Copy } from 'lucide-react'
 import { Button } from './Button.jsx'
 import { useT } from './Language.jsx'
 
-// El comando es de ejemplo: todavía no hay nada publicado con ese nombre.
 const managers = [
   { id: 'pnpm', cmd: 'pnpm add arclit' },
   { id: 'npm', cmd: 'npm install arclit' },
@@ -55,7 +54,6 @@ export function InstallCommand() {
       <p className="sr-only" role="status">
         {copied ? t('install.copied') : ''}
       </p>
-      <p className="mt-3 font-mono text-[11px] text-muted">{t('install.note')}</p>
     </div>
   )
 }

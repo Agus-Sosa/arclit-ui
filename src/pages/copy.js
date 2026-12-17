@@ -53,7 +53,6 @@ export const copy = {
       names: { violeta: 'Violeta', azul: 'Azul', verde: 'Verde', ambar: 'Ámbar' },
       step1: '# 1. instalás el paquete',
       step2: '# 2. en tu index.css, elegís el color de la luz',
-      note: '# el comando es de ejemplo: todavía no está publicado',
     },
     examples: {
       title: 'Pantallas completas, hechas solo con Arclit.',
@@ -87,7 +86,7 @@ export const copy = {
       components: 'Componentes', button: 'Botón', table: 'Tabla', charts: 'Gráficos', palette: 'Paleta de comandos',
       examples: 'Ejemplos', landing: 'Landing', board: 'Tablero', settings: 'Ajustes', agenda: 'Agenda',
       legal: '© 2026 Arclit · React 19 y Tailwind 4',
-      status: 'Todavía no está publicado',
+      status: 'Versión 0.1.0 · en desarrollo',
     },
   },
   en: {
@@ -141,7 +140,6 @@ export const copy = {
       names: { violeta: 'Violet', azul: 'Blue', verde: 'Green', ambar: 'Amber' },
       step1: '# 1. install the package',
       step2: '# 2. in your index.css, pick the light color',
-      note: '# the command is an example: it is not published yet',
     },
     examples: {
       title: 'Full screens, built only with Arclit.',
@@ -175,7 +173,7 @@ export const copy = {
       components: 'Components', button: 'Button', table: 'Table', charts: 'Charts', palette: 'Command palette',
       examples: 'Examples', landing: 'Landing', board: 'Dashboard', settings: 'Settings', agenda: 'Schedule',
       legal: '© 2026 Arclit · React 19 and Tailwind 4',
-      status: 'Not published yet',
+      status: 'Version 0.1.0 · in development',
     },
   },
 }

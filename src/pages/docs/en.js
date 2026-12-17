@@ -3,7 +3,7 @@
 // sin traducción se muestra lo que va antes de la barra.
 export default {
   "¿Cómo se instala un componente?": "How do I install a component?",
-  "Se instala el paquete (pnpm add arclit) y se importan los componentes. Todavía no está publicado: el comando es de ejemplo.": "You install the package (pnpm add arclit) and import the components. It isn't published yet: the command is just an example.",
+  "Se instala el paquete (pnpm add arclit) y se importan los componentes.": "You install the package (pnpm add arclit) and import the components.",
   "¿Qué significa la luz?": "What does the light mean?",
   "Que algo está activo o es importante. Lo secundario queda apagado, sin luz. Acá, el riel de la izquierda se enciende en el ítem abierto.": "That something is active or important. Anything secondary stays dim, with no light. Here, the rail on the left lights up on the open item.",
   "¿Puedo cambiar el color?": "Can I change the color?",
@@ -640,7 +640,7 @@ export default {
   "Un contador sobre otro elemento.": "A counter over another element.",
   "Avisos, 3 sin leer": "Notifications, 3 unread",
   "Avisos, hay novedades": "Notifications, there's news",
-  "Arclit es un paquete: lo instalás, importás los componentes y los personalizás con props, estilos o una variable de CSS. Todavía no está publicado, así que el comando es de ejemplo.": "Arclit is a package: you install it, import the components and customize them with props, styles or a CSS variable. It isn't published yet, so the command is an example.",
+  "Arclit es un paquete: lo instalás, importás los componentes y los personalizás con props, estilos o una variable de CSS.": "Arclit is a package: you install it, import the components and customize them with props, styles or a CSS variable.",
   "Instalalo": "Install it",
   "Necesita": "It needs",
   "en tu proyecto. La barra superior, el panel lateral y las migas de pan también usan": "in your project. The navbar, the drawer and the breadcrumbs also use",

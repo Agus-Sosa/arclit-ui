@@ -69,8 +69,7 @@ export default function LightColor() {
           <span className="text-muted">{t.step2}</span>
           {'\n'}
           --glow: <span className="text-glow">{current.glow}</span>;{'\n'}
-          --glow-light: <span className="text-glow">{current.light}</span>;{'\n\n'}
-          <span className="text-muted">{t.note}</span>
+          --glow-light: <span className="text-glow">{current.light}</span>;
         </code>
       </pre>
     </section>

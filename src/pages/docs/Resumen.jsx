@@ -72,7 +72,7 @@ export default function Resumen() {
         <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           <Card to="/componentes/instalacion" title={d("Instalación")} meta={d("El comando y el color de la luz")}>
             <code className="rounded-xl bg-white/5 px-4 py-3 font-mono text-xs whitespace-nowrap text-fg">
-              <span className="text-muted">$ </span>{d("pnpm dlx arclit add button")}</code>
+              <span className="text-muted">$ </span>pnpm add arclit</code>
           </Card>
         </div>
       </Section>

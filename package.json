@@ -1,9 +1,27 @@
 {
   "name": "arclit",
-  "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "type": "module",
   "description": "Componentes de interfaz para React donde la luz marca lo que importa.",
+  "author": "Agustín Sosa",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Agus-Sosa/arclit-ui.git"
+  },
+  "homepage": "https://github.com/Agus-Sosa/arclit-ui#readme",
+  "bugs": {
+    "url": "https://github.com/Agus-Sosa/arclit-ui/issues"
+  },
+  "keywords": [
+    "react",
+    "ui",
+    "components",
+    "design-system",
+    "tailwind",
+    "accessible",
+    "dark-ui"
+  ],
   "main": "./dist-lib/arclit.js",
   "module": "./dist-lib/arclit.js",
   "exports": {
@@ -34,7 +52,8 @@
     "build:lib": "vite build -c vite.lib.config.js",
     "build:registry": "node scripts/build-registry.mjs",
     "capture:hero": "node scripts/capture-hero.mjs",
-    "test": "node --test"
+    "test": "node --test",
+    "prepublishOnly": "pnpm build:lib && pnpm build:registry && pnpm test"
   },
   "peerDependencies": {
     "lucide-react": ">=0.400.0",

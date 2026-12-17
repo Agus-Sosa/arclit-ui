@@ -14,7 +14,7 @@ const text = 'w-full max-w-2xl text-muted'
 export default function Instalacion() {
   return (
     <>
-      <PageHeader title={d("Instalación")}>{d("Arclit es un paquete: lo instalás, importás los componentes y los personalizás con props, estilos o una variable de CSS. Todavía no está publicado, así que el comando es de ejemplo.")}</PageHeader>
+      <PageHeader title={d("Instalación")}>{d("Arclit es un paquete: lo instalás, importás los componentes y los personalizás con props, estilos o una variable de CSS.")}</PageHeader>
 
       <Section n="01" title={d("Instalalo")} layout="stack">
         <Preview className="py-10">
