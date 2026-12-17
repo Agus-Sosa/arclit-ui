@@ -17,7 +17,8 @@ const EXIT_MS = 360
  * - onClose:     se llama al pedir cerrar: la cruz, Escape o un clic en el fondo
  * - title:       el título (obligatorio: es el nombre accesible del panel)
  * - description: una línea debajo del título (opcional)
- * - footer:      los botones de abajo, siempre a la vista (opcional)
+ * - icon:        un ícono (componente de lucide) que va en un círculo con luz, a la izquierda del título (opcional)
+ * - footer:     los botones de abajo, siempre a la vista (opcional)
  * - side:        'right' (por defecto) | 'left'
  * - size:        'md' (por defecto) | 'lg' | 'nav' (angosto, del ancho de una barra lateral)
  * - bare:        sin cabecera, cuerpo ni pie: lo que se pasa como contenido ocupa todo el panel. Sirve para meter
@@ -27,7 +28,7 @@ const EXIT_MS = 360
  * El panel flota: tiene aire alrededor y todas las esquinas redondeadas. El cuerpo se desplaza solo si el
  * contenido es largo; el título y los botones quedan fijos.
  */
-export function Drawer({ open, onClose, title, description, footer, side = 'right', size = 'md', bare = false, children, className, ...props }) {
+export function Drawer({ open, onClose, title, description, icon: Icon, footer, side = 'right', size = 'md', bare = false, children, className, ...props }) {
   const t = useT()
   const ref = useRef(null)
   const titleId = useId()
@@ -75,12 +76,17 @@ export function Drawer({ open, onClose, title, description, footer, side = 'righ
         if (e.target === e.currentTarget) onClose?.()
       }}
     >
-      <div className="drawer-panel arc-ring" data-bare={bare || undefined}>
+      <div className="drawer-panel" data-bare={bare || undefined}>
         {bare ? (
           children
         ) : (
           <>
             <header className="drawer-header">
+              {Icon && (
+                <span className="drawer-icon" aria-hidden="true">
+                  <Icon size={20} />
+                </span>
+              )}
               <div className="drawer-heading">
                 <h2 id={titleId} className="drawer-title">
                   {title}

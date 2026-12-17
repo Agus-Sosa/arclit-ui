@@ -1,11 +1,22 @@
 /* Panel lateral. Se carga desde src/index.css con @import, para que quede dentro de la misma capa de Tailwind.
    El <dialog> es una tarjeta flotante: ocupa el alto de la pantalla menos un margen de 0,75 rem por cada lado, y
    es transparente: lo que se ve es .drawer-panel.
-   La animación depende de data-shown (lo cambia Drawer.jsx un cuadro después de abrir y antes de cerrar). */
+   La animación depende de data-shown (lo cambia Drawer.jsx un cuadro después de abrir y antes de cerrar).
+
+   La luz del panel: sube desde abajo (el degradé mide su alto en rem, así llega al borde sin importar cuánto
+   mida el panel), el borde inferior tiene un arco que se enciende al abrir (la apertura es la variable
+   registrada --drawer-spread, como en el Modal) y el lado por donde entra lleva un filo de luz. */
+@property --drawer-spread {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
 @layer components {
   .drawer {
     /* Adentro del panel, los campos y las listas tienen las esquinas menos redondeadas. */
     --field-radius: 10px;
+    --drawer-bright: color-mix(in srgb, rgb(var(--glow)) 55%, white);
     position: fixed;
     top: 0.75rem;
     bottom: 0.75rem;
@@ -59,11 +70,68 @@
     flex-direction: column;
     height: 100%;
     background:
-      radial-gradient(80% 40% at 50% 130%, rgb(var(--glow) / 0.3), transparent 70%),
+      radial-gradient(100% 18rem at 50% calc(100% + 4.5rem), rgb(var(--glow) / 0.34), transparent 72%),
       var(--btn-base);
     border-radius: 14px;
-    box-shadow: 0 30px 70px -20px rgb(0 0 0 / 0.75);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.04),
+      0 30px 70px -20px rgb(0 0 0 / 0.75);
     transition: transform 0.55s cubic-bezier(0.34, 1.15, 0.64, 1);
+  }
+
+  /* El arco de luz del borde: casi invisible, y al abrir se enciende desde abajo hacia los costados. */
+  .drawer-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    padding: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: conic-gradient(
+      from 0deg,
+      rgb(255 255 255 / 0.08) 0deg,
+      rgb(255 255 255 / 0.08) calc(180deg - var(--drawer-spread)),
+      var(--drawer-bright) 180deg,
+      rgb(255 255 255 / 0.08) calc(180deg + var(--drawer-spread)),
+      rgb(255 255 255 / 0.08) 360deg
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    transition: --drawer-spread 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+  }
+  .drawer[data-shown="true"] .drawer-panel::before {
+    --drawer-spread: 110deg;
+  }
+
+  /* El filo: una línea de luz en el borde que mira a la página, la que "trae" el panel. Se apaga hacia las puntas. */
+  .drawer-panel::after {
+    content: "";
+    position: absolute;
+    top: 8%;
+    bottom: 8%;
+    z-index: 1;
+    width: 2px;
+    border-radius: 2px;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(to bottom, transparent, rgb(var(--glow-light)) 50%, transparent);
+    box-shadow: 0 0 14px 1px rgb(var(--glow) / 0.55);
+    transition: opacity 0.7s ease 0.2s;
+  }
+  .drawer[data-side="right"] .drawer-panel::after {
+    left: 0;
+  }
+  .drawer[data-side="left"] .drawer-panel::after {
+    right: 0;
+  }
+  .drawer[data-shown="true"] .drawer-panel::after {
+    opacity: 0.85;
   }
   /* Sin marco: el contenido (por ejemplo, una barra lateral) ocupa todo el panel. */
   .drawer-panel[data-bare] {
@@ -87,13 +155,33 @@
     border-radius: 7px;
   }
 
+  /* Las divisiones son líneas de luz que se desvanecen hacia los costados, no rayas grises de lado a lado. */
   .drawer-header {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 1rem;
-    padding: 1.5rem 1.5rem 1rem;
-    border-bottom: 1px solid rgb(255 255 255 / 0.07);
+    gap: 0.9rem;
+    padding: 1.5rem 1.5rem 1.1rem;
+    background: linear-gradient(to right, transparent, rgb(var(--glow-light) / 0.32) 50%, transparent) bottom / 100% 1px no-repeat;
+  }
+  .drawer-heading {
+    flex: 1;
+    min-width: 0;
+    padding-top: 0.15rem;
+  }
+  /* El ícono: un círculo con la luz subiendo, igual que el del Modal. */
+  .drawer-icon {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    color: #fff;
+    background: var(--fill), var(--btn-base-strong);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.3),
+      0 0 18px rgb(var(--glow) / 0.35);
   }
   .drawer-title {
     margin: 0;
@@ -120,13 +208,15 @@
     flex-wrap: wrap;
     justify-content: flex-end;
     gap: 0.75rem;
-    padding: 1rem 1.5rem 1.5rem;
-    border-top: 1px solid rgb(255 255 255 / 0.07);
+    padding: 1.1rem 1.5rem 1.5rem;
+    background: linear-gradient(to right, transparent, rgb(var(--glow-light) / 0.32) 50%, transparent) top / 100% 1px no-repeat;
   }
 
   @media (prefers-reduced-motion: reduce) {
     .drawer::backdrop,
-    .drawer-panel {
+    .drawer-panel,
+    .drawer-panel::before,
+    .drawer-panel::after {
       transition: none;
     }
   }

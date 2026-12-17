@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Search } from 'lucide-react'
+import { Search, SlidersHorizontal } from 'lucide-react'
 import { Button, Drawer, Field, RangeSlider, Select } from '../../ui.jsx'
 import { Sidebar, SidebarUser } from '../../nav/sidebar/Sidebar.jsx'
 import { demoBrand, demoGroups, demoMark } from './sidebarDemo.jsx'
@@ -28,7 +28,8 @@ const genres = localized(() => ([
 const sizes = localized(() => (['S', 'M', 'L', d("XL")].map((t) => ({ value: t, label: t }))))
 
 const behaviors = localized(() => ([
-  [d("Entrada"), d("Es una tarjeta flotante, con aire alrededor y las esquinas poco redondeadas. Entra desde un costado con un poco de elasticidad y trae la luz subiendo desde abajo. Al cerrar, la salida también se anima.")],
+  [d("Entrada"), d("Es una tarjeta flotante, con aire alrededor y las esquinas poco redondeadas. Entra desde un costado con un poco de elasticidad y trae la luz: sube desde abajo, el borde inferior se enciende y el lado por donde entra lleva un filo de luz. Al cerrar, la salida también se anima.")],
+  [d("Ícono"), d("Con `icon` se muestra un ícono en un círculo con luz, a la izquierda del título, igual que en el Modal.")],
   [d("Fondo"), d("La página de atrás se desenfoca y se oscurece, igual que en el modal y en la isla.")],
   [d("Cerrar"), d("Con la cruz, con Escape o con un clic en el fondo. Todo llama a `onClose`: quien lo usa decide qué hacer.")],
   [d("Foco"), d("Al abrir, el foco queda atrapado adentro y el resto de la página no responde; al cerrar, vuelve al botón que lo abrió. Lo hace el <dialog> nativo del navegador.")],
@@ -56,7 +57,9 @@ export default function Panel() {
   open={open}
   onClose={close}
   side="right"             // o "left"
+  icon={SlidersHorizontal}
   title="Filtros"
+  description="Elegí qué querés ver."
   footer={<Button shape="rect" onClick={close}>Aplicar filtros</Button>}
 >
   <Field variant="line" icon={Search} placeholder="Buscar filtro…" />
@@ -112,7 +115,9 @@ export default function Panel() {
         open={side !== null}
         onClose={close}
         side={side ?? 'right'}
+        icon={SlidersHorizontal}
         title={d("Filtros")}
+        description={d("Elegí qué querés ver.")}
         footer={
           <>
             <Button variant="off" shape="rect" onClick={close}>{d("Restablecer")}</Button>
