@@ -94,7 +94,7 @@ export default function Tarjeta() {
               ['none', d("Sin fundido (corte limpio)")],
             ].map(([fade, title]) => (
               <Card key={fade} as="a" href="#/componentes/boton" interactive>
-                <CardMedia src="/ejemplos/tarjeta.png" alt={d("Una luz violeta que sube desde abajo, con un arco fino de luz")} fade={fade}>
+                <CardMedia src={`${import.meta.env.BASE_URL}ejemplos/tarjeta.png`} alt={d("Una luz violeta que sube desde abajo, con un arco fino de luz")} fade={fade}>
                   <Badge tone="lit" dot>{d("Nuevo")}</Badge>
                 </CardMedia>
                 <CardHeader title={title} description={`fade="${fade}"`} />
@@ -118,7 +118,7 @@ export default function Tarjeta() {
       >
         <Preview className="py-10">
           <Card className="w-full max-w-sm">
-            <CardMedia src="/ejemplos/tarjeta.png" alt={d("Una luz violeta que sube desde abajo, con un arco fino de luz")} fade="none">
+            <CardMedia src={`${import.meta.env.BASE_URL}ejemplos/tarjeta.png`} alt={d("Una luz violeta que sube desde abajo, con un arco fino de luz")} fade="none">
               <Badge tone="lit" dot>{d("Nuevo")}</Badge>
             </CardMedia>
             <CardHeader
