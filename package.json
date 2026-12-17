@@ -40,7 +40,9 @@
   },
   "files": [
     "dist-lib",
-    "registry"
+    "registry",
+    "public/arclit-mark.svg",
+    "public/arclit-icon.svg"
   ],
   "sideEffects": [
     "**/*.css"

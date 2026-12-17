@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <title>Arclit</title>
+  <defs>
+    <linearGradient id="arc" gradientUnits="userSpaceOnUse" x1="0" y1="47" x2="0" y2="17">
+      <stop offset="0" stop-color="#8B5CF6"/>
+      <stop offset="0.55" stop-color="#6A45D6"/>
+      <stop offset="1" stop-color="#4E31AA" stop-opacity="0.35"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.2"/>
+    </filter>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#0B0B12"/>
+  <rect x="4.5" y="4.5" width="55" height="55" rx="13.5" stroke="#FFFFFF" stroke-opacity="0.12"/>
+  <g transform="translate(0 -2)">
+    <path d="M19.3 20.1A15.4 15.4 0 1 0 44.7 20.1" stroke="#7C3AED" stroke-width="5.5" stroke-linecap="round" opacity="0.5" filter="url(#glow)"/>
+    <path d="M19.3 20.1A15.4 15.4 0 1 0 44.7 20.1" stroke="url(#arc)" stroke-width="5.5" stroke-linecap="round"/>
+  </g>
+</svg>

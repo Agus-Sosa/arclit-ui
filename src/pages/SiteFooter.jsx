@@ -36,9 +36,12 @@ export default function SiteFooter() {
     <Footer
       linkAs={Link}
       brand={
-        <>
-          arc<span className="text-[rgb(var(--glow-light))]">lit</span>
-        </>
+        <span className="inline-flex items-center gap-2">
+          <img src={`${import.meta.env.BASE_URL}arclit-mark.svg`} alt="" aria-hidden="true" className="size-6" />
+          <span>
+            arc<span className="text-[rgb(var(--glow-light))]">lit</span>
+          </span>
+        </span>
       }
       description={f.description}
       columns={columns}

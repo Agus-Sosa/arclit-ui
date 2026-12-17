@@ -152,9 +152,12 @@ export default function DocsLayout() {
         <NavLink
           to="/"
           aria-label={d("Arclit, inicio")}
-          className="hidden h-16 items-center px-7 font-display text-lg font-bold tracking-tight lg:flex"
+          className="hidden h-16 items-center gap-2 px-7 font-display text-lg font-bold tracking-tight lg:flex"
         >
-          arc<span className="text-glow">lit</span>
+          <img src={`${import.meta.env.BASE_URL}arclit-mark.svg`} alt="" aria-hidden="true" className="size-6" />
+          <span>
+            arc<span className="text-glow">lit</span>
+          </span>
         </NavLink>
 
         <div className="flex justify-end pb-2 lg:hidden">
