@@ -35,11 +35,12 @@ export const copy = {
       legal: '© 2026 faro. · Hecho con Arclit', status: 'Todos los sistemas funcionan',
     },
     header: {
-      label: 'Arclit', home: 'Inicio', components: 'Componentes', examples: 'Ejemplos', install: 'Instalación', start: 'Empezar',
+      label: 'Arclit', home: 'Inicio', components: 'Componentes', examples: 'Ejemplos', install: 'Instalación', docs: 'Documentación', start: 'Empezar',
     },
     hero: {
       title: 'La luz marca lo que importa.',
-      text: 'Solo se enciende lo que está activo. Un valor cambia todo el color. Todo funciona con el teclado.',
+      text: 'Componentes de React donde todo está apagado, salvo lo que está activo, elegido o importante.',
+      badge: 'ya en npm',
       cta: 'Ver los componentes',
       shotLabel: 'Un tablero hecho con Arclit',
       shotLink: 'Abrir el ejemplo: un tablero de proyectos',
@@ -82,7 +83,7 @@ export const copy = {
     },
     footer: {
       description: 'Componentes de React donde solo se enciende lo que está activo.',
-      start: 'Empezar', install: 'Instalación', allComponents: 'Todos los componentes',
+      start: 'Empezar', docs: 'Documentación', install: 'Instalación', allComponents: 'Todos los componentes',
       components: 'Componentes', button: 'Botón', table: 'Tabla', charts: 'Gráficos', palette: 'Paleta de comandos',
       examples: 'Ejemplos', landing: 'Landing', board: 'Tablero', settings: 'Ajustes', agenda: 'Agenda',
       legal: '© 2026 Arclit · React 19 y Tailwind 4',
@@ -122,11 +123,12 @@ export const copy = {
       legal: '© 2026 faro. · Built with Arclit', status: 'All systems operational',
     },
     header: {
-      label: 'Arclit', home: 'Home', components: 'Components', examples: 'Examples', install: 'Installation', start: 'Get started',
+      label: 'Arclit', home: 'Home', components: 'Components', examples: 'Examples', install: 'Installation', docs: 'Documentation', start: 'Get started',
     },
     hero: {
       title: 'Light shows what matters.',
-      text: 'Only what is active lights up. One value changes every color. Everything works with the keyboard.',
+      text: 'React components where everything is off, except what is active, chosen or important.',
+      badge: 'now on npm',
       cta: 'See the components',
       shotLabel: 'A dashboard built with Arclit',
       shotLink: 'Open the example: a project dashboard',
@@ -169,7 +171,7 @@ export const copy = {
     },
     footer: {
       description: 'React components where only what is active lights up.',
-      start: 'Get started', install: 'Installation', allComponents: 'All components',
+      start: 'Get started', docs: 'Documentation', install: 'Installation', allComponents: 'All components',
       components: 'Components', button: 'Button', table: 'Table', charts: 'Charts', palette: 'Command palette',
       examples: 'Examples', landing: 'Landing', board: 'Dashboard', settings: 'Settings', agenda: 'Schedule',
       legal: '© 2026 Arclit · React 19 and Tailwind 4',
