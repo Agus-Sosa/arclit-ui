@@ -1,4 +1,4 @@
-<p align="center"><img src="public/arclit-mark.svg" alt="Arclit" width="96" /></p>
+<p align="center"><img src="https://agus-sosa.github.io/arclit-ui/arclit-mark.svg" alt="Arclit" width="96" /></p>
 
 # Arclit
 
