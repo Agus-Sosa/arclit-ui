@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import Ring from './Ring.jsx'
 import { useSiteLanguage } from './SiteLanguage.jsx'
 
 /* Cuatro luces de ejemplo. Cada una es el par de variables que define el color de todo el sistema. */
@@ -60,7 +61,10 @@ export default function LightColor() {
         </fieldset>
       </div>
 
-      <pre className="m-0 overflow-x-auto rounded-2xl border border-white/10 bg-black/40 p-5 font-mono text-[13px] leading-7 text-fg">
+      {/* El aro cambia de color con la luz elegida: muestra lo mismo que dice la sección. */}
+      <div className="relative isolate grid min-h-[min(100%,34rem)] place-items-center py-6">
+        <Ring themed className="absolute top-1/2 left-1/2 -z-10 w-[min(100%,34rem)] -translate-x-1/2 -translate-y-1/2" />
+      <pre className="m-0 w-[84%] max-w-[26rem] overflow-x-auto rounded-2xl border border-white/10 bg-[#07090c]/90 p-5 font-mono text-[13px] leading-7 text-fg backdrop-blur-sm">
         <code>
           <span className="text-muted">{t.step1}</span>
           {'\n'}
@@ -72,6 +76,7 @@ export default function LightColor() {
           --glow-light: <span className="text-glow">{current.light}</span>;
         </code>
       </pre>
+      </div>
     </section>
   )
 }

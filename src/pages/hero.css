@@ -1,98 +1,35 @@
-/* El hero: un horizonte de luz. Un arco enorme sube desde abajo detrás del titular; al cargar se enciende desde el
-   centro hacia los costados y después sigue al puntero. Nada de esto muestra componentes: es solo la idea. */
-@property --hero-spread {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-@property --hero-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
+/* El hero: el logo en grande. El aro (Ring) rodea el titular. Nada de esto muestra componentes: es solo la idea. */
 
 .hero {
   position: relative;
   isolation: isolate;
-  --hero-bright: color-mix(in srgb, rgb(var(--glow)) 45%, white);
+  /* Llena la pantalla debajo de la barra de arriba (unos 4.6rem), para que el aro entre entero. */
+  min-height: calc(100svh - 4.625rem);
 }
 
-.hero-horizon {
+.hero-ring {
   position: absolute;
-  inset: 0 -1.5rem;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-  /* Los costados se desvanecen: el arco no termina con un corte. */
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
-}
-
-/* El degradé oscuro: casi negro arriba, y se abre hacia el arco para que la luz tenga contra qué resaltar. */
-.hero-shade {
-  position: absolute;
-  inset: -6rem 0 0;
-  background:
-    radial-gradient(70% 55% at 50% 100%, transparent 40%, rgb(2 3 6 / 0.5)),
-    linear-gradient(to bottom, rgb(2 3 6) 0%, rgb(2 3 6 / 0.75) 38%, transparent 82%);
-}
-
-.hero-orb {
-  position: absolute;
-  top: 74%;
+  top: 50%;
   left: 50%;
-  width: max(1500px, 150vw);
-  aspect-ratio: 1;
-  translate: -50% 0;
-  border-radius: 50%;
-  /* Adentro la luz baja desde la cresta; afuera sube como una niebla. */
-  background: radial-gradient(closest-side at 50% 0%, rgb(var(--glow) / 0.28), transparent 62%);
-  box-shadow: 0 -60px 140px -40px rgb(var(--glow) / 0.5);
-  transition: --hero-angle 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+  /* Entra entero en la pantalla, con aire arriba y abajo. */
+  width: min(94vw, 84svh, 58rem);
+  translate: -50% -50%;
 }
 
-/* La cresta: una línea fina, y detrás una copia gruesa y desenfocada que hace de resplandor. */
-.hero-orb::before,
-.hero-orb::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: conic-gradient(
-    from calc(var(--hero-angle) - var(--hero-spread) * 2),
-    transparent 0deg,
-    rgb(var(--glow) / 0.55) calc(var(--hero-spread) * 1),
-    var(--hero-bright) calc(var(--hero-spread) * 2),
-    rgb(var(--glow) / 0.55) calc(var(--hero-spread) * 3),
-    transparent calc(var(--hero-spread) * 4),
-    transparent 360deg
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) content-box exclude,
-    linear-gradient(#000 0 0);
-  transition: --hero-spread 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
-}
-.hero-orb::before {
-  padding: 2px;
-}
-.hero-orb::after {
-  padding: 10px;
-  filter: blur(14px);
-  opacity: 0.8;
-}
-.hero[data-lit="true"] .hero-orb::before,
-.hero[data-lit="true"] .hero-orb::after {
-  --hero-spread: 22deg;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-orb,
-  .hero-orb::before,
-  .hero-orb::after {
-    transition: none;
+/* En el celular el anillo es más grande que la pantalla, para que rodee todo el contenido: los costados se salen
+   de la pantalla y abajo queda la parte que más brilla, debajo del enlace. */
+@media (max-width: 40rem) {
+  .hero {
+    overflow-x: clip;
+  }
+  /* Anclado al pie del hero, no al centro: la línea de abajo (en el 58/64 del cuadro) queda 1.5rem sobre el pie,
+     o sea debajo del enlace, aunque el contenido sea más alto que la pantalla. */
+  .hero-ring {
+    --ring-w: max(180vw, 34rem);
+    top: auto;
+    bottom: calc(1.5rem - var(--ring-w) * 6 / 64);
+    width: var(--ring-w);
+    translate: -50% 0;
   }
 }

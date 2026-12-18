@@ -48,6 +48,11 @@ export const copy = {
       shotAlt: 'Un tablero de proyectos hecho con Arclit: barra lateral, cifras, gráfico de avance, proyectos por estado, tabla y actividad.',
       shotOpen: 'Abrir el ejemplo',
     },
+    closing: {
+      title: 'Prendé la luz en tu proyecto.',
+      text: 'Instalá Arclit y empezá con un solo componente.',
+      cta: 'Empezar',
+    },
     light: {
       title: 'Un valor cambia toda la luz.',
       text: 'El color sale de una variable. Cambiala en un lugar y todos los botones, campos y bordes se tiñen distinto. Probalo acá: está cambiando esta misma página.',
@@ -136,6 +141,11 @@ export const copy = {
       shotLink: 'Open the example: a project dashboard',
       shotAlt: 'A project dashboard built with Arclit: sidebar, key numbers, progress chart, projects by status, a table and activity.',
       shotOpen: 'Open the example',
+    },
+    closing: {
+      title: 'Light up your project.',
+      text: 'Install Arclit and start with a single component.',
+      cta: 'Get started',
     },
     light: {
       title: 'One value changes all the light.',

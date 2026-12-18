@@ -1,44 +1,21 @@
-import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Badge, InstallCommand } from '../ui.jsx'
 import tablero from '../assets/hero-tablero.webp'
 import tableroEn from '../assets/hero-tablero-en.webp'
 import pkg from '../../package.json'
+import Ring from './Ring.jsx'
 import { useSiteLanguage } from './SiteLanguage.jsx'
 import './hero.css'
 
 export default function Hero() {
   const { c } = useSiteLanguage()
   const h = c.hero
-  const [lit, setLit] = useState(false)
-
-  // El arco se enciende un cuadro después de montar, para que la transición se vea.
-  useEffect(() => {
-    const id = requestAnimationFrame(() => setLit(true))
-    return () => cancelAnimationFrame(id)
-  }, [])
-
-  // La luz sigue al puntero a lo largo del arco (como mucho, 28° hacia cada lado).
-  const follow = (e) => {
-    if (e.pointerType !== 'mouse') return
-    const r = e.currentTarget.getBoundingClientRect()
-    const x = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2)))
-    e.currentTarget.style.setProperty('--hero-angle', `${(x * 28).toFixed(1)}deg`)
-  }
-  const rest = (e) => e.currentTarget.style.setProperty('--hero-angle', '0deg')
 
   return (
-    <section
-      data-lit={lit}
-      onPointerMove={follow}
-      onPointerLeave={rest}
-      className="hero mx-auto w-full max-w-6xl px-2 py-24 text-center lg:py-36"
-    >
-      <div className="hero-horizon" aria-hidden="true">
-        <div className="hero-shade" />
-        <div className="hero-orb" />
-      </div>
+    <section className="hero mx-auto flex w-full max-w-6xl flex-col items-center justify-center px-2 py-16 text-center">
+      {/* El logo en grande, rodeando el titular. */}
+      <Ring className="hero-ring" />
 
       <Badge tone="lit" dot pulse size="md">
         v{pkg.version} · {h.badge}

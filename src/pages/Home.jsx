@@ -1,4 +1,5 @@
 import Catalog from './Catalog.jsx'
+import Closing from './Closing.jsx'
 import Examples from './Examples.jsx'
 import Hero, { HeroShot } from './Hero.jsx'
 import LightColor from './LightColor.jsx'
@@ -12,6 +13,7 @@ export default function Home() {
       <LightColor />
       <Examples />
       <Catalog />
+      <Closing />
 
       <SiteFooter />
     </>
