@@ -52,7 +52,7 @@ export default function PieDePagina() {
           <Footer
             className="w-full"
             linkAs={Link}
-            columns={[{ title: d("Empezar"), links: [{ label: d("Instalación"), to: '/componentes/instalacion' }, { label: d("Todos los componentes"), to: '/componentes' }] }]}
+            columns={[{ title: d("Empezar"), links: [{ label: d("Instalación"), to: '/documentacion/instalacion' }, { label: d("Todos los componentes"), to: '/componentes' }] }]}
           />
         </Preview>
       </Section>

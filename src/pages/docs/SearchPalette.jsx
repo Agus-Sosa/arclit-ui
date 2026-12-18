@@ -30,7 +30,7 @@ function flatten(groups) {
  * Buscador de la documentación: la <CommandPalette> de la librería con los componentes del menú adentro.
  * Se abre con Ctrl K (o Cmd K) o con "/", y desde el botón de la barra. Guarda los últimos que elegiste.
  */
-export default function SearchPalette({ groups, open, onClose }) {
+export default function SearchPalette({ groups, heading, open, onClose }) {
   const navigate = useNavigate()
   const [recent, setRecent] = useState([])
 
@@ -55,7 +55,7 @@ export default function SearchPalette({ groups, open, onClose }) {
   // Sin texto: lo último que elegiste y después todo. Con texto: una sola lista de resultados.
   const idle = useMemo(() => {
     const recents = recent.map((to) => all.find((i) => i.id === to)).filter(Boolean)
-    return [...(recents.length ? [{ heading: d("Búsquedas recientes"), icon: History, items: recents }] : []), { heading: d("Todos los componentes"), items: all }]
+    return [...(recents.length ? [{ heading: d("Búsquedas recientes"), icon: History, items: recents }] : []), { heading: heading ?? d("Todos los componentes"), items: all }]
   }, [all, recent])
 
   return (
@@ -63,7 +63,7 @@ export default function SearchPalette({ groups, open, onClose }) {
       open={open}
       onClose={onClose}
       label={d("Buscar en la documentación")}
-      groups={[{ heading: d("Componentes"), items: all }]}
+      groups={[{ heading: heading ?? d("Componentes"), items: all }]}
       idleGroups={idle}
       resultsHeading={(n) => `${n} ${n === 1 ? d('resultado') : d('resultados')}`}
       emptyText={(q) => d('No hay componentes que coincidan con «{q}».').replace('{q}', q)}

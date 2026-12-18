@@ -59,7 +59,7 @@ export const sections = [
     base: '/documentacion',
     overview: '/documentacion',
     items: [
-      { to: '/componentes/instalacion', label: 'Instalación', desc: 'El comando y el color de la luz', icon: Download },
+      { to: '/documentacion/instalacion', label: 'Instalación', desc: 'El comando y el color de la luz', icon: Download },
       { to: '/documentacion/luz', label: 'Personalizar la luz', desc: 'Dos variables cambian todo', icon: Palette },
       { to: '/documentacion/novedades', label: 'Novedades', desc: 'Qué trae cada versión', icon: Sparkles },
     ],
@@ -79,7 +79,6 @@ export const sections = [
       { key: 'navegacion', label: 'Navegación' },
     ],
     items: [
-      { to: '/componentes/instalacion', label: 'Instalación', desc: 'El comando y el color de la luz', icon: Download },
       { to: '/componentes/boton', label: 'Botón', group: 'entrada', desc: 'Circular, píldora y cuadrado', icon: MousePointerClick },
       { to: '/componentes/campo', label: 'Campo', group: 'entrada', desc: 'Foco encendido', icon: TextCursorInput },
       { to: '/componentes/area-de-texto', label: 'Área de texto', group: 'entrada', desc: 'Varias líneas', icon: Text },

@@ -1,22 +1,26 @@
 import { useEffect, useState } from 'react'
-import { AlignLeft, Search } from 'lucide-react'
-import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import { AlignLeft, ArrowLeft, ArrowRight, Search } from 'lucide-react'
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import SearchPalette from './SearchPalette.jsx'
 import LanguageSwitch from '../LanguageSwitch.jsx'
 import { useSiteLanguage } from '../SiteLanguage.jsx'
 import { d } from './i18n.js'
 
 // Un ítem con `subtitle` es un rótulo de subcategoría (no un enlace); los ítems con `indent` quedan debajo de él.
-export const groups = [
+// La documentación (guías) y los componentes son dos secciones aparte, cada una con su propio menú lateral.
+const docGroups = [
   {
     title: 'Documentación',
     items: [
       { to: '/documentacion', end: true, label: 'Introducción' },
-      { to: '/componentes/instalacion', label: 'Instalación' },
+      { to: '/documentacion/instalacion', label: 'Instalación' },
       { to: '/documentacion/luz', label: 'Personalizar la luz' },
       { to: '/documentacion/novedades', label: 'Novedades' },
     ],
   },
+]
+
+export const groups = [
   {
     title: 'Componentes',
     items: [
@@ -76,6 +80,48 @@ export const groups = [
   },
 ]
 
+/** Atajos al final de cada página: la anterior y la siguiente del menú, en el mismo orden en que aparecen a la izquierda. */
+function PageNav({ groups: navGroups }) {
+  const { pathname } = useLocation()
+  const pages = navGroups.flatMap((g) => g.items).filter((item) => item.to)
+  const at = pages.findIndex((item) => item.to === pathname)
+  if (at === -1) return null
+  const prev = pages[at - 1]
+  const next = pages[at + 1]
+  if (!prev && !next) return null
+
+  const card =
+    'arc-ring group relative flex flex-col gap-1 rounded-2xl border border-white/10 bg-black px-5 py-4 no-underline transition-colors hover:border-white/25 has-[a:focus-visible]:border-glow'
+  return (
+    <nav aria-label={d("Anterior y siguiente")} className="mt-16 grid gap-4 border-t border-line pt-8 sm:grid-cols-2">
+      {prev ? (
+        <article className={card}>
+          <span className="flex items-center gap-1.5 text-xs text-muted">
+            <ArrowLeft size={14} aria-hidden="true" />
+            {d("Anterior")}
+          </span>
+          <Link to={prev.to} className="font-display text-base font-bold tracking-tight text-fg no-underline outline-none after:absolute after:inset-0 after:content-['']">
+            {d(prev.label)}
+          </Link>
+        </article>
+      ) : (
+        <span className="hidden sm:block" />
+      )}
+      {next && (
+        <article className={`${card} sm:items-end sm:text-right`}>
+          <span className="flex items-center gap-1.5 text-xs text-muted">
+            {d("Siguiente")}
+            <ArrowRight size={14} aria-hidden="true" />
+          </span>
+          <Link to={next.to} className="font-display text-base font-bold tracking-tight text-fg no-underline outline-none after:absolute after:inset-0 after:content-['']">
+            {d(next.label)}
+          </Link>
+        </article>
+      )}
+    </nav>
+  )
+}
+
 /** Índice "En esta página": lista las secciones de la pantalla y marca la que estás leyendo. */
 function PageIndex() {
   const { pathname } = useLocation()
@@ -134,6 +180,9 @@ function PageIndex() {
 export default function DocsLayout() {
   const [searching, setSearching] = useState(false)
   const { locale } = useSiteLanguage()
+  const { pathname } = useLocation()
+  const inGuides = pathname.startsWith('/documentacion')
+  const navGroups = inGuides ? docGroups : groups
 
   // Ctrl K (o Cmd K) y "/" abren el buscador.
   useEffect(() => {
@@ -186,7 +235,7 @@ export default function DocsLayout() {
           aria-label={d("Documentación")}
           className="flex gap-2 overflow-x-auto pb-2 lg:block lg:overflow-visible lg:px-4 lg:pt-3 lg:pb-8"
         >
-          {groups.map((g, i) => (
+          {navGroups.map((g, i) => (
             <div
               key={g.title}
               className={`contents lg:block ${i > 0 ? 'lg:mt-6 lg:border-t lg:border-dashed lg:border-line lg:pt-6' : ''}`}
@@ -220,7 +269,7 @@ export default function DocsLayout() {
         </nav>
       </aside>
 
-      <SearchPalette groups={groups} open={searching} onClose={() => setSearching(false)} />
+      <SearchPalette groups={navGroups} heading={inGuides ? d("Documentación") : d("Componentes")} open={searching} onClose={() => setSearching(false)} />
       <PageIndex />
 
       {/* En escritorio el idioma va arriba a la derecha, fuera del menú; en el celular queda sobre la lista (arriba). */}
@@ -232,6 +281,7 @@ export default function DocsLayout() {
       <main className="px-6 pt-6 pb-20 lg:px-10 lg:pt-24 xl:pr-72">
         <div className="mx-auto max-w-5xl">
           <Outlet key={locale} />
+          <PageNav groups={navGroups} />
         </div>
       </main>
     </div>

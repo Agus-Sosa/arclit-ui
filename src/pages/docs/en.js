@@ -1394,4 +1394,6 @@ export default {
   "Guías, la luz y novedades": "Guides, the light and what's new",
   "Dos variables cambian todo": "Two variables change everything",
   "Qué trae cada versión": "What each version brings",
+  "Anterior": "Previous",
+  "Anterior y siguiente": "Previous and next",
 }

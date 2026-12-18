@@ -10,7 +10,7 @@ export default function SiteFooter() {
       title: f.start,
       links: [
         { label: f.docs, to: '/documentacion' },
-        { label: f.install, to: '/componentes/instalacion' },
+        { label: f.install, to: '/documentacion/instalacion' },
         { label: f.allComponents, to: '/componentes' },
       ],
     },

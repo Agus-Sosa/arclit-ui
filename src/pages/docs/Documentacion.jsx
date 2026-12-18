@@ -27,7 +27,7 @@ export default function Documentacion() {
 
       <Section title={d("Guías")} layout="stack">
         <div className="grid gap-5 sm:grid-cols-2">
-          <Guide to="/componentes/instalacion" icon={Download} title={d("Instalación")} text={d("El comando, los estilos y tres formas de personalizar.")} />
+          <Guide to="/documentacion/instalacion" icon={Download} title={d("Instalación")} text={d("El comando, los estilos y tres formas de personalizar.")} />
           <Guide to="/documentacion/luz" icon={Palette} title={d("Personalizar la luz")} text={d("Dos variables de CSS cambian el color de todo el sistema.")} />
           <Guide to="/documentacion/novedades" icon={Sparkles} title={d("Novedades")} text={d("Qué trae cada versión del paquete.")} />
           <Guide to="/componentes" icon={LayoutGrid} title={d("Componentes")} text={d("Cada pieza, con todas sus formas y estados.")} />

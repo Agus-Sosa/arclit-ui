@@ -110,7 +110,7 @@ function AppBody() {
         {/* La documentación usa toda la pantalla (menú lateral pegado a la izquierda). */}
         <Route path="/componentes" element={<DocsLayout />}>
           <Route index element={<Resumen />} />
-          <Route path="instalacion" element={<Instalacion />} />
+          <Route path="instalacion" element={<Navigate to="/documentacion/instalacion" replace />} />
           <Route path="boton" element={<Boton />} />
           <Route path="campo" element={<Campo />} />
           <Route path="acordeon" element={<Acordeon />} />
@@ -165,6 +165,7 @@ function AppBody() {
         </Route>
         <Route path="/documentacion" element={<DocsLayout />}>
           <Route index element={<Documentacion />} />
+          <Route path="instalacion" element={<Instalacion />} />
           <Route path="luz" element={<Luz />} />
           <Route path="novedades" element={<Novedades />} />
         </Route>
