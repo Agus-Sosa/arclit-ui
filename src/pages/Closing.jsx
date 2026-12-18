@@ -12,11 +12,11 @@ export default function Closing() {
       aria-labelledby="cierre-titulo"
       className="relative isolate mx-auto flex min-h-[32rem] max-w-3xl flex-col items-center justify-center overflow-x-clip py-20 text-center"
     >
-      <Ring themed className="absolute top-1/2 left-1/2 -z-10 w-[min(150vw,34rem)] -translate-x-1/2 -translate-y-1/2" />
+      <Ring themed className="absolute top-1/2 left-1/2 -z-10 w-[min(94vw,34rem)] -translate-x-1/2 -translate-y-1/2" />
       <h2 id="cierre-titulo" className="m-0 max-w-md text-3xl text-balance font-semibold tracking-tight text-white sm:text-4xl">
         {t.title}
       </h2>
-      <p className="mt-4 max-w-sm text-[17px] leading-relaxed text-muted">{t.text}</p>
+      <p className="mt-4 max-w-[16.5rem] text-[17px] sm:max-w-sm leading-relaxed text-muted">{t.text}</p>
       <Button as={Link} to="/documentacion/instalacion" shape="rect" className="mt-8">
         {t.cta}
         <ArrowRight size={16} />

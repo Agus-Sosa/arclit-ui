@@ -30,6 +30,7 @@ export const groups = [
     title: 'Componentes',
     items: [
       { to: '/componentes', end: true, label: 'Resumen' },
+      { to: '/componentes/todos', label: 'Todos los componentes' },
       { subtitle: 'Entrada' },
       { to: '/componentes/boton', label: 'Botón', indent: true },
       { to: '/componentes/campo', label: 'Campo', indent: true },
@@ -195,6 +196,8 @@ export default function DocsLayout() {
   const phone = usePhone()
   const [sheet, setSheet] = useState(null) // en el celular: 'docs' o 'components' cuando la hoja de páginas está abierta
   const inGuides = pathname.startsWith('/documentacion')
+  // La portada de componentes es una galería: va a todo el ancho, sin menú lateral ni índice.
+  const gallery = pathname === '/componentes'
   const navGroups = inGuides ? docGroups : groups
 
   // Ctrl K (o Cmd K) y "/" abren el buscador.
@@ -212,8 +215,8 @@ export default function DocsLayout() {
   }, [])
 
   return (
-    <div className="md:pl-60 lg:pl-64 xl:pl-80">
-      <aside className="docs-aside px-6 pt-6 pb-2 md:fixed md:inset-y-0 md:left-0 md:z-40 md:w-60 md:overflow-y-auto md:p-0 lg:w-64 xl:w-80">
+    <div className={gallery ? '' : 'md:pl-60 lg:pl-64 xl:pl-80'}>
+      <aside hidden={gallery} className="docs-aside px-6 pt-6 pb-2 md:fixed md:inset-y-0 md:left-0 md:z-40 md:w-60 md:overflow-y-auto md:p-0 lg:w-64 xl:w-80">
         <NavLink
           to="/"
           aria-label={d("Arclit, inicio")}
@@ -267,11 +270,11 @@ export default function DocsLayout() {
                   key={item.to}
                   to={item.to}
                   end={item.end}
-                  className={`arc-current inline-flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2 text-[15px] whitespace-nowrap text-muted transition-colors hover:bg-white/5 hover:text-fg aria-[current=page]:bg-white/10 aria-[current=page]:text-white md:flex ${item.indent ? 'md:ml-3' : ''}`}
+                  className={`arc-current inline-flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2 text-[15px] whitespace-nowrap text-muted transition-colors hover:bg-white/5 hover:text-fg aria-[current=page]:bg-white/10 aria-[current=page]:text-white md:flex ${item.indent ? 'md:ml-3 md:rounded-l-none md:border-l md:border-white/10 md:pl-4 md:aria-[current=page]:border-glow' : ''}`}
                 >
                   {({ isActive }) => (
                     <>
-                      <span className={`size-1.5 shrink-0 rounded-full ${isActive ? 'bg-glow' : 'bg-white/15'}`} />
+                      {!item.indent && <span className={`size-1.5 shrink-0 rounded-full ${isActive ? 'bg-glow' : 'bg-white/15'}`} />}
                       {d(item.label)}
                     </>
                   )}
@@ -283,7 +286,7 @@ export default function DocsLayout() {
       </aside>
 
       <SearchPalette groups={navGroups} heading={inGuides ? d("Documentación") : d("Componentes")} open={searching} onClose={() => setSearching(false)} />
-      <PageIndex />
+      {!gallery && <PageIndex />}
 
       {/* En un celular la navegación va abajo: una barra con íconos, y la búsqueda como botón principal. */}
       {phone && (
@@ -341,15 +344,15 @@ export default function DocsLayout() {
       )}
 
       {/* En escritorio el idioma va arriba a la derecha, fuera del menú; en el celular queda sobre la lista (arriba). */}
-      <div className="fixed top-4 right-6 z-40 hidden md:block">
+      <div className={`fixed top-4 right-6 z-40 ${gallery ? '' : 'hidden md:block'}`}>
         <LanguageSwitch />
       </div>
 
       {/* El contenido va centrado en el espacio entre el menú y el índice (arriba queda lugar para la isla, que flota encima). */}
-      <main className="px-6 pt-6 pb-28 md:px-8 md:pt-24 md:pb-20 lg:px-10 xl:pr-72">
-        <div className="mx-auto max-w-5xl">
-          <Outlet key={locale} />
-          <PageNav groups={navGroups} />
+      <main className={gallery ? 'px-6 pt-20 pb-28 md:px-10 md:pt-28 md:pb-20' : 'px-6 pt-6 pb-28 md:px-8 md:pt-24 md:pb-20 lg:px-10 xl:pr-72'}>
+        <div className={`mx-auto ${gallery ? 'max-w-6xl' : 'max-w-5xl'}`}>
+          <Outlet key={locale} context={{ openSearch: () => setSearching(true) }} />
+          {!gallery && <PageNav groups={navGroups} />}
         </div>
       </main>
     </div>

@@ -17,19 +17,14 @@
   translate: -50% -50%;
 }
 
-/* En el celular el anillo es más grande que la pantalla, para que rodee todo el contenido: los costados se salen
-   de la pantalla y abajo queda la parte que más brilla, debajo del enlace. */
+/* En el celular el aro usa la misma regla que arriba (centrado detrás del contenido, con un ancho que entra en la
+   pantalla: 94vw), pero subido un poco: la tarjeta del comando de instalación es opaca y, si no, taparía su arco de
+   abajo. Así el aro se ve completo, con el texto por delante. */
 @media (max-width: 40rem) {
   .hero {
     overflow-x: clip;
   }
-  /* Anclado al pie del hero, no al centro: la línea de abajo (en el 58/64 del cuadro) queda 1.5rem sobre el pie,
-     o sea debajo del enlace, aunque el contenido sea más alto que la pantalla. */
   .hero-ring {
-    --ring-w: max(180vw, 34rem);
-    top: auto;
-    bottom: calc(1.5rem - var(--ring-w) * 6 / 64);
-    width: var(--ring-w);
-    translate: -50% 0;
+    translate: -50% -75%; /* subido un cuarto de su alto: escala con el tamaño del aro */
   }
 }
