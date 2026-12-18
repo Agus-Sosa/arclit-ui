@@ -33,7 +33,7 @@ export default function SiteHeader() {
       actions={
         <>
           <LanguageSwitch />
-          <Button as={Link} to="/componentes" shape="rect" size="sm">
+          <Button as={Link} to="/componentes" shape="rect" size="sm" data-wide-only>
             {h.start}
             <ArrowRight size={15} />
           </Button>

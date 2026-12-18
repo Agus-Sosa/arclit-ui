@@ -1,7 +1,7 @@
 /* Barra inferior: la navegación de un celular. Se carga desde src/arclit.css. Usa las variables de la luz del
    sistema (--glow, --btn-base, --arc…), así que cambia de color con ellas.
 
-   El destino actual se enciende por dentro (luz que sube desde abajo, como en el resto del sistema) y el botón
+   La luz del destino actual sube desde abajo, como en el resto del sistema, y se desliza al elegir otro; el botón
    principal, si lo hay, es un círculo con luz que sobresale por arriba de la barra. */
 @layer components {
   .bottombar {
@@ -51,23 +51,58 @@
       background-color 0.3s ease;
   }
   .bottombar-label {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     font-size: 11px;
     font-weight: 500;
     line-height: 1;
+  }
+  /* En pantallas muy angostas las etiquetas más largas bajan un punto, y si aun así no entran, se cortan con "…". */
+  @media (max-width: 22rem) {
+    .bottombar {
+      right: 0.5rem;
+      left: 0.5rem;
+      padding-inline: 0.25rem;
+    }
+    .bottombar-label {
+      font-size: 10px;
+      letter-spacing: -0.01em;
+    }
   }
   .bottombar-item:hover {
     color: #fff;
   }
 
-  /* El destino actual: luz desde abajo, el ícono claro y una rayita de luz bajo el nombre. */
+  /* El destino actual: el ícono claro y el nombre en blanco. La luz de abajo es .bottombar-light. */
   .bottombar-item[data-current="true"] {
     color: rgb(var(--glow-light));
-    background: radial-gradient(90% 110% at 50% 125%, rgb(var(--glow) / 0.6), rgb(var(--glow) / 0) 72%);
   }
   .bottombar-item[data-current="true"] .bottombar-label {
     color: #fff;
   }
-  .bottombar-item[data-current="true"]::after {
+
+  /* La luz: una sola pieza que sube desde abajo, con una rayita en el borde, y que viaja hasta el destino
+     actual. BottomBar.jsx mide ese destino y le pasa su posición (--x) y su ancho (--w); acá solo se anima. */
+  .bottombar-light {
+    position: absolute;
+    z-index: 0;
+    top: 0.35rem;
+    bottom: 0.35rem;
+    left: 0;
+    width: var(--w, 0);
+    transform: translateX(var(--x, 0));
+    border-radius: 1.1rem;
+    background: radial-gradient(90% 110% at 50% 125%, rgb(var(--glow) / 0.6), rgb(var(--glow) / 0) 72%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  .bottombar-light[data-visible="true"] {
+    opacity: 1;
+  }
+  .bottombar-light::after {
     content: "";
     position: absolute;
     bottom: 0;
@@ -77,6 +112,14 @@
     border-radius: 2px;
     background: linear-gradient(90deg, transparent, rgb(190 228 255), transparent);
     box-shadow: 0 0 12px 2px rgb(var(--glow) / 0.65);
+  }
+  /* Solo viaja justo después de elegir otro destino (BottomBar.jsx pone data-moving unos instantes). La curva se
+     pasa un poco de largo antes de asentarse, lo que da la elasticidad. */
+  .bottombar[data-moving="true"] .bottombar-light {
+    transition:
+      transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1),
+      width 0.6s cubic-bezier(0.34, 1.4, 0.64, 1),
+      opacity 0.3s ease;
   }
 
   .bottombar-item:focus-visible {
@@ -117,7 +160,8 @@
 
   @media (prefers-reduced-motion: reduce) {
     .bottombar-item,
-    .bottombar-item[data-featured="true"] {
+    .bottombar-item[data-featured="true"],
+    .bottombar[data-moving="true"] .bottombar-light {
       transition: none;
     }
     .bottombar-item[data-featured="true"]:hover {

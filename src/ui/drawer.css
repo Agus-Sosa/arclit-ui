@@ -45,6 +45,16 @@
     right: auto;
     left: 0.75rem;
   }
+  /* Hoja desde abajo: ocupa el ancho de la pantalla menos el aire de los costados, y hasta tres cuartos del alto. */
+  .drawer[data-side="bottom"] {
+    top: auto;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    left: 0.75rem;
+    width: auto;
+    max-width: none;
+    max-height: 75dvh;
+  }
 
   /* El fondo: se desenfoca y se oscurece con un fundido, igual que en el modal. */
   .drawer::backdrop {
@@ -130,6 +140,16 @@
   .drawer[data-side="left"] .drawer-panel::after {
     right: 0;
   }
+  /* El filo de la hoja es horizontal, en el borde de arriba. */
+  .drawer[data-side="bottom"] .drawer-panel::after {
+    top: 0;
+    bottom: auto;
+    left: 8%;
+    right: 8%;
+    width: auto;
+    height: 2px;
+    background: linear-gradient(to right, transparent, rgb(var(--glow-light)) 50%, transparent);
+  }
   .drawer[data-shown="true"] .drawer-panel::after {
     opacity: 0.85;
   }
@@ -144,8 +164,33 @@
   .drawer[data-side="left"] .drawer-panel {
     transform: translateX(calc(-100% - 1.5rem));
   }
+  .drawer[data-side="bottom"] .drawer-panel {
+    height: auto;
+    max-height: 75dvh;
+    transform: translateY(calc(100% + 1.5rem));
+  }
   .drawer[data-shown="true"] .drawer-panel {
     transform: none;
+  }
+  /* La hoja de abajo: una manija arriba (dice que es una hoja) y un encabezado más bajo. */
+  .drawer[data-side="bottom"] .drawer-header {
+    position: relative;
+    align-items: center;
+    padding: 1.4rem 1.25rem 0.8rem;
+  }
+  .drawer[data-side="bottom"] .drawer-header::before {
+    content: "";
+    position: absolute;
+    top: 0.5rem;
+    left: 50%;
+    width: 2.25rem;
+    height: 4px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.18);
+    transform: translateX(-50%);
+  }
+  .drawer[data-side="bottom"] .drawer-title {
+    font-size: 1.1rem;
   }
 
   .drawer .select-list {

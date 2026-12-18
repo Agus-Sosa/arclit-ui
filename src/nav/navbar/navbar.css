@@ -521,6 +521,9 @@
     .navbar:not([data-layout="wide"]) .navbar-links {
       display: none;
     }
+    .navbar:not([data-layout="wide"]) [data-wide-only] {
+      display: none !important; /* gana a las clases de utilidad (inline-flex…) del elemento */
+    }
     .navbar:not([data-layout="wide"]) .navbar-menu-button {
       display: inline-flex;
     }
@@ -543,6 +546,9 @@
   }
   .navbar[data-layout="compact"] .navbar-links {
     display: none;
+  }
+  .navbar[data-layout="compact"] [data-wide-only] {
+    display: none !important;
   }
   .navbar[data-layout="compact"] .navbar-menu-button {
     display: inline-flex;

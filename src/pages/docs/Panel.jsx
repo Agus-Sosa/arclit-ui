@@ -34,7 +34,7 @@ const behaviors = localized(() => ([
   [d("Cerrar"), d("Con la cruz, con Escape o con un clic en el fondo. Todo llama a `onClose`: quien lo usa decide qué hacer.")],
   [d("Foco"), d("Al abrir, el foco queda atrapado adentro y el resto de la página no responde; al cerrar, vuelve al botón que lo abrió. Lo hace el <dialog> nativo del navegador.")],
   [d("Largo"), d("El título y los botones de abajo quedan fijos; si el contenido es largo, se desplaza solo el cuerpo.")],
-  [d("Lado y tamaño"), d("side=\"right\" (por defecto) o \"left\"; size=\"md\" (por defecto), \"lg\" o \"nav\" (angosto, del ancho de una barra lateral). En pantallas angostas ocupa todo el ancho menos el aire de los costados.")],
+  [d("Lado y tamaño"), d("side=\"right\" (por defecto), \"left\" o \"bottom\" (una hoja que sube desde abajo, pensada para celulares); size=\"md\" (por defecto), \"lg\" o \"nav\" (angosto, del ancho de una barra lateral). En pantallas angostas ocupa todo el ancho menos el aire de los costados.")],
   [d("Sin marco"), d("Con bare no dibuja cabecera, cuerpo ni pie: lo que le pasás ocupa todo el panel. Sirve para un menú: una Barra lateral con `embedded` y `onClose`. El título no se ve, pero sigue siendo el nombre accesible del panel.")],
   [d("Cuándo usarlo"), d("Para detalles, filtros o un formulario corto que no justifican una pantalla nueva. Para una pregunta rápida de sí o no, es mejor el Modal.")],
 ]))

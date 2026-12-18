@@ -19,7 +19,7 @@ const EXIT_MS = 360
  * - description: una línea debajo del título (opcional)
  * - icon:        un ícono (componente de lucide) que va en un círculo con luz, a la izquierda del título (opcional)
  * - footer:     los botones de abajo, siempre a la vista (opcional)
- * - side:        'right' (por defecto) | 'left'
+ * - side:        'right' (por defecto) | 'left' | 'bottom' (una hoja que sube desde abajo, para celulares)
  * - size:        'md' (por defecto) | 'lg' | 'nav' (angosto, del ancho de una barra lateral)
  * - bare:        sin cabecera, cuerpo ni pie: lo que se pasa como contenido ocupa todo el panel. Sirve para meter
  *                un menú (una <Sidebar embedded onClose={...} />), que trae su propio botón de cerrar. El `title`

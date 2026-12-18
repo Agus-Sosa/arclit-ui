@@ -18,7 +18,7 @@ const full = () => [
 ]
 
 const behaviors = localized(() => ([
-  [d("Destino actual"), d("Se enciende por dentro, con la luz subiendo desde abajo, el ícono claro, el nombre en blanco y una rayita de luz abajo. Lleva aria-current=\"page\".")],
+  [d("Destino actual"), d("Se enciende con la luz subiendo desde abajo, el ícono claro, el nombre en blanco y una rayita de luz abajo. La luz es una sola pieza que se desliza, con un poco de elasticidad, hasta el destino que elegís. Lleva aria-current=\"page\".")],
   [d("Botón principal"), d("Un ítem con featured es un círculo con luz que sobresale de la barra. Sirve para la acción que más se usa, como buscar o crear. No se marca como destino actual, y su nombre queda solo para el lector de pantalla.")],
   [d("Sin router"), d("No depende de ninguna librería de rutas: cada toque llama a onChange con el id, y quien la usa decide a dónde ir.")],
   [d("Posición"), d("Va fija abajo de la pantalla, con un margen y el área segura de los celulares con muesca. Con placement=\"inline\" se ancla abajo de su contenedor, como en esta página.")],

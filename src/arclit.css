@@ -244,7 +244,7 @@
 
   /* Línea del menú lateral de la documentación: no recorre todo el alto, solo un tramo a la altura del menú,
      y se desvanece en las puntas. El color va de la luz a un celeste claro, así no se ve plana. */
-  @media (min-width: 64rem) {
+  @media (min-width: 48rem) {
     .docs-aside::after {
       content: "";
       position: absolute;

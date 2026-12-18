@@ -21,7 +21,8 @@ const CLOSE_DELAY_MS = 180
  *             Con `children` ([{ id, label, desc?, icon?, to? }]) el elemento no es un enlace sino un botón que
  *             abre un panel con esos enlaces (una tarjeta por cada uno).
  * - value / onChange: la página activa, solo para elementos sin `to`
- * - actions:  lo que va a la derecha (botones)
+ * - actions:  lo que va a la derecha (botones). Lo que lleve el atributo `data-wide-only` se esconde cuando la
+ *             barra es angosta (conviene repetirlo en `menuActions`, para que no se pierda)
  * - menuActions: lo que se agrega al final del menú de la barra angosta (por ejemplo, los botones de entrar y
  *             registrarse, que en ese modo se esconden de la barra)
  * - label:    el nombre accesible de la barra

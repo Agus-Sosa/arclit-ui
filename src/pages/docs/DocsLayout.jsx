@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AlignLeft, ArrowLeft, ArrowRight, BookOpen, House, Layers, LayoutGrid, Search } from 'lucide-react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { Drawer } from '../../ui.jsx'
 import BottomBar from '../../nav/bottombar/BottomBar.jsx'
 import { usePhone } from '../../usePhone.js'
 import SearchPalette from './SearchPalette.jsx'
@@ -191,6 +192,7 @@ export default function DocsLayout() {
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const phone = usePhone()
+  const [sheet, setSheet] = useState(null) // en el celular: 'docs' o 'components' cuando la hoja de páginas está abierta
   const inGuides = pathname.startsWith('/documentacion')
   const navGroups = inGuides ? docGroups : groups
 
@@ -209,12 +211,12 @@ export default function DocsLayout() {
   }, [])
 
   return (
-    <div className="lg:pl-80">
-      <aside className="docs-aside px-6 pt-6 pb-2 md:pt-24 lg:fixed lg:inset-y-0 lg:left-0 lg:z-40 lg:w-80 lg:overflow-y-auto lg:p-0">
+    <div className="md:pl-60 lg:pl-64 xl:pl-80">
+      <aside className="docs-aside px-6 pt-6 pb-2 md:fixed md:inset-y-0 md:left-0 md:z-40 md:w-60 md:overflow-y-auto md:p-0 lg:w-64 xl:w-80">
         <NavLink
           to="/"
           aria-label={d("Arclit, inicio")}
-          className="hidden h-16 items-center gap-2 px-7 font-display text-lg font-bold tracking-tight lg:flex"
+          className="hidden h-16 items-center gap-2 px-7 font-display text-lg font-bold tracking-tight md:flex"
         >
           <img src={`${import.meta.env.BASE_URL}arclit-mark.svg`} alt="" aria-hidden="true" className="size-6" />
           <span>
@@ -222,11 +224,11 @@ export default function DocsLayout() {
           </span>
         </NavLink>
 
-        <div className="flex justify-end pb-2 lg:hidden">
+        <div className="flex justify-end pb-2 md:hidden">
           <LanguageSwitch />
         </div>
 
-        <div className="hidden items-center gap-2 px-4 pt-1 pb-2 lg:flex">
+        <div className="hidden items-center gap-2 px-4 pt-1 pb-2 md:flex">
           <button
             type="button"
             onClick={() => setSearching(true)}
@@ -237,25 +239,25 @@ export default function DocsLayout() {
           >
             <Search size={16} aria-hidden="true" className="shrink-0 text-muted" />
             <span className="flex-1 text-[14px] text-muted">{d("Buscar…")}</span>
-            <kbd className="rounded border border-line px-1.5 text-[11px] whitespace-nowrap text-muted">Ctrl K</kbd>
+            <kbd className="hidden rounded border border-line px-1.5 text-[11px] whitespace-nowrap text-muted lg:inline">Ctrl K</kbd>
           </button>
         </div>
 
         <nav
           aria-label={d("Documentación")}
-          className="flex gap-2 overflow-x-auto pb-2 lg:block lg:overflow-visible lg:px-4 lg:pt-3 lg:pb-8"
+          className="hidden md:block md:px-4 md:pt-3 md:pb-8"
         >
           {navGroups.map((g, i) => (
             <div
               key={g.title}
-              className={`contents lg:block ${i > 0 ? 'lg:mt-6 lg:border-t lg:border-dashed lg:border-line lg:pt-6' : ''}`}
+              className={`contents md:block ${i > 0 ? 'md:mt-6 md:border-t md:border-dashed md:border-line md:pt-6' : ''}`}
             >
-              <p className="mb-2 hidden px-3 text-xs font-medium tracking-wide text-muted lg:block">{d(g.title)}</p>
+              <p className="mb-2 hidden px-3 text-xs font-medium tracking-wide text-muted md:block">{d(g.title)}</p>
               {g.items.map((item) =>
                 item.subtitle ? (
                   <p
                     key={item.subtitle}
-                    className="mt-4 mb-1 hidden px-3 text-[11px] font-medium tracking-[0.14em] text-muted/70 uppercase lg:block"
+                    className="mt-4 mb-1 hidden px-3 text-[11px] font-medium tracking-[0.14em] text-muted/70 uppercase md:block"
                   >
                     {d(item.subtitle)}
                   </p>
@@ -264,7 +266,7 @@ export default function DocsLayout() {
                   key={item.to}
                   to={item.to}
                   end={item.end}
-                  className={`arc-current inline-flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2 text-[15px] whitespace-nowrap text-muted transition-colors hover:bg-white/5 hover:text-fg aria-[current=page]:bg-white/10 aria-[current=page]:text-white lg:flex ${item.indent ? 'lg:ml-3' : ''}`}
+                  className={`arc-current inline-flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2 text-[15px] whitespace-nowrap text-muted transition-colors hover:bg-white/5 hover:text-fg aria-[current=page]:bg-white/10 aria-[current=page]:text-white md:flex ${item.indent ? 'md:ml-3' : ''}`}
                 >
                   {({ isActive }) => (
                     <>
@@ -287,10 +289,14 @@ export default function DocsLayout() {
         <BottomBar
           label={d("Navegación principal")}
           value={inGuides ? 'docs' : 'components'}
-          onChange={(id) => (id === 'search' ? setSearching(true) : navigate(destinations[id]))}
+          onChange={(id) => {
+            if (id === 'search') setSearching(true)
+            else if (id === 'docs' || id === 'components') setSheet(id)
+            else navigate(destinations[id])
+          }}
           items={[
             { id: 'home', label: d("Inicio"), icon: House },
-            { id: 'docs', label: d("Documentación"), icon: BookOpen },
+            { id: 'docs', label: d("Docs"), icon: BookOpen },
             { id: 'search', label: d("Buscar"), icon: Search, featured: true },
             { id: 'components', label: d("Componentes"), icon: LayoutGrid },
             { id: 'examples', label: d("Ejemplos"), icon: Layers },
@@ -298,13 +304,48 @@ export default function DocsLayout() {
         />
       )}
 
+      {/* La hoja con todas las páginas de la sección que se tocó en la barra inferior. */}
+      {phone && (
+        <Drawer
+          open={sheet !== null}
+          onClose={() => setSheet(null)}
+          side="bottom"
+          title={sheet === 'docs' ? d("Documentación") : d("Componentes")}
+        >
+          <nav aria-label={sheet === 'docs' ? d("Documentación") : d("Componentes")} className="grid grid-cols-2 gap-2 pb-4">
+            {(sheet === 'docs' ? docGroups : groups).flatMap((g) => g.items).map((item) =>
+              item.subtitle ? (
+                <p key={item.subtitle} className="col-span-2 mt-3 px-1 text-[11px] font-medium tracking-[0.14em] text-muted/70 uppercase">
+                  {d(item.subtitle)}
+                </p>
+              ) : (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.end}
+                  onClick={() => setSheet(null)}
+                  className={`arc-current flex min-h-11 items-center gap-2 rounded-xl border border-line px-3 py-2 text-[14px] leading-tight text-muted transition-colors hover:bg-white/5 hover:text-fg aria-[current=page]:border-transparent aria-[current=page]:bg-white/10 aria-[current=page]:text-white ${item.end ? 'col-span-2' : ''}`}
+                >
+                  {({ isActive }) => (
+                    <>
+                      <span className={`size-1.5 shrink-0 rounded-full ${isActive ? 'bg-glow' : 'bg-white/15'}`} />
+                      {d(item.label)}
+                    </>
+                  )}
+                </NavLink>
+              ),
+            )}
+          </nav>
+        </Drawer>
+      )}
+
       {/* En escritorio el idioma va arriba a la derecha, fuera del menú; en el celular queda sobre la lista (arriba). */}
-      <div className="fixed top-4 right-6 z-40 hidden lg:block">
+      <div className="fixed top-4 right-6 z-40 hidden md:block">
         <LanguageSwitch />
       </div>
 
       {/* El contenido va centrado en el espacio entre el menú y el índice (arriba queda lugar para la isla, que flota encima). */}
-      <main className="px-6 pt-6 pb-28 lg:px-10 lg:pt-24 xl:pr-72 lg:pb-20">
+      <main className="px-6 pt-6 pb-28 md:px-8 md:pt-24 md:pb-20 lg:px-10 xl:pr-72">
         <div className="mx-auto max-w-5xl">
           <Outlet key={locale} />
           <PageNav groups={navGroups} />
