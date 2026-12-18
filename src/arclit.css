@@ -50,9 +50,9 @@
 
 /* Tailwind lee colores y tipografías desde variables: cambiar de tema = cambiar variables. */
 @theme inline {
-  --font-display: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --font-display: var(--arc-font-display);
+  --font-sans: var(--arc-font-sans);
+  --font-mono: var(--arc-font-mono);
 
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -63,8 +63,16 @@
 }
 
 /* ---------- Tema oscuro: "luz interior" con arco de luz ---------- */
-:root {
+/* Sin especificidad (:where), para que el color-scheme del proyecto que instala Arclit tenga la última palabra. */
+:where(:root) {
   color-scheme: dark;
+}
+
+:root {
+  /* Tipografías de Arclit, con nombre propio para no pisar las del proyecto que lo instala. */
+  --arc-font-display: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --arc-font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --arc-font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 
   /* Escala de esquinas: superficies (tarjetas, paneles, listas, ventanas), controles y piezas chicas. */
   --r-lg: 14px;

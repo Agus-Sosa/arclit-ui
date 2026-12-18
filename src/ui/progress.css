@@ -20,7 +20,7 @@
   }
   .progress-value {
     color: #fff;
-    font-family: var(--font-mono);
+    font-family: var(--arc-font-mono);
     font-size: 13px;
   }
 

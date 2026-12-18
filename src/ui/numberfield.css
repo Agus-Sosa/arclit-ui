@@ -9,7 +9,7 @@
   /* La misma etiqueta que la del Campo y la del Selector. */
   .numfield-label {
     color: var(--muted);
-    font-family: var(--font-mono);
+    font-family: var(--arc-font-mono);
     font-size: 11px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -31,7 +31,7 @@
     outline: 0;
     background: transparent;
     color: #fff;
-    font-family: var(--font-mono);
+    font-family: var(--arc-font-mono);
     font-size: 15px;
     text-align: center;
   }

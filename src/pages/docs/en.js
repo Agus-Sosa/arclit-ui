@@ -1521,4 +1521,11 @@ export default {
   "Lo cerraste antes del final.": "You closed it before the end.",
   "Todavía no lo hiciste.": "You have not done it yet.",
   "Todo apagado, salvo lo que se explica": "Everything off, except what is being explained",
+  "Si tu proyecto ya tiene Tailwind, su propia tipografía o estilos base, importá": "If your project already has Tailwind, its own typography or base styles, import",
+  "antes que tu propio CSS. No trae reset ni variables de tema de Tailwind, y sus utilidades van en una capa que tus clases siempre pisan. Arclit define las variables": "before your own CSS. It ships no reset or Tailwind theme variables, and its utilities live in a layer that your classes always override. Arclit defines the variables",
+  "en :root: si tu proyecto ya usa alguna con otro sentido, renombrala.": "on :root: if your project already uses one with a different meaning, rename it.",
+  "Ahora podés usar Arclit en un proyecto que ya tiene Tailwind y su propia tipografía: el CSS del paquete no trae reset ni variables de tema globales, y sus utilidades van en una capa que las clases de tu proyecto pisan. Importá arclit/styles.css antes que tu propio CSS.": "You can now use Arclit in a project that already has Tailwind and its own typography: the package CSS ships no global reset or theme variables, and its utilities live in a layer that your project's classes override. Import arclit/styles.css before your own CSS.",
+  "Las tipografías de Arclit pasaron a variables con nombre propio (--arc-font-sans, --arc-font-mono y --arc-font-display), para no pisar las de tu proyecto.": "Arclit's typefaces moved to variables with their own names (--arc-font-sans, --arc-font-mono and --arc-font-display), so they no longer override your project's.",
+  "Recorrido (Tour): un paseo guiado que apaga la pantalla y deja encendido solo lo que explicás, con flechas del teclado, foco atrapado y textos en español e inglés.": "Tour: a guided walkthrough that dims the screen and leaves lit only what you are explaining, with arrow-key navigation, a focus trap and Spanish and English texts.",
+  "Los grises sueltos de los componentes pasaron a tres variables de la paleta (--text-faint, --text-soft y --text-strong).": "The loose grays in the components moved to three palette variables (--text-faint, --text-soft and --text-strong).",
 }

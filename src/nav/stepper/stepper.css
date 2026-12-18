@@ -59,7 +59,7 @@
       linear-gradient(var(--btn-base), var(--btn-base)) padding-box,
       linear-gradient(rgb(255 255 255 / 0.18), rgb(255 255 255 / 0.18)) border-box;
     color: #8a949e;
-    font-family: var(--font-mono);
+    font-family: var(--arc-font-mono);
     font-size: 13px;
     font-weight: 500;
     transition:

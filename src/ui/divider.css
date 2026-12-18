@@ -24,7 +24,7 @@
     background: linear-gradient(90deg, var(--line), transparent);
   }
   .divider-label {
-    font-family: var(--font-mono);
+    font-family: var(--arc-font-mono);
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }

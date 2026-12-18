@@ -1,5 +1,16 @@
-/* Entrada del paquete: Tailwind solo mira los componentes (no las páginas de la documentación). */
-@import "tailwindcss" source(none);
+/* Entrada del paquete: Tailwind solo mira los componentes (no las páginas de la documentación).
+
+   Este CSS se importa en proyectos que ya tienen su propio Tailwind, su tipografía y sus estilos base,
+   así que no lleva el reset global (preflight) ni variables de tema de Tailwind en :root.
+   Sus utilidades van en la capa "arclit", que queda entre "base" y "components" del proyecto: las
+   clases del proyecto (hidden, lg:block, font-mono…) siempre le ganan a las de Arclit, y las de Arclit
+   le ganan al reset del proyecto. Para que ese orden valga, importá arclit/styles.css ANTES que el CSS
+   del proyecto. */
+@layer theme, base, arclit, components, utilities;
+@layer arclit.components, arclit.utilities;
+
+@import "tailwindcss/theme.css" layer(theme) theme(inline);
+@import "tailwindcss/utilities.css" layer(arclit.utilities) source(none);
 @source "./ui";
 @source "./nav";
-@import "./arclit.css";
+@import "./arclit.css" layer(arclit.components);

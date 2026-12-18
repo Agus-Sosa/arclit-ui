@@ -54,7 +54,7 @@
     border-radius: var(--r-sm);
     background: transparent;
     color: var(--muted);
-    font-family: var(--font-sans);
+    font-family: var(--arc-font-sans);
     font-size: 14.5px;
     font-weight: 500;
     white-space: nowrap;

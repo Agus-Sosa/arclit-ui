@@ -16,6 +16,6 @@ body {
   background-attachment: fixed;
   background-repeat: no-repeat;
   color: var(--fg);
-  font-family: var(--font-sans);
+  font-family: var(--arc-font-sans);
   -webkit-font-smoothing: antialiased;
 }

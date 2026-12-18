@@ -39,6 +39,7 @@ import 'arclit/styles.css'`}
         >
           <Button variant="glow">{d("Guardar")}</Button>
         </Demo>
+        <p className={text}>{d("Si tu proyecto ya tiene Tailwind, su propia tipografía o estilos base, importá")} <code className={mono}>arclit/styles.css</code> {d("antes que tu propio CSS. No trae reset ni variables de tema de Tailwind, y sus utilidades van en una capa que tus clases siempre pisan. Arclit define las variables")} <code className={mono}>--bg</code>, <code className={mono}>--fg</code>, <code className={mono}>--muted</code>, <code className={mono}>--line</code>, <code className={mono}>--surface</code>, <code className={mono}>--float</code> {d("y")} <code className={mono}>--glow</code> {d("en :root: si tu proyecto ya usa alguna con otro sentido, renombrala.")}</p>
         <p className={text}>{d("La navegación se importa de")} <code className={mono}>{d("arclit/nav")}</code>{d(". Dos archivos más son opcionales:")}{' '}
           <code className={mono}>{d("arclit/fonts.css")}</code> {d("carga las tipografías (instalá")}{' '}
           <code className={mono}>{d("@fontsource-variable/inter")}</code> y{' '}

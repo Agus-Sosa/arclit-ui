@@ -6,7 +6,7 @@ Componentes de interfaz para React con una idea simple: **la luz marca lo que im
 
 Todo está apagado y oscuro, salvo lo que está activo, elegido o importante. Ahí la luz sube desde abajo, y el borde se enciende con un **arco de luz**. No hay anillos de foco ni sombras duras: el foco, la selección y el hover se resuelven con luz.
 
-> Estado: en desarrollo. Versión 0.1.3: la API puede cambiar entre versiones.
+> Estado: en desarrollo. Versión 0.1.4: la API puede cambiar entre versiones.
 
 ## Instalar
 
@@ -25,6 +25,8 @@ import { Button } from 'arclit'
 
 <Button variant="glow">Guardar</Button>
 ```
+
+Si tu proyecto ya tiene Tailwind, su propia tipografía o estilos base, importá `arclit/styles.css` **antes** que tu propio CSS. El archivo no trae reset ni variables de tema de Tailwind, y sus utilidades van en una capa que tus clases (`hidden`, `lg:block`…) siempre pisan. Arclit define las variables `--bg`, `--fg`, `--muted`, `--line`, `--surface`, `--float` y `--glow` en `:root`: si tu proyecto ya usa alguna con otro sentido, renombrala.
 
 La navegación se importa de `arclit/nav`. Las tipografías (`arclit/fonts.css`, con `@fontsource-variable/inter` y `@fontsource-variable/jetbrains-mono`) y el fondo con luz (`arclit/page.css`) son opcionales.
 
