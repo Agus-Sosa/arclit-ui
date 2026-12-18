@@ -195,6 +195,16 @@ export default function Resumen() {
             </div>
           </Card>
 
+          <Card to="/componentes/recorrido" title={d("Recorrido")} meta={d("Todo apagado, salvo lo que se explica")}>
+            <div className="relative h-24 w-60 overflow-hidden rounded-xl" aria-hidden="true">
+              <span className="absolute top-4 left-4 h-2 w-24 rounded bg-white/15" />
+              <span className="absolute top-4 right-4 h-2 w-10 rounded bg-white/15" />
+              <span className="absolute bottom-4 left-4 h-2 w-16 rounded bg-white/15" />
+              <span className="absolute top-9 left-1/2 h-9 w-24 -translate-x-1/2 rounded-lg bg-white/10" />
+              <span className="tour-spot" style={{ position: 'absolute', top: '2.1rem', left: '50%', width: '7rem', height: '2.9rem', translate: '-50% 0', borderRadius: '0.8rem' }} />
+            </div>
+          </Card>
+
           <Card to="/componentes/aviso" title={d("Aviso")} meta={d("Se expande · línea de luz que se consume")}>
             <div className="toast" data-tone="lit" data-expanded="true" style={{ width: '16rem', animation: 'none' }}>
               <div className="toast-main">

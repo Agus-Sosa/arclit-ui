@@ -120,7 +120,7 @@
   }
   /* Al escribir, lo que no coincide se apaga y lo que coincide se enciende. */
   .cmdk-label[data-searching] {
-    color: #8a949e;
+    color: var(--muted);
   }
   .cmdk-item[data-active="true"] .cmdk-label[data-searching] {
     color: #b8c0c8;

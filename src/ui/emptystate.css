@@ -37,14 +37,14 @@
   }
   .empty-title {
     margin: 0;
-    color: #c4cbd2;
+    color: var(--text-strong);
     font-size: 1.0625rem;
     font-weight: 600;
   }
   .empty-text {
     margin: 0;
     max-width: 26rem;
-    color: #8a949e;
+    color: var(--muted);
     font-size: 14.5px;
     line-height: 1.55;
   }

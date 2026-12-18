@@ -1,0 +1,151 @@
+/* Recorrido: la pantalla se apaga y queda encendido solo el elemento que se explica. Se carga desde arclit.css con @import. */
+@layer components {
+  .tour {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    overflow: hidden; /* la sombra del foco es enorme: no debe crear barras */
+    outline: none;
+  }
+  .tour::backdrop {
+    background: transparent;
+  }
+
+  /* El foco: un hueco de luz. La sombra gigante es la pantalla apagada; el aro y el resplandor lo marcan. */
+  .tour-spot {
+    position: fixed;
+    pointer-events: none;
+    box-shadow:
+      inset 0 0 0 1.5px rgb(var(--glow-light) / 0.9),
+      0 0 0 5px rgb(var(--glow) / 0.28),
+      0 0 26px 4px rgb(var(--glow) / 0.75),
+      0 0 0 100vmax rgb(4 6 9 / 0.82);
+  }
+  /* Desde el segundo cálculo, el foco viaja de un elemento al siguiente en vez de saltar. */
+  .tour[data-ready="true"] .tour-spot {
+    transition:
+      left 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      top 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      width 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      height 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      border-radius 0.55s ease;
+  }
+  .tour[data-ready="true"] .tour-card {
+    transition:
+      left 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      top 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .tour-card {
+    position: fixed;
+    box-sizing: border-box;
+    width: min(21rem, calc(100vw - 1.25rem));
+    padding: 0.9rem 1rem 1rem;
+    border-radius: var(--r-lg);
+    background: var(--float);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.12),
+      0 22px 50px -18px rgb(0 0 0 / 0.85);
+    outline: none;
+    animation: tour-in 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* El haz: una línea de luz del lado de la tarjeta que mira al foco. */
+  .tour-beam {
+    position: absolute;
+    left: var(--ax, 50%);
+    width: 3px;
+    height: 12px;
+    border-radius: 2px;
+    transform: translateX(-50%);
+    pointer-events: none;
+    display: none;
+  }
+  .tour-card[data-side="bottom"] .tour-beam {
+    display: block;
+    bottom: 100%;
+    background: linear-gradient(to top, rgb(var(--glow-light)), rgb(var(--glow-light) / 0.3));
+    box-shadow: 0 0 10px rgb(var(--glow) / 0.9);
+  }
+  .tour-card[data-side="top"] .tour-beam {
+    display: block;
+    top: 100%;
+    background: linear-gradient(to bottom, rgb(var(--glow-light)), rgb(var(--glow-light) / 0.3));
+    box-shadow: 0 0 10px rgb(var(--glow) / 0.9);
+  }
+
+  .tour-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin: -0.2rem -0.3rem 0.5rem 0;
+  }
+  /* Un trazo por paso: los hechos y el actual, encendidos. */
+  .tour-count {
+    display: flex;
+    gap: 0.3rem;
+  }
+  .tour-dot {
+    width: 1.1rem;
+    height: 0.22rem;
+    border-radius: 0.22rem;
+    background: rgb(255 255 255 / 0.14);
+    transition:
+      background-color 0.4s ease,
+      box-shadow 0.4s ease;
+  }
+  .tour-dot[data-state="done"] {
+    background: rgb(var(--glow-light) / 0.55);
+  }
+  .tour-dot[data-state="current"] {
+    background: rgb(var(--glow-light));
+    box-shadow: 0 0 8px rgb(var(--glow) / 0.95);
+  }
+
+  .tour-title {
+    margin: 0;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  .tour-text {
+    margin: 0.4rem 0 0;
+    color: var(--text-soft);
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .tour-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  @keyframes tour-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px) scale(0.97);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tour[data-ready="true"] .tour-spot,
+    .tour[data-ready="true"] .tour-card {
+      transition: none;
+    }
+    .tour-card {
+      animation: none;
+    }
+  }
+}

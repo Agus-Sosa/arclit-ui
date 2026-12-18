@@ -93,7 +93,7 @@
   .toast-description {
     margin: 0;
     padding: 0 1.1rem 0.9rem;
-    color: #9aa4ae;
+    color: var(--text-soft);
     font-size: 13.5px;
     line-height: 1.5;
   }

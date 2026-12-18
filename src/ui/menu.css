@@ -89,7 +89,7 @@
     border: 0;
     border-radius: var(--r-md);
     background: none;
-    color: #b8c2cc;
+    color: var(--text-soft);
     font: inherit;
     font-size: 14px;
     text-align: left;

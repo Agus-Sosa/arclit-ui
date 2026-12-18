@@ -13,7 +13,7 @@
       linear-gradient(var(--btn-base-strong), var(--btn-base-strong)) padding-box,
       var(--arc) border-box;
     box-shadow: 0 2px 0 rgb(255 255 255 / 0.12);
-    color: #dbe3ea;
+    color: var(--text-strong);
     font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 500;
@@ -31,7 +31,7 @@
     gap: 0.3rem;
   }
   .kbd-plus {
-    color: #6f7a85;
+    color: var(--text-faint);
     font-size: 12px;
   }
 }

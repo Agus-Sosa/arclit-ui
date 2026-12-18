@@ -44,7 +44,7 @@
     border-radius: 50%;
     background-color: var(--btn-off);
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
-    color: #b8c2cc;
+    color: var(--text-soft);
   }
   /* Encendida: el ícono lleva la luz y el borde del círculo luminoso. */
   .alert[data-tone="lit"] .alert-icon {
@@ -70,7 +70,7 @@
   }
   .alert-text {
     margin-top: 0.3rem;
-    color: #9aa4ae;
+    color: var(--text-soft);
     font-size: 14px;
     line-height: 1.55;
   }

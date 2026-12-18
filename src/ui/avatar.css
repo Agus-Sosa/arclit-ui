@@ -81,7 +81,7 @@
   }
   .avatar-more {
     background: var(--btn-base);
-    color: #9aa4ae;
+    color: var(--text-soft);
   }
 
   @media (prefers-reduced-motion: reduce) {

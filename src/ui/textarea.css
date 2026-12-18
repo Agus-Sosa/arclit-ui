@@ -37,7 +37,7 @@
   /* El contador: apagado, y se enciende cuando falta poco para llegar al máximo. */
   .textarea-count {
     margin: 0.4rem 0 0;
-    color: #6f7a85;
+    color: var(--text-faint);
     font-family: var(--font-mono);
     font-size: 11px;
     text-align: right;

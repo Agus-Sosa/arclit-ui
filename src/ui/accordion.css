@@ -48,7 +48,7 @@
     border: 0;
     border-radius: var(--r-md);
     background: none;
-    color: #b8c2cc;
+    color: var(--text-soft);
     font: inherit;
     font-size: 15px;
     font-weight: 500;
@@ -101,7 +101,7 @@
   }
   .accordion-content {
     padding: 0 1rem 1.1rem 1.1rem;
-    color: #9aa4ae;
+    color: var(--text-soft);
     font-size: 15px;
     line-height: 1.6;
   }

@@ -71,6 +71,7 @@ export const groups = [
       { to: '/componentes/aviso', label: 'Aviso', indent: true },
       { to: '/componentes/paleta-de-comandos', label: 'Paleta de comandos', indent: true },
       { to: '/componentes/popover', label: 'Popover', indent: true },
+      { to: '/componentes/recorrido', label: 'Recorrido', indent: true },
       { to: '/componentes/campo-con-busqueda', label: 'Campo con búsqueda', indent: true },
       { subtitle: 'Navegación' },
       { to: '/componentes/navegacion/isla', label: 'Isla dinámica', indent: true },

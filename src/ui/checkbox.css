@@ -7,7 +7,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.75rem;
-    color: #c3ccd5;
+    color: var(--text-strong);
     font-size: 15px;
     cursor: pointer;
     user-select: none;

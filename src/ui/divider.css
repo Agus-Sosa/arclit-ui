@@ -8,7 +8,7 @@
     align-items: center;
     gap: 0.9rem;
     width: 100%;
-    color: #8a949e;
+    color: var(--muted);
     font-size: 13px;
   }
   .divider::before,

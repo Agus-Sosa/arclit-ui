@@ -145,7 +145,7 @@
   }
   .modal-description {
     margin: 0.4rem 0 0;
-    color: #9aa4ae;
+    color: var(--text-soft);
     font-size: 15px;
     line-height: 1.55;
   }

@@ -238,7 +238,7 @@
   }
   .drawer-description {
     margin: 0.35rem 0 0;
-    color: #9aa4ae;
+    color: var(--text-soft);
     font-size: 14px;
     line-height: 1.55;
   }

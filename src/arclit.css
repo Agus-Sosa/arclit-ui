@@ -21,6 +21,7 @@
 @import "./ui/commandpalette.css";
 @import "./ui/activityfeed.css";
 @import "./ui/popover.css";
+@import "./ui/tour.css";
 @import "./ui/combobox.css";
 @import "./ui/emptystate.css";
 @import "./ui/footer.css";
@@ -77,6 +78,10 @@
   --float-hover: #141a21;
   --fg: #e8ecf0;
   --muted: #8a949e;
+  /* Textos secundarios: cuatro escalones, de más apagado a más claro (--fg es el texto principal). */
+  --text-faint: #6f7a85;
+  --text-soft: #aab4be;
+  --text-strong: #ccd4db;
   --line: rgb(255 255 255 / 0.08);
 
   /* Colores de la luz, en canales para poder usar rgb(var(--glow) / alfa). */
@@ -86,6 +91,9 @@
   --btn-base: #0f1318;
   --btn-base-strong: #141a20;
   --btn-off: #11161b;
+  /* El botón apagado al pasar el mouse o enfocarlo, y el pulgar del interruptor apagado: un escalón sobre --btn-off. */
+  --btn-off-hover: #1a2027;
+  --thumb-off: #1f262d;
 
   /* Borde "arco de luz": casi invisible, solo brilla el tramo de abajo. */
   --arc: conic-gradient(
@@ -365,7 +373,7 @@
   .btn-off {
     cursor: pointer;
     background: var(--btn-off);
-    color: #b8c2cc;
+    color: var(--text-soft);
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
     transition:
       color 0.3s ease,
@@ -375,7 +383,7 @@
   .btn-off:not(:disabled):hover,
   .btn-off:not(:disabled):focus-visible {
     color: #fff;
-    background: #222a33;
+    background: var(--btn-off-hover);
     outline: none;
   }
   .btn-off:not(:disabled):active {
@@ -384,7 +392,7 @@
   .btn-off:not(:disabled):focus-visible,
   .btn-off[data-state="focus"] {
     color: #fff;
-    background: #222a33;
+    background: var(--btn-off-hover);
     box-shadow: inset 0 0 0 1.5px rgb(221 214 254);
     outline: none;
   }

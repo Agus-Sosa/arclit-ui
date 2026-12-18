@@ -39,6 +39,7 @@ import CampoConBusqueda from './pages/docs/CampoConBusqueda.jsx'
 import EstadoVacio from './pages/docs/EstadoVacio.jsx'
 import PieDePagina from './pages/docs/PieDePagina.jsx'
 import PopoverPage from './pages/docs/PopoverPage.jsx'
+import Recorrido from './pages/docs/Recorrido.jsx'
 import Etiqueta from './pages/docs/Etiqueta.jsx'
 import DeslizadorDeRango from './pages/docs/DeslizadorDeRango.jsx'
 import Progreso from './pages/docs/Progreso.jsx'
@@ -137,6 +138,7 @@ function AppBody() {
           <Route path="actividad" element={<Actividad />} />
           <Route path="paleta-de-comandos" element={<PaletaDeComandos />} />
           <Route path="popover" element={<PopoverPage />} />
+          <Route path="recorrido" element={<Recorrido />} />
           <Route path="estado-vacio" element={<EstadoVacio />} />
           <Route path="pie-de-pagina" element={<PieDePagina />} />
           <Route path="campo-con-busqueda" element={<CampoConBusqueda />} />
