@@ -1489,4 +1489,10 @@ export default {
   "Navegación principal": "Main navigation",
   "Ejemplos": "Examples",
   "Para el celular, con luz": "For the phone, with light",
+  "18 de diciembre de 2026": "December 18, 2026",
+  "Barra inferior (BottomBar): la navegación de los celulares, con íconos, un botón central destacado y una luz que se desliza de un elemento al siguiente.": "Bottom bar (BottomBar): navigation for phones, with icons, a highlighted center button and a light that slides from one item to the next.",
+  "El panel lateral acepta side=\"bottom\": una hoja que sube desde abajo, pensada para celulares.": "The side panel accepts side=\"bottom\": a sheet that rises from the bottom, meant for phones.",
+  "La barra superior esconde lo que lleve el atributo data-wide-only cuando es angosta, así los botones de la derecha ya no la desbordan en pantallas chicas.": "The top bar hides anything marked with the data-wide-only attribute when it is narrow, so the buttons on the right no longer overflow it on small screens.",
+  "Dos guías nuevas en la documentación: teclado y accesibilidad, y cómo copiar componentes a tu proyecto.": "Two new guides in the documentation: keyboard and accessibility, and how to copy components into your project.",
+  "El menú de la documentación se adapta al dispositivo: lateral en tablet y escritorio, y una hoja con todas las páginas en el celular.": "The documentation menu adapts to the device: a sidebar on tablet and desktop, and a sheet with every page on phones.",
 }

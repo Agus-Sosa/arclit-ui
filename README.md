@@ -6,7 +6,7 @@ Componentes de interfaz para React con una idea simple: **la luz marca lo que im
 
 Todo está apagado y oscuro, salvo lo que está activo, elegido o importante. Ahí la luz sube desde abajo, y el borde se enciende con un **arco de luz**. No hay anillos de foco ni sombras duras: el foco, la selección y el hover se resuelven con luz.
 
-> Estado: en desarrollo. Versión 0.1.2: la API puede cambiar entre versiones.
+> Estado: en desarrollo. Versión 0.1.3: la API puede cambiar entre versiones.
 
 ## Instalar
 
@@ -39,7 +39,7 @@ La navegación se importa de `arclit/nav`. Las tipografías (`arclit/fonts.css`,
 | **Entrada** | Botón, Campo, Área de texto, Casilla, Opciones, Interruptor, Deslizador, Menú desplegable |
 | **Contenido** | Acordeón, Alerta, Avatar, Esqueleto, Separador, Tabla, Tecla, Insignia, Tarjeta, Progreso, Cargando |
 | **Superposiciones** | Modal, Panel lateral, Tooltip, Aviso |
-| **Navegación** | Isla dinámica, Dock inferior, Barra superior, Barra lateral, Pestañas, Migas, Paginación, Pasos |
+| **Navegación** | Isla dinámica, Dock inferior, Barra inferior, Barra superior, Barra lateral, Pestañas, Migas, Paginación, Pasos |
 
 Cada componente tiene su página en el sitio de documentación, con todas sus formas y estados, y una sección "Cómo se comporta" que explica el teclado, el foco y la accesibilidad.
 

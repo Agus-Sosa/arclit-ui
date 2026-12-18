@@ -1,6 +1,6 @@
 {
   "name": "arclit",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "type": "module",
   "description": "Componentes de interfaz para React donde la luz marca lo que importa.",
   "author": "Agustín Sosa",
