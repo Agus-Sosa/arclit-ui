@@ -6,6 +6,7 @@ export const copy = {
     lang: { label: 'Idioma', es: 'Español', en: 'English' },
     back: 'Volver a Arclit',
     docsTitle: 'Componentes · Arclit',
+    guidesTitle: 'Documentación · Arclit',
     landing: {
       label: 'Faro', nav: ['Producto', 'Precios', 'Recursos', 'Clientes'], signIn: 'Entrar', tryFree: 'Probar gratis',
       badge: 'Nuevo · Informes automáticos cada lunes',
@@ -94,6 +95,7 @@ export const copy = {
     lang: { label: 'Language', es: 'Español', en: 'English' },
     back: 'Back to Arclit',
     docsTitle: 'Components · Arclit',
+    guidesTitle: 'Documentation · Arclit',
     landing: {
       label: 'Faro', nav: ['Product', 'Pricing', 'Resources', 'Customers'], signIn: 'Sign in', tryFree: 'Try it free',
       badge: 'New · Automatic reports every Monday',

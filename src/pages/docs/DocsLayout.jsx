@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
-import { AlignLeft, ArrowLeft, ArrowRight, Search } from 'lucide-react'
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+import { AlignLeft, ArrowLeft, ArrowRight, BookOpen, House, Layers, LayoutGrid, Search } from 'lucide-react'
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
+import BottomBar from '../../nav/bottombar/BottomBar.jsx'
+import { usePhone } from '../../usePhone.js'
 import SearchPalette from './SearchPalette.jsx'
 import LanguageSwitch from '../LanguageSwitch.jsx'
 import { useSiteLanguage } from '../SiteLanguage.jsx'
@@ -15,6 +17,8 @@ const docGroups = [
       { to: '/documentacion', end: true, label: 'Introducción' },
       { to: '/documentacion/instalacion', label: 'Instalación' },
       { to: '/documentacion/luz', label: 'Personalizar la luz' },
+      { to: '/documentacion/accesibilidad', label: 'Teclado y accesibilidad' },
+      { to: '/documentacion/copiar', label: 'Copiar componentes' },
       { to: '/documentacion/novedades', label: 'Novedades' },
     ],
   },
@@ -72,6 +76,7 @@ export const groups = [
       { to: '/componentes/navegacion/dock', label: 'Dock inferior', indent: true },
       { to: '/componentes/navegacion/barra-superior', label: 'Barra superior', indent: true },
       { to: '/componentes/navegacion/barra-lateral', label: 'Barra lateral', indent: true },
+      { to: '/componentes/navegacion/barra-inferior', label: 'Barra inferior', indent: true },
       { to: '/componentes/navegacion/pestanas', label: 'Pestañas con luz', indent: true },
       { to: '/componentes/navegacion/migas', label: 'Migas de luz', indent: true },
       { to: '/componentes/navegacion/paginacion', label: 'Paginación', indent: true },
@@ -177,10 +182,15 @@ function PageIndex() {
  * ancho que queda y, a la derecha, el índice de la pantalla. Sin barra superior: la navegación entre
  * pantallas la hace la isla. En pantallas angostas el menú pasa a una fila deslizable arriba.
  */
+// A dónde lleva cada botón de la barra inferior (el de búsqueda abre el buscador).
+const destinations = { home: '/', docs: '/documentacion', components: '/componentes', examples: '/ejemplos' }
+
 export default function DocsLayout() {
   const [searching, setSearching] = useState(false)
   const { locale } = useSiteLanguage()
   const { pathname } = useLocation()
+  const navigate = useNavigate()
+  const phone = usePhone()
   const inGuides = pathname.startsWith('/documentacion')
   const navGroups = inGuides ? docGroups : groups
 
@@ -199,8 +209,8 @@ export default function DocsLayout() {
   }, [])
 
   return (
-    <div className="lg:pl-64">
-      <aside className="docs-aside px-6 pt-24 pb-2 lg:fixed lg:inset-y-0 lg:left-0 lg:z-40 lg:w-64 lg:overflow-y-auto lg:p-0">
+    <div className="lg:pl-80">
+      <aside className="docs-aside px-6 pt-6 pb-2 md:pt-24 lg:fixed lg:inset-y-0 lg:left-0 lg:z-40 lg:w-80 lg:overflow-y-auto lg:p-0">
         <NavLink
           to="/"
           aria-label={d("Arclit, inicio")}
@@ -272,13 +282,29 @@ export default function DocsLayout() {
       <SearchPalette groups={navGroups} heading={inGuides ? d("Documentación") : d("Componentes")} open={searching} onClose={() => setSearching(false)} />
       <PageIndex />
 
+      {/* En un celular la navegación va abajo: una barra con íconos, y la búsqueda como botón principal. */}
+      {phone && (
+        <BottomBar
+          label={d("Navegación principal")}
+          value={inGuides ? 'docs' : 'components'}
+          onChange={(id) => (id === 'search' ? setSearching(true) : navigate(destinations[id]))}
+          items={[
+            { id: 'home', label: d("Inicio"), icon: House },
+            { id: 'docs', label: d("Documentación"), icon: BookOpen },
+            { id: 'search', label: d("Buscar"), icon: Search, featured: true },
+            { id: 'components', label: d("Componentes"), icon: LayoutGrid },
+            { id: 'examples', label: d("Ejemplos"), icon: Layers },
+          ]}
+        />
+      )}
+
       {/* En escritorio el idioma va arriba a la derecha, fuera del menú; en el celular queda sobre la lista (arriba). */}
       <div className="fixed top-4 right-6 z-40 hidden lg:block">
         <LanguageSwitch />
       </div>
 
       {/* El contenido va centrado en el espacio entre el menú y el índice (arriba queda lugar para la isla, que flota encima). */}
-      <main className="px-6 pt-6 pb-20 lg:px-10 lg:pt-24 xl:pr-72">
+      <main className="px-6 pt-6 pb-28 lg:px-10 lg:pt-24 xl:pr-72 lg:pb-20">
         <div className="mx-auto max-w-5xl">
           <Outlet key={locale} />
           <PageNav groups={navGroups} />

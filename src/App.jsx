@@ -3,6 +3,7 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { Link } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import Island from './nav/island/Island.jsx'
+import { usePhone } from './usePhone.js'
 import SiteHeader from './pages/SiteHeader.jsx'
 import { SiteLanguage, useSiteLanguage } from './pages/SiteLanguage.jsx'
 import Home from './pages/Home.jsx'
@@ -60,9 +61,12 @@ import { ToastProvider } from './ui.jsx'
 import Isla from './pages/docs/Isla.jsx'
 import Documentacion from './pages/docs/Documentacion.jsx'
 import Luz from './pages/docs/Luz.jsx'
+import Accesibilidad from './pages/docs/Accesibilidad.jsx'
+import Copiar from './pages/docs/Copiar.jsx'
 import Novedades from './pages/docs/Novedades.jsx'
 import Dock from './pages/docs/Dock.jsx'
 import Pestanas from './pages/docs/Pestanas.jsx'
+import BarraInferior from './pages/docs/BarraInferior.jsx'
 import BarraSuperior from './pages/docs/BarraSuperior.jsx'
 import BarraLateral from './pages/docs/BarraLateral.jsx'
 
@@ -79,21 +83,22 @@ function AppBody() {
   const { pathname } = useLocation()
   const inDocs = pathname.startsWith('/componentes') || pathname.startsWith('/documentacion')
   const inExamples = pathname.startsWith('/ejemplos/')
+  const phone = usePhone()
 
   // Título por pantalla y vuelta arriba al cambiar.
   useEffect(() => {
-    document.title = pathname.startsWith('/componentes') || pathname.startsWith('/documentacion') ? c.docsTitle : 'Arclit'
+    document.title = pathname.startsWith('/componentes') ? c.docsTitle : pathname.startsWith('/documentacion') ? c.guidesTitle : 'Arclit'
     window.scrollTo(0, 0)
-  }, [pathname, c.docsTitle])
+  }, [pathname, c.docsTitle, c.guidesTitle])
 
   return (
     <ToastProvider>
-      {/* La isla acompaña a la documentación. La portada lleva su propia barra, y los ejemplos son sitios aparte. */}
+      {/* La isla acompaña a la documentación (en un celular, la navegación es la barra inferior de DocsLayout). La portada lleva su propia barra, y los ejemplos son sitios aparte. */}
       {inDocs && (
         <>
           {/* Capa que difumina y oscurece la página mientras la isla está abierta (solo se ve, no recibe clics). */}
           <div className="island-backdrop" aria-hidden="true" />
-          <Island />
+          {!phone && <Island />}
         </>
       )}
       {inExamples && (
@@ -157,6 +162,7 @@ function AppBody() {
             <Route path="dock" element={<Dock />} />
             <Route path="barra-superior" element={<BarraSuperior />} />
             <Route path="barra-lateral" element={<BarraLateral />} />
+            <Route path="barra-inferior" element={<BarraInferior />} />
             <Route path="pestanas" element={<Pestanas />} />
             <Route path="migas" element={<Migas />} />
             <Route path="paginacion" element={<Paginacion />} />
@@ -167,6 +173,8 @@ function AppBody() {
           <Route index element={<Documentacion />} />
           <Route path="instalacion" element={<Instalacion />} />
           <Route path="luz" element={<Luz />} />
+          <Route path="accesibilidad" element={<Accesibilidad />} />
+          <Route path="copiar" element={<Copiar />} />
           <Route path="novedades" element={<Novedades />} />
         </Route>
         <Route path="/ejemplos/tablero" element={<Tablero />} />

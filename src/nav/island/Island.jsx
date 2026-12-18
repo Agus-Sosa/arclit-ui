@@ -306,7 +306,7 @@ export default function Island() {
                             onClick={onNavigate}
                             className="btn-ghost inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium"
                           >
-                            Ver todo
+                            {d("Ver todo")}
                             <ArrowRight size={15} aria-hidden="true" />
                           </NavLink>
                         )}

@@ -43,6 +43,7 @@
 @import "./nav/island/island.css";
 @import "./nav/dock/dock.css";
 @import "./nav/tabs/tabs.css";
+@import "./nav/bottombar/bottombar.css";
 @import "./nav/navbar/navbar.css";
 @import "./nav/sidebar/sidebar.css";
 

@@ -1,0 +1,127 @@
+/* Barra inferior: la navegación de un celular. Se carga desde src/arclit.css. Usa las variables de la luz del
+   sistema (--glow, --btn-base, --arc…), así que cambia de color con ellas.
+
+   El destino actual se enciende por dentro (luz que sube desde abajo, como en el resto del sistema) y el botón
+   principal, si lo hay, es un círculo con luz que sobresale por arriba de la barra. */
+@layer components {
+  .bottombar {
+    position: fixed;
+    z-index: 50;
+    right: 0.75rem;
+    bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    left: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    max-width: 26rem;
+    margin-inline: auto;
+    padding: 0.35rem 0.4rem;
+    border: 1px solid transparent;
+    border-radius: 1.5rem;
+    background:
+      linear-gradient(var(--btn-base), var(--btn-base)) padding-box,
+      var(--arc) border-box;
+    box-shadow: 0 18px 36px -14px rgb(0 0 0 / 0.75);
+  }
+  .bottombar[data-placement="inline"] {
+    position: absolute;
+  }
+
+  .bottombar-item {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    min-width: 0;
+    height: 3.35rem;
+    padding: 0;
+    border: 0;
+    border-radius: 1.1rem;
+    background: none;
+    color: var(--muted, #8a949e);
+    font: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      color 0.3s ease,
+      background-color 0.3s ease;
+  }
+  .bottombar-label {
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1;
+  }
+  .bottombar-item:hover {
+    color: #fff;
+  }
+
+  /* El destino actual: luz desde abajo, el ícono claro y una rayita de luz bajo el nombre. */
+  .bottombar-item[data-current="true"] {
+    color: rgb(var(--glow-light));
+    background: radial-gradient(90% 110% at 50% 125%, rgb(var(--glow) / 0.6), rgb(var(--glow) / 0) 72%);
+  }
+  .bottombar-item[data-current="true"] .bottombar-label {
+    color: #fff;
+  }
+  .bottombar-item[data-current="true"]::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 28%;
+    right: 28%;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, rgb(190 228 255), transparent);
+    box-shadow: 0 0 12px 2px rgb(var(--glow) / 0.65);
+  }
+
+  .bottombar-item:focus-visible {
+    outline: none;
+    color: #fff;
+    box-shadow: inset 0 0 0 1.5px rgb(190 228 255);
+  }
+
+  /* El botón principal: un círculo con luz que sobresale, con el mismo relleno y arco de un botón encendido. */
+  .bottombar-item[data-featured="true"] {
+    flex: none;
+    width: 3.5rem;
+    height: 3.5rem;
+    margin-top: -1.5rem;
+    border: 1.5px solid transparent;
+    border-radius: 999px;
+    color: #fff;
+    background:
+      var(--fill-strong) padding-box,
+      linear-gradient(var(--btn-base-strong), var(--btn-base-strong)) padding-box,
+      var(--arc-strong) border-box;
+    box-shadow:
+      0 0 26px -2px rgb(var(--glow) / 0.65),
+      0 10px 20px -8px rgb(0 0 0 / 0.7);
+    transition: transform 0.25s ease;
+  }
+  .bottombar-item[data-featured="true"]:hover {
+    transform: translateY(-2px);
+  }
+  .bottombar-item[data-featured="true"]:active {
+    transform: scale(0.96);
+  }
+  .bottombar-item[data-featured="true"]:focus-visible {
+    box-shadow:
+      0 0 0 2px rgb(190 228 255),
+      0 0 26px -2px rgb(var(--glow) / 0.65);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bottombar-item,
+    .bottombar-item[data-featured="true"] {
+      transition: none;
+    }
+    .bottombar-item[data-featured="true"]:hover {
+      transform: none;
+    }
+  }
+}
