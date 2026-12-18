@@ -13,7 +13,15 @@ export default function Novedades() {
     <>
       <PageHeader title={d("Novedades")}>{d("Qué trae cada versión de Arclit, de la más nueva a la más vieja.")}</PageHeader>
 
-      <Section n="01" title="0.1.1" note={d("17 de diciembre de 2026")} layout="stack">
+      <Section n="01" title="0.1.2" note={d("17 de diciembre de 2026")} layout="stack">
+        <Release>
+          <li>{d("Los grises de fondo y de los componentes son más oscuros, para que la luz violeta resalte más. El texto gris y los colores de la luz no cambian.")}</li>
+          <li>{d("Las capas que flotan (menús, calendario, paleta de comandos, campos) usan dos variables nuevas, --float y --float-hover, y siguen la paleta en lugar de tener un gris fijo.")}</li>
+        </Release>
+        <CodeBlock code={`pnpm add arclit@0.1.2`} />
+      </Section>
+
+      <Section n="02" title="0.1.1" note={d("17 de diciembre de 2026")} layout="stack">
         <Release>
           <li>{d("El panel lateral se rediseñó: la luz llega hasta el borde, el arco inferior se enciende al abrir, el lado por donde entra lleva un filo de luz y las divisiones se desvanecen hacia los costados.")}</li>
           <li>{d("El panel lateral acepta una prop icon, que muestra un ícono en un círculo con luz, como el del Modal.")}</li>
@@ -22,7 +30,7 @@ export default function Novedades() {
         <CodeBlock code={`pnpm add arclit@0.1.1`} />
       </Section>
 
-      <Section n="02" title="0.1.0" note={d("17 de diciembre de 2026")} layout="stack">
+      <Section n="03" title="0.1.0" note={d("17 de diciembre de 2026")} layout="stack">
         <Release>
           <li>{d("Primera versión pública en npm, con licencia MIT.")}</li>
           <li>{d("Componentes con luz que sube desde abajo y un borde con arco de luz.")}</li>

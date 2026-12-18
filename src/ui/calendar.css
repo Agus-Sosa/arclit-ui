@@ -6,7 +6,7 @@
     max-width: 21rem;
     padding: 1rem;
     border-radius: var(--r-lg);
-    background: #10141a;
+    background: var(--float);
     border: 1px solid rgb(255 255 255 / 0.1);
     color: var(--fg);
   }
@@ -160,7 +160,7 @@
     align-content: start;
     padding: 8px;
     border-radius: var(--r-lg);
-    background: #171c23;
+    background: var(--float-hover);
     border: 1px solid rgb(255 255 255 / 0.14);
     box-shadow:
       0 28px 48px -14px rgb(0 0 0 / 0.85),

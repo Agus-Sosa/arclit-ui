@@ -67,7 +67,7 @@ export default function Examples({ page = false }) {
         />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[14%] bg-gradient-to-t from-[#0c0f13] via-[#0c0f13]/70 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[14%] bg-gradient-to-t from-[#050709] via-[#050709]/70 to-transparent"
         />
         <span className="absolute right-4 bottom-4 inline-flex items-center gap-1.5 rounded-lg bg-black/60 px-3 py-1.5 text-[13px] font-medium text-white backdrop-blur-sm transition-colors group-hover:text-glow">
           {t.open}

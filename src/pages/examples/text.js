@@ -47,6 +47,9 @@ export const exampleText = {
       filters: 'Filtros', client: 'Cliente', all: 'Todos', stateLabel: 'Estado', filterStates: ['Todos', 'En curso', 'Revisión'],
       activityTitle: 'Actividad', activitySub: 'Lo último, arriba', activityLabel: 'Actividad del equipo',
       goTo: 'Ir a', actions: 'Acciones', paletteLabel: 'Buscar en el tablero',
+      newTitle: 'Nuevo proyecto', newDesc: 'Le ponés un nombre y un cliente; el resto se completa después.', projectName: 'Nombre del proyecto', create: 'Crear proyecto', cancel: 'Cancelar',
+      created: 'Proyecto creado', createdText: (name) => `«${name}» ya está en la lista.`, rowMenu: ['Abrir', 'Duplicar', 'Archivar'], archived: (name) => `Archivaste «${name}»`, duplicated: (name) => `Duplicaste «${name}»`,
+      detailState: 'Estado', detailDue: 'Entrega', detailTeam: 'Equipo', detailTags: 'Etiquetas', detailProgress: 'Avance', tags: ['Web', 'Diseño', 'Cliente nuevo'], newState: 'En curso',
     },
     ajustes: {
       role: 'Administrador',
@@ -64,6 +67,9 @@ export const exampleText = {
       rows: [['Resumen semanal', 'Un correo cada lunes con lo que cambió.'], ['Menciones', 'Cuando alguien te nombra en un comentario.'], ['Novedades del producto', 'Funciones nuevas y mejoras.']],
       plan: 'Tu plan', planSub: 'Se renueva el 28 de diciembre.', planName: 'Equipo', planPopover: 'Qué incluye el plan Equipo', whatsIncluded: '¿Qué incluye?', planTitle: 'Plan Equipo',
       planItems: ['10 sitios', '500.000 visitas al mes', 'Objetivos y alertas', 'Soporte por correo'], active: 'Activo', monthVisits: 'Visitas del mes', sites: 'Sitios',
+      securityTitle: 'Seguridad', securitySub: 'Cuánto cuidás el acceso a tu cuenta.', idle: 'Cerrar sesión por inactividad', minutes: (n) => `${n} min`, attempts: 'Intentos de ingreso permitidos',
+      deleteTitle: 'Eliminar la cuenta', deleteText: 'Se borran tus sitios y tus informes. No se puede deshacer.', deleteAction: 'Eliminar cuenta', deleteAsk: '¿Eliminar tu cuenta?', deleteBody: 'Se borran tus sitios, tus informes y tus claves. No hay vuelta atrás.', deleteConfirm: 'Sí, eliminarla', cancel: 'Cancelar',
+      frequency: 'Cada cuánto avisarte', frequencies: ['Al instante', 'Una vez al día', 'Una vez por semana'], removeTip: 'Vuelve a mostrar tus iniciales', saved: 'Cambios guardados', savedText: 'Tu perfil ya está al día.', deleted: 'Cuenta eliminada', deletedText: 'Es un ejemplo: no se borró nada.',
     },
     agenda: {
       label: 'Turnos', brand: 'turnos', nav: ['Agenda', 'Pacientes', 'Informes', 'Ajustes'],
@@ -86,6 +92,8 @@ export const exampleText = {
       alertTitle: 'Camila Soto está en sala', alertText: 'Su turno de las 11:15 con la Dra. Paz puede empezar.',
       tableLabel: 'Turnos de hoy', tableDescription: 'Ordenados por hora', tableSearch: 'Buscar paciente…', confirm: 'Confirmar', cancelTurns: 'Cancelar turnos',
       patients: 'Pacientes', actions: 'Acciones', viewWeek: 'Ver la semana', paletteLabel: 'Ir a un paciente o una acción',
+      newTurnTitle: 'Reservar un turno', newTurnDesc: 'Elegí quién viene, con quién y cuándo.', dateLabel: 'Fecha', pickDate: 'Elegí un día', mode: 'Modalidad', modes: ['Presencial', 'Virtual'], notes: 'Notas', cancel: 'Cancelar',
+      booked: 'Turno reservado', bookedText: 'Le avisamos al paciente por correo.', rowMenu: ['Confirmar', 'Reprogramar', 'Cancelar turno'], rowDone: (what, name) => `${what}: ${name}`,
     },
   },
   en: {
@@ -131,6 +139,9 @@ export const exampleText = {
       filters: 'Filters', client: 'Client', all: 'All', stateLabel: 'Status', filterStates: ['All', 'In progress', 'Review'],
       activityTitle: 'Activity', activitySub: 'Latest first', activityLabel: 'Team activity',
       goTo: 'Go to', actions: 'Actions', paletteLabel: 'Search the dashboard',
+      newTitle: 'New project', newDesc: 'Give it a name and a client; the rest gets filled in later.', projectName: 'Project name', create: 'Create project', cancel: 'Cancel',
+      created: 'Project created', createdText: (name) => `“${name}” is now in the list.`, rowMenu: ['Open', 'Duplicate', 'Archive'], archived: (name) => `You archived “${name}”`, duplicated: (name) => `You duplicated “${name}”`,
+      detailState: 'Status', detailDue: 'Due', detailTeam: 'Team', detailTags: 'Tags', detailProgress: 'Progress', tags: ['Web', 'Design', 'New client'], newState: 'In progress',
     },
     ajustes: {
       role: 'Administrator',
@@ -148,6 +159,9 @@ export const exampleText = {
       rows: [['Weekly summary', 'An email every Monday with what changed.'], ['Mentions', 'When someone names you in a comment.'], ['Product news', 'New features and improvements.']],
       plan: 'Your plan', planSub: 'Renews on December 28.', planName: 'Team', planPopover: 'What the Team plan includes', whatsIncluded: 'What’s included?', planTitle: 'Team plan',
       planItems: ['10 sites', '500,000 visits a month', 'Goals and alerts', 'Email support'], active: 'Active', monthVisits: 'Visits this month', sites: 'Sites',
+      securityTitle: 'Security', securitySub: 'How closely you guard access to your account.', idle: 'Sign out when idle', minutes: (n) => `${n} min`, attempts: 'Sign-in attempts allowed',
+      deleteTitle: 'Delete the account', deleteText: 'Your sites and reports are erased. This can’t be undone.', deleteAction: 'Delete account', deleteAsk: 'Delete your account?', deleteBody: 'Your sites, reports and keys are erased. There is no way back.', deleteConfirm: 'Yes, delete it', cancel: 'Cancel',
+      frequency: 'How often to notify you', frequencies: ['Right away', 'Once a day', 'Once a week'], removeTip: 'Shows your initials again', saved: 'Changes saved', savedText: 'Your profile is up to date.', deleted: 'Account deleted', deletedText: 'This is an example: nothing was erased.',
     },
     agenda: {
       label: 'Appointments', brand: 'appointments', nav: ['Schedule', 'Patients', 'Reports', 'Settings'],
@@ -169,6 +183,8 @@ export const exampleText = {
       alertTitle: 'Camila Soto has checked in', alertText: 'Her 11:15 appointment with Dr. Paz can start.',
       tableLabel: 'Today’s appointments', tableDescription: 'Sorted by time', tableSearch: 'Search patient…', confirm: 'Confirm', cancelTurns: 'Cancel appointments',
       patients: 'Patients', actions: 'Actions', viewWeek: 'View the week', paletteLabel: 'Go to a patient or an action',
+      newTurnTitle: 'Book an appointment', newTurnDesc: 'Choose who comes, with whom and when.', dateLabel: 'Date', pickDate: 'Pick a day', mode: 'Type', modes: ['In person', 'Online'], notes: 'Notes', cancel: 'Cancel',
+      booked: 'Appointment booked', bookedText: 'We let the patient know by email.', rowMenu: ['Confirm', 'Reschedule', 'Cancel appointment'], rowDone: (what, name) => `${what}: ${name}`,
     },
   },
 }

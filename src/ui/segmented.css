@@ -10,7 +10,7 @@
     gap: 0;
     padding: var(--pad);
     border-radius: 12px;
-    background: #10141a;
+    background: var(--float);
     border: 1px solid rgb(255 255 255 / 0.1);
   }
   .segmented[data-block] {

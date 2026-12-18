@@ -28,7 +28,7 @@ export function InstallCommand() {
   }
 
   return (
-    <div className="arc-ring rounded-[14px] border border-white/10 bg-[#0f1318] p-3">
+    <div className="arc-ring rounded-[14px] border border-white/10 bg-[var(--btn-base)] p-3">
       <div role="group" aria-label={t('install.manager')} className="flex flex-wrap gap-2">
         {managers.map((m) => (
           <Button

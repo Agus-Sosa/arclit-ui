@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
-import { CalendarClock, ChartLine, CircleCheck, Ellipsis, FileUp, FolderOpen, MessageSquare, Plus, Rocket, Search, SlidersHorizontal, UserPlus } from 'lucide-react'
-import { ActivityFeed, AvatarGroup, Button, Combobox, CommandPalette, DonutChart, Kbd, LineChart, Popover, Progress, Segmented, Stat, Table } from '../../ui.jsx'
+import { CalendarClock, ChartLine, CircleCheck, Ellipsis, FileUp, FolderKanban, FolderOpen, MessageSquare, Plus, Rocket, Search, SlidersHorizontal, UserPlus } from 'lucide-react'
+import { ActivityFeed, AvatarGroup, Badge, Button, Chip, Combobox, CommandPalette, Divider, DonutChart, Drawer, Field, Kbd, LineChart, Menu, Modal, Popover, Progress, Segmented, Stat, Table, useToast } from '../../ui.jsx'
 import { Sidebar, SidebarUser } from '../../nav/sidebar/Sidebar.jsx'
 import { demoBrand, demoGroups, demoMark } from '../docs/sidebarDemo.jsx'
 import LanguageSwitch from '../LanguageSwitch.jsx'
@@ -79,7 +79,9 @@ const panel = 'min-w-0 rounded-[14px] bg-surface p-5 shadow-[inset_0_0_0_1px_rgb
 export default function Tablero() {
   const { locale } = useSiteLanguage()
   const T = exampleText[locale].tablero
-  const projects = useMemo(() => buildProjects(T), [T])
+  const { toast } = useToast()
+  const [added, setAdded] = useState([]) // los proyectos que se crean o duplican acá, arriba de los de siempre
+  const projects = useMemo(() => [...added, ...buildProjects(T)], [T, added])
   const columns = useMemo(() => buildColumns(T), [T])
   const clients = useMemo(() => [...new Set(projects.map((p) => p.client))].sort().map((c) => ({ value: c, label: c })), [projects])
   const progress = progressValues.map((value, i) => ({ label: T.week(i + 1), value }))
@@ -91,6 +93,24 @@ export default function Tablero() {
   const [searching, setSearching] = useState(false)
   const [client, setClient] = useState(null)
   const [state, setState] = useState('todos')
+  const [creating, setCreating] = useState(false)
+  const [newName, setNewName] = useState('')
+  const [newClient, setNewClient] = useState(null)
+  const [detail, setDetail] = useState(null)
+
+  const addProject = (name, client) => {
+    setAdded((list) => [{ id: 100 + list.length, name, client, state: T.newState, due: '—', people: [team.ana], done: 0, lit: false }, ...list])
+    return name
+  }
+  const create = () => {
+    const name = newName.trim()
+    if (!name) return
+    addProject(name, newClient || clients[0].value)
+    setCreating(false)
+    setNewName('')
+    setNewClient(null)
+    toast({ title: T.created, description: T.createdText(name), tone: 'lit' })
+  }
 
   // Ctrl K (o Cmd K) abre la paleta.
   useEffect(() => {
@@ -110,7 +130,7 @@ export default function Tablero() {
         heading: T.goTo,
         items: sidebarGroups.flatMap((g) => g.items).map((i) => ({ id: i.id, label: i.label, icon: i.icon, onSelect: () => setItem(i.id) })),
       },
-      { heading: T.actions, items: [{ id: 'new', label: T.newProject, icon: Plus, shortcut: ['N'] }] },
+      { heading: T.actions, items: [{ id: 'new', label: T.newProject, icon: Plus, shortcut: ['N'], onSelect: () => setCreating(true) }] },
     ],
     [T],
   )
@@ -154,7 +174,7 @@ export default function Tablero() {
                 { value: 'trimestre', label: T.periods[2] },
               ]}
             />
-            <Button shape="rect" size="sm">
+            <Button shape="rect" size="sm" onClick={() => setCreating(true)}>
               <Plus size={16} />
               {T.newProject}
             </Button>
@@ -217,9 +237,20 @@ export default function Tablero() {
             columns={columns}
             rows={projects}
             rowActions={(p) => (
-              <Button variant="ghost" shape="circle" size="xs" aria-label={T.moreOf(p.name)}>
-                <Ellipsis size={16} />
-              </Button>
+              <Menu
+                label={<Ellipsis size={16} />}
+                triggerLabel={T.moreOf(p.name)}
+                shape="circle"
+                size="xs"
+                chevron={false}
+                align="end"
+                items={[
+                  { id: 'open', label: T.rowMenu[0], onSelect: () => setDetail(p) },
+                  { id: 'copy', label: T.rowMenu[1], onSelect: () => { addProject(p.name, p.client); toast({ title: T.duplicated(p.name) }) } },
+                  { separator: true },
+                  { id: 'archive', label: T.rowMenu[2], onSelect: () => toast({ title: T.archived(p.name) }) },
+                ]}
+              />
             )}
           />
           <section className={panel} aria-label={T.activityTitle}>
@@ -228,6 +259,55 @@ export default function Tablero() {
             <ActivityFeed label={T.activityLabel} items={activity} />
           </section>
         </div>
+
+        <Modal
+          open={creating}
+          onClose={() => setCreating(false)}
+          title={T.newTitle}
+          description={T.newDesc}
+          icon={FolderKanban}
+          footer={
+            <>
+              <Button variant="off" shape="rect" onClick={() => setCreating(false)}>{T.cancel}</Button>
+              <Button shape="rect" onClick={create} disabled={!newName.trim()}>{T.create}</Button>
+            </>
+          }
+        >
+          <div className="grid gap-5">
+            <Field label={T.projectName} value={newName} onChange={(e) => setNewName(e.target.value)} data-autofocus />
+            <Combobox label={T.client} options={clients} value={newClient} onChange={setNewClient} placeholder={T.all} />
+          </div>
+        </Modal>
+
+        <Drawer open={!!detail} onClose={() => setDetail(null)} title={detail?.name ?? ''} description={detail?.client} icon={FolderOpen}>
+          {detail && (
+            <div className="grid gap-5">
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-sm text-muted">{T.detailState}</span>
+                <Badge tone={detail.lit ? 'lit' : 'neutral'} dot={detail.lit}>{detail.state}</Badge>
+              </div>
+              <Progress value={detail.done} label={T.detailProgress} showValue />
+              <Divider />
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-sm text-muted">{T.detailDue}</span>
+                <span className="text-white">{detail.due}</span>
+              </div>
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-sm text-muted">{T.detailTeam}</span>
+                <AvatarGroup label={T.teamOf(detail.name)} size="sm" max={4} people={detail.people} />
+              </div>
+              <Divider />
+              <div className="grid gap-2">
+                <span className="text-sm text-muted">{T.detailTags}</span>
+                <div className="flex flex-wrap gap-2">
+                  {T.tags.map((tag, i) => (
+                    <Chip key={tag} tone={i === 0 ? 'glow' : 'neutral'}>{tag}</Chip>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+        </Drawer>
 
         <CommandPalette open={searching} onClose={() => setSearching(false)} groups={paletteGroups} label={T.paletteLabel} />
       </main>

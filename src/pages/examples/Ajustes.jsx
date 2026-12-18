@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { BellRing, CreditCard, KeyRound, Shield, UserRound } from 'lucide-react'
-import { Avatar, Badge, Button, Combobox, EmptyState, Field, Popover, Progress, Segmented, Select, Switch, Textarea } from '../../ui.jsx'
+import { BellRing, CreditCard, KeyRound, Shield, TriangleAlert, UserRound } from 'lucide-react'
+import { Avatar, Badge, Button, Combobox, ConfirmModal, Divider, EmptyState, Field, NumberField, Popover, Progress, RadioGroup, Segmented, Select, Slider, Switch, Textarea, Tooltip, useToast } from '../../ui.jsx'
 import { Sidebar, SidebarUser } from '../../nav/sidebar/Sidebar.jsx'
 import { demoBrand, demoMark } from '../docs/sidebarDemo.jsx'
 import { useSiteLanguage } from '../SiteLanguage.jsx'
@@ -49,6 +49,11 @@ export default function Ajustes() {
   const zones = zoneIds.map((value, i) => ({ value, label: T.zones[i] }))
   const [item, setItem] = useState('perfil')
   const [tab, setTab] = useState('general')
+  const { toast } = useToast()
+  const [frequency, setFrequency] = useState('dia')
+  const [idle, setIdle] = useState(30)
+  const [attempts, setAttempts] = useState(5)
+  const [deleting, setDeleting] = useState(false)
 
   return (
     <div data-example className="flex min-h-screen gap-4 p-4">
@@ -93,9 +98,11 @@ export default function Ajustes() {
                   <Button variant="off" shape="rect" size="sm">
                     {T.changePhoto}
                   </Button>
-                  <Button variant="ghost" shape="rect" size="sm">
-                    {T.remove}
-                  </Button>
+                  <Tooltip label={T.removeTip} side="bottom">
+                    <Button variant="ghost" shape="rect" size="sm">
+                      {T.remove}
+                    </Button>
+                  </Tooltip>
                 </div>
               </div>
               <div className="grid grid-cols-[minmax(0,1fr)] gap-5 sm:grid-cols-2">
@@ -109,7 +116,7 @@ export default function Ajustes() {
                 <Button variant="off" shape="rect">
                   {T.discard}
                 </Button>
-                <Button shape="rect">{T.save}</Button>
+                <Button shape="rect" onClick={() => toast({ title: T.saved, description: T.savedText, tone: 'lit' })}>{T.save}</Button>
               </div>
             </Card>
               <Card title={T.keys} description={T.keysSub}>
@@ -117,6 +124,20 @@ export default function Ajustes() {
                   {T.keysText}
                 </EmptyState>
               </Card>
+            <Card title={T.securityTitle} description={T.securitySub}>
+              <div className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+                <Slider label={T.idle} min={5} max={60} step={5} value={idle} onChange={setIdle} format={T.minutes} />
+                <NumberField label={T.attempts} min={3} max={10} value={attempts} onChange={setAttempts} className="sm:w-40" />
+              </div>
+              <Divider />
+              <div data-tone="danger">
+                <Row title={T.deleteTitle} text={T.deleteText}>
+                  <Button variant="off" shape="rect" size="sm" onClick={() => setDeleting(true)}>
+                    {T.deleteAction}
+                  </Button>
+                </Row>
+              </div>
+            </Card>
           </div>
 
           <div className="grid gap-5">
@@ -132,6 +153,17 @@ export default function Ajustes() {
                   <Switch aria-label={T.rows[2][0]} />
                 </Row>
               </div>
+              <Divider />
+              <RadioGroup
+                label={T.frequency}
+                value={frequency}
+                onChange={setFrequency}
+                options={[
+                  { value: 'ya', label: T.frequencies[0] },
+                  { value: 'dia', label: T.frequencies[1] },
+                  { value: 'semana', label: T.frequencies[2] },
+                ]}
+              />
             </Card>
 
             <Card title={T.plan} description={T.planSub}>
@@ -167,6 +199,21 @@ export default function Ajustes() {
           </div>
         </div>
       </main>
+
+      <ConfirmModal
+        open={deleting}
+        tone="danger"
+        icon={TriangleAlert}
+        title={T.deleteAsk}
+        description={T.deleteBody}
+        confirmLabel={T.deleteConfirm}
+        cancelLabel={T.cancel}
+        onCancel={() => setDeleting(false)}
+        onConfirm={() => {
+          setDeleting(false)
+          toast({ title: T.deleted, description: T.deletedText })
+        }}
+      />
     </div>
   )
 }

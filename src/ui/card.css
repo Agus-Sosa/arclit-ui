@@ -86,7 +86,7 @@
     overflow: hidden;
     margin: -1.25rem -1.25rem 0;
     border-radius: calc(var(--r-lg) - 1px) calc(var(--r-lg) - 1px) 0 0;
-    background-color: #0a0d11;
+    background-color: var(--surface);
   }
   .card-media img {
     display: block;
@@ -106,7 +106,7 @@
     background:
       radial-gradient(70% 90% at 50% 125%, rgb(var(--glow) / 0.85), transparent 70%),
       radial-gradient(50% 60% at 15% 10%, rgb(190 228 255 / 0.18), transparent 70%),
-      linear-gradient(160deg, #141a22, #0b0e12);
+      linear-gradient(160deg, var(--btn-base-strong), var(--surface));
   }
   /* El fundido de abajo, entre la imagen y el color de la tarjeta. Suave por defecto; fuerte la deja casi perdida. */
   .card-media-shade {

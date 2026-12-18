@@ -187,7 +187,7 @@ export default function Landing() {
           className="relative mb-20 overflow-hidden rounded-[20px] px-6 py-14 text-center shadow-[inset_0_0_0_1px_rgb(255_255_255/0.12)] sm:px-12 sm:py-20"
           style={{ background: 'var(--fill-strong)' }}
         >
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0c0f13]/70 via-transparent to-transparent" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#050709]/70 via-transparent to-transparent" />
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-[15%] bottom-0 h-px bg-gradient-to-r from-transparent via-[rgb(var(--glow-light))] to-transparent" />
           <div className="relative">
             <h2 id="cierre-titulo" className="m-0 mx-auto max-w-xl text-4xl text-balance font-semibold tracking-tight text-white sm:text-5xl">

@@ -29,7 +29,7 @@ export function Stamp({ version, name, source, file, className, ...props }) {
   return (
     <span
       title={file ? `SHA-256 de ${file} (primeros 7 caracteres)` : undefined}
-      className={cx('inline-flex overflow-hidden rounded-full border border-white/15 bg-[#10141a] font-mono text-[11px]', className)}
+      className={cx('inline-flex overflow-hidden rounded-full border border-white/15 bg-[var(--float)] font-mono text-[11px]', className)}
       {...props}
     >
       <span className="px-2.5 py-1 text-glow">{version}</span>

@@ -95,7 +95,7 @@ export function CodeBlock({ code, attached = false, className = '' }) {
     <div className={`relative ${className}`}>
       <pre
         className={`overflow-x-auto p-5 pr-16 font-mono text-[13px] leading-7 text-fg ${
-          attached ? 'border-t border-white/10 bg-[#0c1014]' : 'rounded-2xl border border-white/10 bg-black/40'
+          attached ? 'border-t border-white/10 bg-[var(--float)]' : 'rounded-2xl border border-white/10 bg-black/40'
         }`}
       >
         <code>{highlight(dc(code))}</code>

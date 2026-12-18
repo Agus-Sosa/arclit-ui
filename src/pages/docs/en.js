@@ -1396,4 +1396,6 @@ export default {
   "Qué trae cada versión": "What each version brings",
   "Anterior": "Previous",
   "Anterior y siguiente": "Previous and next",
+  "Los grises de fondo y de los componentes son más oscuros, para que la luz violeta resalte más. El texto gris y los colores de la luz no cambian.": "The grays of the background and the components are darker, so the violet light stands out more. The gray text and the light colors don't change.",
+  "Las capas que flotan (menús, calendario, paleta de comandos, campos) usan dos variables nuevas, --float y --float-hover, y siguen la paleta en lugar de tener un gris fijo.": "Floating layers (menus, calendar, command palette, fields) use two new variables, --float and --float-hover, and follow the palette instead of a fixed gray.",
 }
