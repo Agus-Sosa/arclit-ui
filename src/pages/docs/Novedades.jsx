@@ -13,7 +13,15 @@ export default function Novedades() {
     <>
       <PageHeader title={d("Novedades")}>{d("Qué trae cada versión de Arclit, de la más nueva a la más vieja.")}</PageHeader>
 
-      <Section n="01" title="0.1.4" note={d("18 de diciembre de 2026")} layout="stack">
+      <Section n="01" title="0.1.5" note={d("18 de diciembre de 2026")} layout="stack">
+        <Release>
+          <li>{d("La isla dinámica ya es parte del paquete: import { Island } from 'arclit/nav'. Recibe el logo y las filas del menú por props, y cada fila puede ser un enlace directo o una sección con una tarjeta por página.")}</li>
+          <li>{d("La isla trae su propia capa que oscurece y desenfoca la página mientras está abierta (se apaga con backdrop={false}).")}</li>
+        </Release>
+        <CodeBlock code={`pnpm add arclit@0.1.5`} />
+      </Section>
+
+      <Section n="02" title="0.1.4" note={d("18 de diciembre de 2026")} layout="stack">
         <Release>
           <li>{d("Ahora podés usar Arclit en un proyecto que ya tiene Tailwind y su propia tipografía: el CSS del paquete no trae reset ni variables de tema globales, y sus utilidades van en una capa que las clases de tu proyecto pisan. Importá arclit/styles.css antes que tu propio CSS.")}</li>
           <li>{d("Las tipografías de Arclit pasaron a variables con nombre propio (--arc-font-sans, --arc-font-mono y --arc-font-display), para no pisar las de tu proyecto.")}</li>
@@ -23,7 +31,7 @@ export default function Novedades() {
         <CodeBlock code={`pnpm add arclit@0.1.4`} />
       </Section>
 
-      <Section n="02" title="0.1.3" note={d("18 de diciembre de 2026")} layout="stack">
+      <Section n="03" title="0.1.3" note={d("18 de diciembre de 2026")} layout="stack">
         <Release>
           <li>{d("Barra inferior (BottomBar): la navegación de los celulares, con íconos, un botón central destacado y una luz que se desliza de un elemento al siguiente.")}</li>
           <li>{d("El panel lateral acepta side=\"bottom\": una hoja que sube desde abajo, pensada para celulares.")}</li>
@@ -34,7 +42,7 @@ export default function Novedades() {
         <CodeBlock code={`pnpm add arclit@0.1.3`} />
       </Section>
 
-      <Section n="03" title="0.1.2" note={d("17 de diciembre de 2026")} layout="stack">
+      <Section n="04" title="0.1.2" note={d("17 de diciembre de 2026")} layout="stack">
         <Release>
           <li>{d("Los grises de fondo y de los componentes son más oscuros, para que la luz violeta resalte más. El texto gris y los colores de la luz no cambian.")}</li>
           <li>{d("Las capas que flotan (menús, calendario, paleta de comandos, campos) usan dos variables nuevas, --float y --float-hover, y siguen la paleta en lugar de tener un gris fijo.")}</li>
@@ -42,7 +50,7 @@ export default function Novedades() {
         <CodeBlock code={`pnpm add arclit@0.1.2`} />
       </Section>
 
-      <Section n="04" title="0.1.1" note={d("17 de diciembre de 2026")} layout="stack">
+      <Section n="05" title="0.1.1" note={d("17 de diciembre de 2026")} layout="stack">
         <Release>
           <li>{d("El panel lateral se rediseñó: la luz llega hasta el borde, el arco inferior se enciende al abrir, el lado por donde entra lleva un filo de luz y las divisiones se desvanecen hacia los costados.")}</li>
           <li>{d("El panel lateral acepta una prop icon, que muestra un ícono en un círculo con luz, como el del Modal.")}</li>
@@ -51,7 +59,7 @@ export default function Novedades() {
         <CodeBlock code={`pnpm add arclit@0.1.1`} />
       </Section>
 
-      <Section n="05" title="0.1.0" note={d("17 de diciembre de 2026")} layout="stack">
+      <Section n="06" title="0.1.0" note={d("17 de diciembre de 2026")} layout="stack">
         <Release>
           <li>{d("Primera versión pública en npm, con licencia MIT.")}</li>
           <li>{d("Componentes con luz que sube desde abajo y un borde con arco de luz.")}</li>

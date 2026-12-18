@@ -17,6 +17,8 @@ const behaviors = localized(() => ([
   [d("Teclado"), d("Tab la abre (solo el foco de teclado, no los clics). Escape la cierra.")],
   [d("Toque"), d("El botón grande abre y cierra. Tocar afuera la cierra.")],
   [d("Scroll"), d("Al bajar sube y sale de la pantalla; al subir (o al volver al inicio) vuelve. Abierta, no se esconde.")],
+  [d("Filas"), d("Cada fila de items es un enlace directo ({ to, label, desc }) o una sección ({ key, label, base, items }) que se abre con una tarjeta por página. Las secciones pueden repartir sus páginas en pestañas con groups.")],
+  [d("Fondo"), d("Mientras está abierta, la página se oscurece y se desenfoca. Con backdrop={false} no pasa.")],
 ]))
 
 export default function Isla() {
@@ -25,8 +27,21 @@ export default function Isla() {
       <PageHeader title={d("Isla dinámica")} stamp={{ version: 'v2', name: 'isla', file: 'src/nav/island/ (Island.jsx + islandData.js + island.css)', source: islandSource }}>{d("Es la barra de esta página. Flota arriba, en reposo muestra el logo y la pantalla donde estás, y se agranda cuando pasás el mouse.")}</PageHeader>
 
       <Section n="01" title={d("Abierta")} layout="stack"
-        code={`<Island />   // va una vez, en la raíz de la app (App.jsx)
-// Es parte de este sitio: todavía no está en el paquete.`}
+        code={`import { Island } from 'arclit/nav'
+
+// va una vez, en la raíz de la app (App.jsx)
+<Island
+  brand={<Link to="/">Mi app</Link>}
+  items={[
+    { to: '/', label: 'Inicio', desc: 'La portada' },
+    { to: '/precios', label: 'Precios', desc: 'Planes y pagos' },
+    // una sección: al tocarla, muestra una tarjeta por página
+    {
+      key: 'docs', label: 'Documentación', base: '/docs', overview: '/docs',
+      items: [{ to: '/docs/instalar', label: 'Instalar', desc: 'El comando', icon: Download }],
+    },
+  ]}
+/>`}
       >
         <Preview className="py-12">
           <IslandPreview />

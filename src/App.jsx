@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { Link } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
-import Island from './nav/island/Island.jsx'
+import SiteIsland from './pages/docs/SiteIsland.jsx'
 import { usePhone } from './usePhone.js'
 import SiteHeader from './pages/SiteHeader.jsx'
 import { SiteLanguage, useSiteLanguage } from './pages/SiteLanguage.jsx'
@@ -97,9 +97,8 @@ function AppBody() {
       {/* La isla acompaña a la documentación (en un celular, la navegación es la barra inferior de DocsLayout). La portada lleva su propia barra, y los ejemplos son sitios aparte. */}
       {inDocs && (
         <>
-          {/* Capa que difumina y oscurece la página mientras la isla está abierta (solo se ve, no recibe clics). */}
-          <div className="island-backdrop" aria-hidden="true" />
-          {!phone && <Island />}
+          {/* La isla trae su capa que difumina y oscurece la página mientras está abierta. */}
+          {!phone && <SiteIsland />}
         </>
       )}
       {inExamples && (

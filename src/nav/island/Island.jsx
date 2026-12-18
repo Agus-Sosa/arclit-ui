@@ -2,9 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react'
 import { NavLink, useLocation } from 'react-router-dom'
 import Tabs, { panelId, tabId } from '../tabs/Tabs.jsx'
-import { groupFor, home, sectionFor, sections } from './islandData.js'
 import { useT } from '../../ui/Language.jsx'
-import { d } from '../../pages/docs/i18n.js'
 
 // Tiempo de gracia antes de cerrar al sacar el mouse: corto, pero evita que se cierre por rozar el borde.
 const CLOSE_DELAY_MS = 120
@@ -13,8 +11,23 @@ const SELECT_CLOSE_DELAY_MS = 180
 
 /**
  * Barra de navegación en forma de "isla": cerrada es una píldora con el logo y la pantalla actual;
- * al abrirse crece hasta ser un rectángulo con el menú adentro, y al tocar una sección (Componentes,
- * Navegación…) se agranda de nuevo y muestra una tarjeta por cada página de esa sección.
+ * al abrirse crece hasta ser un rectángulo con el menú adentro. Cada fila del menú es un enlace directo o una
+ * sección: al tocar una sección, la isla se agranda de nuevo y muestra una tarjeta por cada página.
+ *
+ * Props:
+ * - brand:    lo que va a la izquierda (el logo, normalmente un enlace al inicio). Al tocarlo, la isla se cierra
+ * - items:    las filas del menú, en orden. Cada una es:
+ *             - un enlace: { to, label, desc?, end? }  (`end`: solo cuenta como actual en esa dirección exacta;
+ *               el de '/' lo lleva solo)
+ *             - una sección: { key, label, desc?, base, overview?, groups?, items }
+ *               · base:     el comienzo de las direcciones de la sección (así la isla sabe en cuál estás)
+ *               · overview: la dirección del resumen de la sección; si no hay, no aparece "Ver todo"
+ *               · groups:   [{ key, label }] para repartir las páginas en pestañas (si son muchas)
+ *               · items:    [{ to, label, desc?, icon, group? }]; una página sin `group` va arriba, junto a "Ver todo"
+ * - label:    el nombre accesible de la barra
+ * - backdrop: oscurece y desenfoca la página mientras la isla está abierta (por defecto, sí)
+ *
+ * Usa react-router-dom: va dentro del enrutador, una sola vez, en la raíz de la app.
  *
  * Reglas (`open` dice si está abierta y `view` cuál de las vistas se ve: 'menu' o la clave de una sección):
  * - Mouse: al entrar se abre; al salir se cierra con una demora, salvo que esté "fijada".
@@ -26,7 +39,7 @@ const SELECT_CLOSE_DELAY_MS = 180
  * - Scroll: al bajar se esconde arriba; al subir (o al volver al inicio) vuelve. Abierta, no se esconde.
  * - Al cerrarse vuelve a la vista del menú (después de la animación).
  */
-export default function Island() {
+export default function Island({ brand, items = [], label, backdrop = true, className = '' }) {
   const t = useT()
   const { pathname } = useLocation()
   const ref = useRef(null)
@@ -42,12 +55,22 @@ export default function Island() {
   const [away, setAway] = useState(false) // escondida arriba porque se está bajando con el scroll
   const [heights, setHeights] = useState({})
   const [picked, setPicked] = useState({}) // la pestaña elegida de cada sección: { components: 'entrada' }
+  const [closedWidth, setClosedWidth] = useState(0) // el ancho que necesita la isla cerrada, medido
+  const headRef = useRef(null)
 
-  const activeSection = sectionFor(pathname)
-  const current = activeSection ?? home
+  const isSection = (item) => Array.isArray(item.items)
+  const sections = items.filter(isSection)
+  const exact = (item) => item.end ?? item.to === '/'
+  const linkIsCurrent = (item) =>
+    exact(item) ? pathname === item.to : pathname === item.to || pathname.startsWith(`${item.to}/`)
+  const activeSection = sections.find((s) => pathname === s.base || pathname.startsWith(`${s.base}/`))
+  const activeLink = items.find((item) => !isSection(item) && linkIsCurrent(item))
+  const current = activeSection ?? activeLink ?? items.find((item) => !isSection(item)) ?? items[0] ?? { label: '' }
+  // El grupo de la página donde estás (para abrir la sección en la pestaña que corresponde).
+  const groupFor = (section) => section.items.find((item) => item.to === pathname)?.group
 
   // La pestaña de una sección: la que elegiste; si no, la del grupo de la página donde estás; si no, la primera.
-  const groupOf = (s) => picked[s.key] ?? groupFor(s, pathname) ?? s.groups?.[0]?.key
+  const groupOf = (s) => picked[s.key] ?? groupFor(s) ?? s.groups?.[0]?.key
   // Las páginas que se muestran: solo las del grupo activo (con muchas páginas, la lista entera haría scrollear).
   const itemsOf = (s) => (s.groups ? s.items.filter((item) => item.group === groupOf(s)) : s.items)
   // Las páginas sin grupo (como Instalación) van arriba, junto a "Ver todo".
@@ -95,6 +118,25 @@ export default function Island() {
     }, 600)
     return () => clearTimeout(t)
   }, [open])
+
+  // Mide el ancho que necesita la isla cerrada (logo + nombre de la pantalla + márgenes) y no baja de 15rem:
+  // así un nombre largo no se corta, y al cambiar de pantalla el ancho se anima.
+  useLayoutEffect(() => {
+    const head = headRef.current
+    if (!head) return undefined
+    const measure = () => {
+      const kids = [...head.children]
+      const style = getComputedStyle(head)
+      const gap = parseFloat(style.columnGap) || 0
+      const pad = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight)
+      const natural = kids.reduce((sum, el) => sum + el.offsetWidth, 0) + gap * Math.max(kids.length - 1, 0) + pad + 3 // 3: el borde
+      setClosedWidth(Math.ceil(natural))
+    }
+    measure()
+    const ro = new ResizeObserver(measure)
+    ;[...head.children].forEach((el) => ro.observe(el))
+    return () => ro.disconnect()
+  }, [current.label, brand])
 
   // Mide cada vista: el alto de la isla se anima hasta el alto real de la vista que se muestra.
   useLayoutEffect(() => {
@@ -147,6 +189,8 @@ export default function Island() {
   const tucked = away && !open
 
   return (
+    <>
+    {backdrop && <div className="island-backdrop" aria-hidden="true" />}
     <div
       className={`pointer-events-none fixed inset-x-0 top-5 z-50 flex justify-center px-4 transition-transform duration-300 ease-out motion-reduce:transition-none ${
         tucked ? '-translate-y-24' : 'translate-y-0'
@@ -154,10 +198,11 @@ export default function Island() {
     >
       <nav
         ref={ref}
-        aria-label={t('nav.main')}
+        aria-label={label ?? t('nav.main')}
         data-open={open}
         data-view={view}
-        className="island pointer-events-auto"
+        style={closedWidth > 240 ? { '--island-closed': `${closedWidth}px` } : undefined}
+        className={`island pointer-events-auto ${className}`.trim()}
         onPointerEnter={(e) => {
           if (e.pointerType !== 'mouse') return
           hovering.current = true
@@ -187,15 +232,13 @@ export default function Island() {
           }
         }}
       >
-        <div className="island-head">
-          <NavLink
-            to="/"
-            onClick={onNavigate}
-            aria-label={t('nav.home')}
-            className="font-display text-base font-bold tracking-tight text-white"
-          >
-            arc<span className="text-glow">lit</span>
-          </NavLink>
+        <div ref={headRef} className="island-head">
+          {brand && (
+            // Tocar el logo lleva al inicio: la isla se cierra igual que al elegir una página.
+            <span className="island-brand" onClickCapture={onNavigate}>
+              {brand}
+            </span>
+          )}
 
           {/* Todo este bloque es un solo botón grande: tocar el nombre de la pantalla abre y cierra. */}
           <button
@@ -203,7 +246,7 @@ export default function Island() {
             className="island-trigger"
             aria-expanded={open}
             aria-controls="island-panel"
-            aria-label={open ? t('menu.close') : t('nav.openIn', d(current.label))}
+            aria-label={open ? t('menu.close') : t('nav.openIn', current.label)}
             onClick={() => {
               if (open) {
                 lock.current = hovering.current
@@ -216,7 +259,7 @@ export default function Island() {
           >
             <span className="island-dot mr-2.5 ml-3 size-1.5 shrink-0 rounded-full bg-glow" aria-hidden="true" />
             <span className="text-sm text-muted" aria-hidden="true">
-              {d(current.label)}
+              {current.label}
             </span>
             <ChevronDown size={18} className="island-chevron ml-2" />
           </button>
@@ -235,34 +278,37 @@ export default function Island() {
                 inert={view !== 'menu'}
               >
                 <ul className="grid gap-1 px-2.5 pt-1 pb-3">
-                  <li className="island-item" style={{ '--i': 0 }}>
-                    <NavLink
-                      to={home.to}
-                      end
-                      onClick={onNavigate}
-                      className="island-link flex flex-col items-start rounded-2xl px-3.5 py-2.5 text-left"
-                    >
-                      <span className="text-[15px] font-medium">{d(home.label)}</span>
-                      <span className="text-[13px] opacity-70">{d(home.desc)}</span>
-                    </NavLink>
-                  </li>
-                  {sections.map((s, i) => (
-                    <li key={s.key} className="island-item" style={{ '--i': i + 1 }}>
-                      <button
-                        ref={(el) => (drillEls.current[s.key] = el)}
-                        type="button"
-                        aria-current={activeSection?.key === s.key ? 'page' : undefined}
-                        onClick={() => goTo(s.key, () => backEls.current[s.key])}
-                        className="island-link flex w-full items-center justify-between rounded-2xl px-3.5 py-2.5 text-left"
-                      >
-                        <span className="flex flex-col items-start">
-                          <span className="text-[15px] font-medium">{d(s.label)}</span>
-                          <span className="text-[13px] opacity-70">{d(s.desc)}</span>
-                        </span>
-                        <ChevronRight size={18} className="island-drill" aria-hidden="true" />
-                      </button>
-                    </li>
-                  ))}
+                  {items.map((item, i) =>
+                    isSection(item) ? (
+                      <li key={item.key} className="island-item" style={{ '--i': i }}>
+                        <button
+                          ref={(el) => (drillEls.current[item.key] = el)}
+                          type="button"
+                          aria-current={activeSection?.key === item.key ? 'page' : undefined}
+                          onClick={() => goTo(item.key, () => backEls.current[item.key])}
+                          className="island-link flex w-full items-center justify-between rounded-2xl px-3.5 py-2.5 text-left"
+                        >
+                          <span className="flex flex-col items-start">
+                            <span className="text-[15px] font-medium">{item.label}</span>
+                            {item.desc && <span className="text-[13px] opacity-70">{item.desc}</span>}
+                          </span>
+                          <ChevronRight size={18} className="island-drill" aria-hidden="true" />
+                        </button>
+                      </li>
+                    ) : (
+                      <li key={item.to} className="island-item" style={{ '--i': i }}>
+                        <NavLink
+                          to={item.to}
+                          end={exact(item)}
+                          onClick={onNavigate}
+                          className="island-link flex flex-col items-start rounded-2xl px-3.5 py-2.5 text-left"
+                        >
+                          <span className="text-[15px] font-medium">{item.label}</span>
+                          {item.desc && <span className="text-[13px] opacity-70">{item.desc}</span>}
+                        </NavLink>
+                      </li>
+                    ),
+                  )}
                 </ul>
               </div>
 
@@ -285,7 +331,7 @@ export default function Island() {
                         className="btn-ghost inline-flex h-9 items-center gap-1 rounded-full pr-3 pl-2 text-sm font-medium"
                       >
                         <ChevronLeft size={18} aria-hidden="true" />
-                        {d(s.label)}
+                        {s.label}
                       </button>
                       <div className="flex items-center">
                         {looseOf(s).map((item) => (
@@ -296,7 +342,7 @@ export default function Island() {
                             className="btn-ghost inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium"
                           >
                             <item.icon size={15} aria-hidden="true" />
-                            {d(item.label)}
+                            {item.label}
                           </NavLink>
                         ))}
                         {s.overview && (
@@ -306,7 +352,7 @@ export default function Island() {
                             onClick={onNavigate}
                             className="btn-ghost inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium"
                           >
-                            {d("Ver todo")}
+                            {t('nav.viewAll')}
                             <ArrowRight size={15} aria-hidden="true" />
                           </NavLink>
                         )}
@@ -316,10 +362,10 @@ export default function Island() {
                     {s.groups && (
                       <div className="island-item flex justify-center pb-3" style={{ '--i': 1 }}>
                         <Tabs
-                          items={s.groups.map((g) => ({ id: g.key, label: d(g.label) }))}
+                          items={s.groups.map((g) => ({ id: g.key, label: g.label }))}
                           value={groupOf(s)}
                           onChange={(id) => setPicked((prev) => ({ ...prev, [s.key]: id }))}
-                          label={t('nav.groups', d(s.label).toLowerCase())}
+                          label={t('nav.groups', s.label.toLowerCase())}
                           idPrefix={`island-${s.key}`}
                           size="sm"
                           variant="line"
@@ -343,8 +389,8 @@ export default function Island() {
                               <item.icon size={18} />
                             </span>
                             <span className="flex min-w-0 flex-col">
-                              <span className="text-[15px] font-medium">{d(item.label)}</span>
-                              <span className="text-[13px] opacity-70">{d(item.desc)}</span>
+                              <span className="text-[15px] font-medium">{item.label}</span>
+                              {item.desc && <span className="text-[13px] opacity-70">{item.desc}</span>}
                             </span>
                           </NavLink>
                         </li>
@@ -358,5 +404,6 @@ export default function Island() {
         </div>
       </nav>
     </div>
+    </>
   )
 }

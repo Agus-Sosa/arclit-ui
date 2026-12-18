@@ -7,7 +7,8 @@
     position: relative;
     isolation: isolate;
     display: block;
-    width: 15rem;
+    /* Cerrada, mide lo que necesita el contenido (la mide Island.jsx): con un logo o un nombre de pantalla largos no se corta. */
+    width: var(--island-closed, 15rem);
     max-width: calc(100vw - 2rem);
     border: 1.5px solid transparent;
     border-radius: 26px;
@@ -41,6 +42,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 1rem;
     height: 49px;
     padding: 0 6px 0 20px;
   }
@@ -238,6 +240,13 @@
 
   /* Fondo difuminado: mientras la isla está abierta, la página de atrás se desenfoca y se oscurece un poco.
      Va por debajo de la isla (z-index 50) y por encima del menú lateral de la documentación (40). */
+  /* El logo de la izquierda (lo pone quien usa la isla). */
+  .island-brand {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+  }
+
   .island-backdrop {
     position: fixed;
     inset: 0;
