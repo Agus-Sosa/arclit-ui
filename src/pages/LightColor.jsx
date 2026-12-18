@@ -64,7 +64,7 @@ export default function LightColor() {
       {/* El aro cambia de color con la luz elegida: muestra lo mismo que dice la sección. */}
       <div className="relative isolate grid min-h-[min(100%,34rem)] place-items-center py-6">
         <Ring themed className="absolute top-1/2 left-1/2 -z-10 w-[min(100%,34rem)] -translate-x-1/2 -translate-y-1/2" />
-      <pre className="m-0 w-[84%] max-w-[26rem] overflow-x-auto rounded-2xl border border-white/10 bg-[#07090c]/90 p-5 font-mono text-[13px] leading-7 text-fg backdrop-blur-sm">
+      <pre className="m-0 w-[84%] max-w-[26rem] md:w-[66%] lg:w-[84%] overflow-x-auto rounded-2xl border border-white/10 bg-[#07090c]/90 p-5 font-mono text-[13px] leading-7 text-fg backdrop-blur-sm">
         <code>
           <span className="text-muted">{t.step1}</span>
           {'\n'}
