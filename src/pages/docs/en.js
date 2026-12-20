@@ -1630,4 +1630,12 @@ export default {
   "Ciudad · Noche": "City · Night",
   "Después de la lluvia": "After the rain",
   "El asfalto devuelve cada luz de la avenida.": "The asphalt gives back every light on the avenue.",
+  "20 de diciembre de 2026": "December 20, 2026",
+  "Arreglado": "Fixed",
+  "Carrusel (Carousel y CarouselImage): imágenes que se deslizan con el dedo, el mouse o el teclado, con flechas, puntos y un pie de foto que se abre para leer la descripción.": "Carousel (Carousel and CarouselImage): images you swipe with a finger, the mouse or the keyboard, with arrows, dots and a caption that opens to show the description.",
+  "CarouselCurved: un carrusel en arco con tarjetas en perspectiva; al abrir una, el panel con el detalle aparece al lado y corre a las demás.": "CarouselCurved: an arc carousel with cards in perspective; opening one shows its detail panel beside it and pushes the others aside.",
+  "CarouselThumbs: una imagen grande con una tira de miniaturas debajo, contador y el mismo pie de foto con descripción.": "CarouselThumbs: one large image with a strip of thumbnails below, a counter and the same caption with a description.",
+  "En CarouselThumbs, al moverte con las flechas del teclado el foco ahora acompaña a la miniatura elegida.": "In CarouselThumbs, moving with the arrow keys now takes focus along to the chosen thumbnail.",
+  "En Carousel, las diapositivas que no se ven ya no se pueden alcanzar con Tab ni las lee el lector de pantalla.": "In Carousel, slides that are not visible can no longer be reached with Tab or read by a screen reader.",
+  "Los tres carruseles tienen pruebas automáticas.": "The three carousels have automated tests.",
 }

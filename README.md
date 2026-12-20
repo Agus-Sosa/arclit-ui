@@ -6,7 +6,7 @@ Componentes de interfaz para React con una idea simple: **la luz marca lo que im
 
 Todo está apagado y oscuro, salvo lo que está activo, elegido o importante. Ahí la luz sube desde abajo, y el borde se enciende con un **arco de luz**. No hay anillos de foco ni sombras duras: el foco, la selección y el hover se resuelven con luz.
 
-> Estado: en desarrollo. Versión 0.1.5: la API puede cambiar entre versiones.
+> Estado: en desarrollo. Versión 0.1.6: la API puede cambiar entre versiones.
 
 ## Instalar
 
