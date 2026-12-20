@@ -57,6 +57,7 @@ export const groups = [
       { to: '/componentes/insignia', label: 'Insignia', indent: true },
       { to: '/componentes/etiqueta', label: 'Etiqueta', indent: true },
       { to: '/componentes/tarjeta', label: 'Tarjeta', indent: true },
+      { to: '/componentes/carrusel', label: 'Carrusel', indent: true },
       { to: '/componentes/tarjeta-de-plan', label: 'Tarjeta de plan', indent: true },
       { to: '/componentes/cifra', label: 'Cifra', indent: true },
       { to: '/componentes/graficos', label: 'Gráficos', indent: true },

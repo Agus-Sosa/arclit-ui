@@ -12,6 +12,9 @@
 @import "./ui/datepicker.css";
 @import "./ui/select.css";
 @import "./ui/segmented.css";
+@import "./ui/carousel.css";
+@import "./ui/carouselcurved.css";
+@import "./ui/carouselthumbs.css";
 @import "./ui/chip.css";
 @import "./ui/rangeslider.css";
 @import "./ui/numberfield.css";

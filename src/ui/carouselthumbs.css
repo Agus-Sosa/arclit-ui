@@ -1,0 +1,256 @@
+/* Carrusel con miniaturas. Se carga desde arclit.css con @import. */
+@layer components {
+  .thumbs {
+    --thumbs-ratio: 16 / 9;
+    --thumb-w: 5rem;
+    display: grid;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .thumbs-main {
+    position: relative;
+    aspect-ratio: var(--thumbs-ratio);
+    overflow: hidden;
+    border-radius: 18px;
+    background: #000;
+    border: 1px solid rgb(255 255 255 / 0.1);
+    touch-action: pan-y;
+    user-select: none;
+  }
+  .thumbs-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.03);
+    transition:
+      opacity 0.45s ease,
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+  .thumbs-image[data-active] {
+    opacity: 1;
+    transform: none;
+  }
+  .thumbs-count {
+    position: absolute;
+    top: 0.8rem;
+    right: 0.8rem;
+    margin: 0;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid rgb(255 255 255 / 0.16);
+    background: rgb(0 0 0 / 0.5);
+    backdrop-filter: blur(8px);
+    font-family: var(--arc-font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .thumbs-count span {
+    color: var(--fg);
+  }
+
+  /* El texto sobre la imagen es una tarjeta de Arclit, pero transparente: el arco de luz en el borde, vidrio apenas
+     oscuro y la luz subiendo desde abajo. Solo la etiqueta y el título; la descripción se despliega con la "i". */
+  .thumbs-caption.arc-ring {
+    position: absolute;
+    bottom: 1rem;
+    left: 1rem;
+    display: grid;
+    gap: 0.5rem;
+    max-width: min(19rem, calc(100% - 2rem));
+    max-height: calc(100% - 2rem);
+    overflow: hidden;
+    padding: 0.65rem 0.7rem 0.7rem 0.9rem;
+    border: 1px solid rgb(255 255 255 / 0.06);
+    border-radius: var(--r-lg);
+    background: rgb(15 19 24 / 0.45);
+    backdrop-filter: blur(12px) saturate(1.2);
+    box-shadow:
+      inset 0 -34px 44px -32px rgb(var(--glow) / 0.4),
+      0 14px 30px -18px rgb(0 0 0 / 0.6);
+    color: var(--text-soft);
+    pointer-events: none;
+    animation: thumbs-in 0.5s ease both;
+  }
+  .thumbs-caption-head {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+  .thumbs-caption-titles {
+    display: grid;
+    justify-items: start;
+    gap: 0.4rem;
+    min-width: 0;
+  }
+  .thumbs-title {
+    color: #fff;
+    font-family: var(--arc-font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .thumbs-info {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    margin-left: auto;
+    padding: 0;
+    border-radius: 999px;
+    border: 1px solid rgb(255 255 255 / 0.16);
+    background: rgb(255 255 255 / 0.06);
+    color: var(--text-soft);
+    cursor: pointer;
+    pointer-events: auto;
+    transition:
+      border-color 0.25s ease,
+      background 0.25s ease,
+      color 0.25s ease;
+  }
+  .thumbs-info:hover,
+  .thumbs-caption[data-open] .thumbs-info {
+    border-color: rgb(var(--glow-light) / 0.6);
+    background: rgb(var(--glow) / 0.3);
+    color: #fff;
+  }
+  .thumbs-info:focus-visible {
+    outline: 2px solid rgb(221 214 254);
+    outline-offset: 2px;
+  }
+  .thumbs-more {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .thumbs-caption[data-open] .thumbs-more {
+    grid-template-rows: 1fr;
+  }
+  .thumbs-text {
+    min-height: 0;
+    overflow-y: auto;
+    font-size: 14px;
+    line-height: 1.5;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .thumbs-caption[data-open] .thumbs-text {
+    opacity: 1;
+  }
+
+  .thumbs-arrow {
+    position: absolute;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-top: -1.25rem;
+    border-radius: 999px;
+    border: 1px solid rgb(255 255 255 / 0.18);
+    background: rgb(0 0 0 / 0.5);
+    backdrop-filter: blur(8px);
+    color: var(--fg);
+    cursor: pointer;
+    transition:
+      opacity 0.25s ease,
+      border-color 0.25s ease;
+  }
+  .thumbs-arrow[data-side="prev"] {
+    left: 0.75rem;
+  }
+  .thumbs-arrow[data-side="next"] {
+    right: 0.75rem;
+  }
+  .thumbs-arrow:hover {
+    border-color: rgb(var(--glow-light) / 0.6);
+  }
+  .thumbs-arrow[aria-disabled="true"] {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .thumbs-arrow:focus-visible,
+  .thumbs-thumb:focus-visible {
+    outline: 2px solid rgb(221 214 254);
+    outline-offset: 2px;
+  }
+
+  /* La tira de miniaturas: la actual se enciende y las demás quedan apagadas. */
+  .thumbs-strip {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .thumbs-strip::-webkit-scrollbar {
+    display: none;
+  }
+  .thumbs-thumb {
+    position: relative;
+    flex: 0 0 var(--thumb-w);
+    aspect-ratio: 4 / 3;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    background: var(--float);
+    cursor: pointer;
+    opacity: 0.5;
+    transition:
+      opacity 0.3s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease,
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .thumbs-thumb:hover {
+    opacity: 0.85;
+  }
+  .thumbs-thumb[data-active] {
+    opacity: 1;
+    border-color: rgb(var(--glow-light) / 0.8);
+    box-shadow: 0 0 18px -4px rgb(var(--glow) / 0.9);
+    transform: translateY(-2px);
+  }
+  .thumbs-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 30rem) {
+  .thumbs-caption.arc-ring {
+    bottom: 0.6rem;
+    left: 3.1rem;
+    max-width: calc(100% - 6.2rem);
+    max-height: calc(100% - 1.2rem);
+  }
+}
+
+@keyframes thumbs-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumbs-caption.arc-ring {
+    animation: none;
+  }
+  .thumbs-image,
+  .thumbs-thumb,
+  .thumbs-arrow {
+    transition: none;
+  }
+}

@@ -16,6 +16,8 @@ import {
   Badge,
   Button,
   Calendar,
+  Carousel,
+  CarouselImage,
   Card as UiCard,
   Chip,
   DatePicker,
@@ -138,7 +140,7 @@ export default function Resumen() {
           </Card>
 
           <Card to="/componentes/calendario" title={d("Calendario")}>
-              <div className="origin-center scale-[0.55]"><Calendar defaultValue={new Date()} /></div>
+              <div className="[zoom:0.55]"><Calendar defaultValue={new Date()} /></div>
           </Card>
 
           <Card to="/componentes/campo-de-fecha" title={d("Campo de fecha")}>
@@ -240,6 +242,15 @@ export default function Resumen() {
             </div>
           </Card>
 
+          <Card to="/componentes/carrusel" title={d("Carrusel")}>
+              <div className="w-full max-w-[16rem]">
+                <Carousel label={d("Ejemplo")} controls={false}>
+                  <CarouselImage src={`${import.meta.env.BASE_URL}ejemplos/paisaje.webp`} alt="" caption={d("Paisaje")} />
+                  <CarouselImage src={`${import.meta.env.BASE_URL}ejemplos/producto.webp`} alt="" caption={d("Producto")} />
+                </Carousel>
+              </div>
+          </Card>
+
           <Card to="/componentes/etiqueta" title={d("Etiqueta")}>
               <div className="flex flex-wrap items-center justify-center gap-2.5">
                 <Chip onRemove={() => {}}>{d("Rojo")}</Chip>
@@ -254,7 +265,7 @@ export default function Resumen() {
           </Card>
 
           <Card to="/componentes/tarjeta-de-plan" title={d("Tarjeta de plan")}>
-              <div className="origin-center scale-[0.62]"><PricingCard className="w-[17rem]" name="Pro" price="$12" period="/mes" featured features={[d("Proyectos sin límite"), d("Soporte prioritario")]} action={<Button shape="rect" tabIndex={-1}>{d("Elegir")}</Button>} /></div>
+              <div className="[zoom:0.62]"><PricingCard className="w-[17rem]" name="Pro" price="$12" period={d("/mes")} featured features={[d("Proyectos sin límite"), d("Soporte prioritario")]} action={<Button shape="rect" tabIndex={-1}>{d("Elegir plan")}</Button>} /></div>
           </Card>
 
           <Card to="/componentes/cifra" title={d("Cifra")}>

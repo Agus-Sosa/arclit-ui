@@ -1,0 +1,338 @@
+/* Carrusel curvo. Se carga desde arclit.css con @import. Cada imagen se coloca con transformaciones 3D (las calcula el
+   componente según su distancia a la actual); acá van la perspectiva, el aspecto y el panel. El carrusel no trae caja propia: se apoya en lo que lo rodee. */
+@layer components {
+  .curved {
+    --curved-card: 9.5rem;
+    position: relative;
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  /* El arco y, al abrirse, el panel de detalles: abajo en un ancho angosto, al costado en uno grande. */
+  .curved-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    min-width: 0;
+  }
+
+  .curved-stage {
+    position: relative;
+    height: calc(var(--curved-card) * 1.33 * 1.12 + 1.5rem);
+    perspective: 1100px;
+    overflow: hidden;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    outline: none;
+  }
+  .curved-stage[data-dragging] {
+    cursor: grabbing;
+  }
+  .curved-stage:focus-visible {
+    outline: 2px solid rgb(221 214 254);
+    outline-offset: 4px;
+    border-radius: 14px;
+  }
+
+  .curved-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--curved-card);
+    aspect-ratio: 3 / 4;
+    margin: calc(var(--curved-card) * -0.665) 0 0 calc(var(--curved-card) * -0.5);
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--float);
+    border: 1px solid rgb(255 255 255 / 0.12);
+    box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.9);
+    transition:
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.45s ease;
+    will-change: transform;
+  }
+  .curved-stage[data-dragging] .curved-card {
+    transition: none;
+  }
+  .curved-card[data-active] {
+    border-color: rgb(var(--glow-light) / 0.5);
+    box-shadow:
+      0 18px 40px -18px rgb(0 0 0 / 0.9),
+      0 0 34px -10px rgb(var(--glow) / 0.8);
+  }
+  .curved-card:not([data-active]) {
+    cursor: pointer;
+  }
+  .curved-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  .curved-hint {
+    position: absolute;
+    right: 0.5rem;
+    bottom: 0.5rem;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 999px;
+    background: rgb(0 0 0 / 0.55);
+    backdrop-filter: blur(6px);
+    color: rgb(var(--glow-light));
+    border: 1px solid rgb(255 255 255 / 0.18);
+  }
+  .curved-card[data-active] {
+    cursor: pointer;
+  }
+
+  /* El panel que explica qué es: se abre desde abajo, sobre el arco. */
+  .curved-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    width: 100%;
+    min-width: 0;
+    visibility: hidden;
+    transition:
+      grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 0.45s;
+  }
+  .curved-panel[data-open] {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  .curved-panel-box {
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
+    padding: 0 3rem 0 1.2rem;
+    border: 1px solid transparent;
+    border-radius: var(--r-lg);
+    background: rgb(15 19 24 / 0.84);
+    backdrop-filter: blur(14px);
+    box-shadow:
+      inset 0 -34px 44px -32px rgb(var(--glow) / 0.45),
+      0 14px 30px -18px rgb(0 0 0 / 0.7);
+    opacity: 0;
+    transition:
+      opacity 0.3s ease,
+      padding 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .curved-panel[data-open] .curved-panel-box {
+    padding-block: 1.1rem;
+    opacity: 1;
+  }
+  .curved-panel-body {
+    animation: curved-in 0.4s ease both;
+  }
+  .curved-close {
+    position: absolute;
+    right: 0.7rem;
+    bottom: 0.7rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2rem;
+    height: 2rem;
+    padding: 0 0.5rem;
+    border: 1px solid rgb(255 255 255 / 0.14);
+    border-radius: 8px;
+    background: rgb(255 255 255 / 0.05);
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .curved-esc {
+    display: none;
+    font-family: var(--arc-font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+  .curved-close:hover {
+    color: var(--fg);
+    border-color: rgb(var(--glow-light) / 0.5);
+  }
+  .curved-close:focus-visible {
+    outline: 2px solid rgb(221 214 254);
+    outline-offset: 2px;
+  }
+  .curved-panel-body {
+    display: grid;
+    justify-items: start;
+    gap: 0.5rem;
+  }
+  .curved-title {
+    margin: 0;
+    color: #fff;
+    font-family: var(--arc-font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .curved-description {
+    margin: 0;
+    color: var(--text-soft);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* Una sola píldora con todo: flecha, puntos, contador y flecha. */
+  .curved-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.35rem;
+    border-radius: 999px;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    background: rgb(255 255 255 / 0.04);
+  }
+  .curved-dots {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .curved-dot {
+    width: 6px;
+    height: 6px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.28);
+    cursor: pointer;
+    transition:
+      width 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      background 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+  .curved-dot[data-active] {
+    width: 1.4rem;
+    background: rgb(var(--glow-light));
+    box-shadow: 0 0 10px rgb(var(--glow) / 0.9);
+  }
+  .curved-count {
+    margin: 0;
+    min-width: 3.2rem;
+    font-family: var(--arc-font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-align: center;
+  }
+  .curved-count span {
+    color: var(--fg);
+  }
+  .curved-arrow {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 999px;
+    border: 0;
+    background: rgb(255 255 255 / 0.07);
+    color: var(--fg);
+    cursor: pointer;
+    transition:
+      background 0.25s ease,
+      opacity 0.25s ease;
+  }
+  .curved-arrow:hover {
+    background: rgb(var(--glow) / 0.35);
+  }
+  .curved-arrow[aria-disabled="true"] {
+    opacity: 0.35;
+    cursor: default;
+  }
+  .curved-arrow[aria-disabled="true"]:hover {
+    background: rgb(255 255 255 / 0.07);
+  }
+  .curved-arrow:focus-visible {
+    outline: 2px solid rgb(221 214 254);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes curved-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (max-width: 30rem) {
+  .curved-bar {
+    gap: 0.5rem;
+    max-width: 100%;
+  }
+  .curved-count {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curved-card,
+  .curved-panel,
+  .curved-panel-box,
+  .curved-dot,
+  .curved-arrow {
+    transition: none;
+  }
+  .curved-panel-body {
+    animation: none;
+  }
+}
+
+/* En un ancho grande el panel se abre pegado a la imagen del centro; el componente corre las demás imágenes para
+   hacerle lugar (--curved-side vale 1 solo acá). */
+@container (min-width: 36rem) {
+  .curved-stage {
+    --curved-side: 1;
+  }
+  .curved-main {
+    position: relative;
+  }
+  .curved-panel {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 200;
+    display: block;
+    width: calc(var(--curved-card) * 1.7);
+    height: calc(var(--curved-card) * 1.4667);
+    margin-top: calc(var(--curved-card) * -0.7333);
+    transform: translateX(calc(-50% + var(--curved-card) * 0.54)) scale(0.92);
+    transform-origin: left center;
+    transition:
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 0.55s;
+  }
+  .curved-panel[data-open] {
+    transform: translateX(calc(-50% + var(--curved-card) * 0.54));
+    transition-delay: 0s;
+  }
+  .curved-panel-box {
+    box-sizing: border-box;
+    display: grid;
+    align-content: center;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 1.1rem 1.1rem 3rem;
+    overflow: visible;
+    border-color: rgb(255 255 255 / 0.06);
+  }
+  .curved-x {
+    display: none;
+  }
+  .curved-esc {
+    display: inline;
+  }
+}

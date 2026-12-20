@@ -29,6 +29,7 @@ import Calendario from './pages/docs/Calendario.jsx'
 import CampoDeFecha from './pages/docs/CampoDeFecha.jsx'
 import Selector from './pages/docs/Selector.jsx'
 import ControlSegmentado from './pages/docs/ControlSegmentado.jsx'
+import Carrusel from './pages/docs/Carrusel.jsx'
 import CampoNumerico from './pages/docs/CampoNumerico.jsx'
 import TarjetaDePlan from './pages/docs/TarjetaDePlan.jsx'
 import Cifra from './pages/docs/Cifra.jsx'
@@ -131,6 +132,7 @@ function AppBody() {
           <Route path="campo-de-fecha" element={<CampoDeFecha />} />
           <Route path="selector" element={<Selector />} />
           <Route path="control-segmentado" element={<ControlSegmentado />} />
+          <Route path="carrusel" element={<Carrusel />} />
           <Route path="campo-numerico" element={<CampoNumerico />} />
           <Route path="tarjeta-de-plan" element={<TarjetaDePlan />} />
           <Route path="cifra" element={<Cifra />} />

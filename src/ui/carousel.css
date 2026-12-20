@@ -1,0 +1,276 @@
+/* Carrusel de imágenes. Se carga desde arclit.css con @import. La fila usa el desplazamiento nativo con imán a cada
+   diapositiva; la actual (data-active) queda encendida y las demás apagadas. Las flechas y los puntos flotan sobre
+   la imagen, con un fondo oscuro desenfocado para que se lean sobre cualquier foto. */
+@layer components {
+  .carousel {
+    --carousel-ratio: 16 / 9;
+    position: relative;
+    overflow: hidden;
+    min-width: 0;
+    border-radius: 18px;
+    background: #000;
+    border: 1px solid rgb(255 255 255 / 0.1);
+  }
+
+  .carousel-track {
+    position: relative;
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    outline: none;
+  }
+  .carousel-track::-webkit-scrollbar {
+    display: none;
+  }
+  .carousel-track:focus-visible {
+    outline: 2px solid rgb(221 214 254);
+    outline-offset: -4px;
+  }
+
+  .carousel-slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    aspect-ratio: var(--carousel-ratio);
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    opacity: 0.35;
+    transition: opacity 0.45s ease;
+  }
+  .carousel-slide[data-active] {
+    opacity: 1;
+  }
+  .carousel-slide > * {
+    height: 100%;
+  }
+
+  /* Una foto: llena la diapositiva. */
+  .carousel-image {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+  }
+  .carousel-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    user-select: none;
+  }
+  .carousel-image[data-fit="contain"] img {
+    object-fit: contain;
+  }
+  .carousel-image-fallback {
+    width: 100%;
+    height: 100%;
+    background:
+      radial-gradient(70% 90% at 50% 110%, rgb(var(--glow) / 0.45), transparent 70%),
+      var(--float);
+  }
+  /* El texto sobre la imagen es una tarjeta de Arclit, pero transparente: el arco de luz en el borde, vidrio apenas
+     oscuro y la luz subiendo desde abajo. Solo la etiqueta y el título; la descripción se despliega con la "i". */
+  .carousel-caption.arc-ring {
+    position: absolute;
+    bottom: 3.6rem;
+    left: 1rem;
+    display: grid;
+    gap: 0.5rem;
+    max-width: min(19rem, calc(100% - 2rem));
+    max-height: calc(100% - 4.4rem);
+    overflow: hidden;
+    padding: 0.65rem 0.7rem 0.7rem 0.9rem;
+    border: 1px solid rgb(255 255 255 / 0.06);
+    border-radius: var(--r-lg);
+    background: rgb(15 19 24 / 0.45);
+    backdrop-filter: blur(12px) saturate(1.2);
+    box-shadow:
+      inset 0 -34px 44px -32px rgb(var(--glow) / 0.4),
+      0 14px 30px -18px rgb(0 0 0 / 0.6);
+    color: var(--text-soft);
+    pointer-events: none;
+  }
+  .carousel-caption-head {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+  .carousel-caption-titles {
+    display: grid;
+    justify-items: start;
+    gap: 0.4rem;
+    min-width: 0;
+  }
+  .carousel-title {
+    color: #fff;
+    font-family: var(--arc-font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .carousel-info {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    margin-left: auto;
+    padding: 0;
+    border-radius: 999px;
+    border: 1px solid rgb(255 255 255 / 0.16);
+    background: rgb(255 255 255 / 0.06);
+    color: var(--text-soft);
+    cursor: pointer;
+    pointer-events: auto;
+    transition:
+      border-color 0.25s ease,
+      background 0.25s ease,
+      color 0.25s ease;
+  }
+  .carousel-info:hover,
+  .carousel-caption[data-open] .carousel-info {
+    border-color: rgb(var(--glow-light) / 0.6);
+    background: rgb(var(--glow) / 0.3);
+    color: #fff;
+  }
+  .carousel-info:focus-visible {
+    outline: 2px solid rgb(221 214 254);
+    outline-offset: 2px;
+  }
+  .carousel-more {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .carousel-caption[data-open] .carousel-more {
+    grid-template-rows: 1fr;
+  }
+  .carousel-text {
+    min-height: 0;
+    overflow-y: auto;
+    font-size: 14px;
+    line-height: 1.5;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .carousel-caption[data-open] .carousel-text {
+    opacity: 1;
+  }
+
+  /* Flechas a los lados, centradas en vertical. */
+  .carousel-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    translate: 0 -50%;
+    border-radius: 999px;
+    border: 1px solid rgb(255 255 255 / 0.18);
+    background: rgb(0 0 0 / 0.55);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    cursor: pointer;
+    transition:
+      border-color 0.25s ease,
+      opacity 0.25s ease;
+  }
+  .carousel-arrow[data-side="prev"] {
+    left: 0.75rem;
+  }
+  .carousel-arrow[data-side="next"] {
+    right: 0.75rem;
+  }
+  .carousel-arrow:hover {
+    border-color: rgb(var(--glow-light) / 0.6);
+  }
+  .carousel-arrow[aria-disabled="true"] {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .carousel-arrow:focus-visible,
+  .carousel-dot:focus-visible {
+    outline: 2px solid rgb(221 214 254);
+    outline-offset: 2px;
+  }
+
+  /* Los puntos, en una píldora oscura abajo al centro. */
+  .carousel-dots {
+    position: absolute;
+    bottom: 0.75rem;
+    left: 50%;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    padding: 0 0.4rem;
+    translate: -50% 0;
+    border-radius: 999px;
+    background: rgb(0 0 0 / 0.5);
+    backdrop-filter: blur(8px);
+  }
+  /* El botón es más grande que el punto, para que sea fácil de tocar. */
+  .carousel-dot {
+    display: grid;
+    place-items: center;
+    width: 1.4rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  .carousel-dot::before {
+    content: "";
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.4);
+    transition:
+      width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+  .carousel-dot:hover::before {
+    background: rgb(255 255 255 / 0.7);
+  }
+  /* La luz: el punto de la diapositiva actual se estira y se enciende. */
+  .carousel-dot[data-active]::before {
+    width: 1.4rem;
+    background: rgb(var(--glow-light));
+    box-shadow: 0 0 14px -2px rgb(var(--glow) / 0.9);
+  }
+}
+
+/* En una pantalla angosta la tarjeta se corre para no quedar debajo de las flechas. */
+@media (max-width: 30rem) {
+  .carousel-caption.arc-ring {
+    bottom: 3.2rem;
+    left: 3.1rem;
+    max-width: calc(100% - 6.2rem);
+    max-height: calc(100% - 3.8rem);
+  }
+}
+
+/* En una pantalla angosta las flechas se achican, para no tapar la imagen. */
+@media (max-width: 30rem) {
+  .carousel-arrow {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+  .carousel-arrow[data-side="prev"] {
+    left: 0.4rem;
+  }
+  .carousel-arrow[data-side="next"] {
+    right: 0.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-slide,
+  .carousel-arrow,
+  .carousel-dot::before {
+    transition: none;
+  }
+}
