@@ -3,6 +3,7 @@ import { History } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { CommandPalette } from '../../ui.jsx'
 import { d } from './i18n.js'
+import { useSiteLanguage } from '../SiteLanguage.jsx'
 
 const RECENT_KEY = 'arclit-recent'
 const readRecent = () => {
@@ -32,6 +33,7 @@ function flatten(groups) {
  */
 export default function SearchPalette({ groups, heading, open, onClose }) {
   const navigate = useNavigate()
+  const { locale } = useSiteLanguage()
   const [recent, setRecent] = useState([])
 
   useEffect(() => {
@@ -49,14 +51,15 @@ export default function SearchPalette({ groups, heading, open, onClose }) {
           navigate(item.to)
         },
       })),
-    [groups, navigate],
+    // `d` lee el idioma de un módulo, así que hay que recalcular cuando cambia.
+    [groups, navigate, locale],
   )
 
   // Sin texto: lo último que elegiste y después todo. Con texto: una sola lista de resultados.
   const idle = useMemo(() => {
     const recents = recent.map((to) => all.find((i) => i.id === to)).filter(Boolean)
     return [...(recents.length ? [{ heading: d("Búsquedas recientes"), icon: History, items: recents }] : []), { heading: heading ?? d("Todos los componentes"), items: all }]
-  }, [all, recent])
+  }, [all, recent, heading, locale])
 
   return (
     <CommandPalette

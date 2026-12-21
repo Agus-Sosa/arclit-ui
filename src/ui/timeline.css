@@ -1,0 +1,110 @@
+/* Línea de tiempo. El hilo entre dos hechos es el ::before de cada uno (sube hasta el anterior). Se enciende cuando
+   el hecho está hecho, con un retraso que crece con la posición: la luz parece bajar de un punto al siguiente. */
+@layer components {
+  .timeline {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .timeline-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    column-gap: 1rem;
+    padding-bottom: 1.75rem;
+  }
+  .timeline-item:last-child {
+    padding-bottom: 0;
+  }
+
+  /* El hilo: baja desde el centro del punto hasta el punto siguiente. */
+  .timeline-item:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: 1.35rem;
+    bottom: -0.15rem;
+    left: calc(0.75rem - 1px);
+    width: 2px;
+    border-radius: 2px;
+    background: rgb(255 255 255 / 0.1);
+  }
+  .timeline-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 1.35rem;
+    bottom: -0.15rem;
+    left: calc(0.75rem - 1px);
+    width: 2px;
+    border-radius: 2px;
+    background: linear-gradient(rgb(var(--glow) / 0.9), rgb(var(--glow) / 0.35));
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.6s ease;
+    transition-delay: calc(var(--i, 0) * 90ms);
+  }
+  .timeline-item[data-state="done"]:not(:last-child)::after {
+    transform: scaleY(1);
+  }
+
+  .timeline-node {
+    position: relative;
+    z-index: 1;
+    width: 0.8rem;
+    height: 0.8rem;
+    margin: 0.4rem auto 0;
+    border: 1.5px solid rgb(255 255 255 / 0.22);
+    border-radius: 50%;
+    background: var(--btn-base);
+    transition:
+      background 0.5s ease,
+      border-color 0.5s ease,
+      box-shadow 0.5s ease;
+    transition-delay: calc(var(--i, 0) * 90ms);
+  }
+  .timeline-item[data-state="done"] .timeline-node {
+    border-color: rgb(var(--glow) / 0.9);
+    background: rgb(var(--glow) / 0.85);
+  }
+  .timeline-item[data-state="current"] .timeline-node {
+    border-color: rgb(190 228 255 / 0.9);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgb(var(--glow) / 0.22), 0 0 14px rgb(var(--glow) / 0.8);
+  }
+
+  .timeline-time {
+    display: block;
+    margin-top: 0.1rem;
+    color: var(--text-faint);
+    font-family: var(--arc-font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+  }
+  .timeline-title {
+    margin: 0;
+    color: #fff;
+    font-family: var(--arc-font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.5rem;
+  }
+  .timeline-description {
+    margin: 0.2rem 0 0;
+    color: var(--text-soft);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+  .timeline-item[data-state="todo"] .timeline-title {
+    color: var(--text-soft);
+  }
+  .timeline-item[data-state="todo"] .timeline-description {
+    color: var(--text-faint);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .timeline-item::after,
+    .timeline-node {
+      transition: none;
+    }
+  }
+}

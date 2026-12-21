@@ -30,6 +30,11 @@ import CampoDeFecha from './pages/docs/CampoDeFecha.jsx'
 import Selector from './pages/docs/Selector.jsx'
 import ControlSegmentado from './pages/docs/ControlSegmentado.jsx'
 import Carrusel from './pages/docs/Carrusel.jsx'
+import Testimonio from './pages/docs/Testimonio.jsx'
+import LineaDeTiempo from './pages/docs/LineaDeTiempo.jsx'
+import CodigoDeVerificacion from './pages/docs/CodigoDeVerificacion.jsx'
+import SubidaDeArchivos from './pages/docs/SubidaDeArchivos.jsx'
+import BurbujasDeChat from './pages/docs/BurbujasDeChat.jsx'
 import CampoNumerico from './pages/docs/CampoNumerico.jsx'
 import TarjetaDePlan from './pages/docs/TarjetaDePlan.jsx'
 import Cifra from './pages/docs/Cifra.jsx'
@@ -133,6 +138,11 @@ function AppBody() {
           <Route path="selector" element={<Selector />} />
           <Route path="control-segmentado" element={<ControlSegmentado />} />
           <Route path="carrusel" element={<Carrusel />} />
+          <Route path="testimonio" element={<Testimonio />} />
+          <Route path="linea-de-tiempo" element={<LineaDeTiempo />} />
+          <Route path="codigo-de-verificacion" element={<CodigoDeVerificacion />} />
+          <Route path="subida-de-archivos" element={<SubidaDeArchivos />} />
+          <Route path="burbujas-de-chat" element={<BurbujasDeChat />} />
           <Route path="campo-numerico" element={<CampoNumerico />} />
           <Route path="tarjeta-de-plan" element={<TarjetaDePlan />} />
           <Route path="cifra" element={<Cifra />} />
@@ -172,6 +182,8 @@ function AppBody() {
             <Route path="paginacion" element={<Paginacion />} />
             <Route path="pasos" element={<Pasos />} />
           </Route>
+          {/* Una dirección que no existe dentro de la documentación vuelve al inicio de la sección (no a la portada, que trae su propia barra y chocaría con la isla). */}
+          <Route path="*" element={<Navigate to="/componentes" replace />} />
         </Route>
         <Route path="/documentacion" element={<DocsLayout />}>
           <Route index element={<Documentacion />} />
@@ -180,6 +192,7 @@ function AppBody() {
           <Route path="accesibilidad" element={<Accesibilidad />} />
           <Route path="copiar" element={<Copiar />} />
           <Route path="novedades" element={<Novedades />} />
+          <Route path="*" element={<Navigate to="/documentacion" replace />} />
         </Route>
         <Route path="/ejemplos/tablero" element={<Tablero />} />
         <Route path="/ejemplos/landing" element={<Landing />} />

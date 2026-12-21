@@ -104,7 +104,7 @@ export default function Pestanas() {
         <Preview className="flex-col gap-6 py-12">
           <div className="w-full max-w-md">
             <Tabs
-              items={[{ id: 'a', label: d("Entrada") }, { id: 'b', label: d("Contenido") }, { id: 'c', label: d("Navegación") }]}
+              items={[{ id: 'a', label: d("Entrada|grupo") }, { id: 'b', label: d("Contenido") }, { id: 'c', label: d("Navegación") }]}
               value={line}
               onChange={setLine}
               label={d("Ejemplo con línea")}

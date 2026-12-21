@@ -1,0 +1,101 @@
+/* Testimonio. Es una Card (arco de luz, superficie oscura) con la cita y su autor. */
+@layer components {
+  /* `.testimonial.card`: así el padding de la tarjeta no se suma al del cuerpo (`.card` si no lo pisa por el orden). */
+  .testimonial.card {
+    margin: 0;
+    padding: 0;
+    gap: 0;
+    height: 100%;
+  }
+  .testimonial-body {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 1.25rem;
+  }
+
+  /* Con foto: la imagen llena la tarjeta, un degradado oscuro asegura que la cita se lea sobre cualquier foto
+     y la luz sube desde abajo, como en el resto de Arclit. */
+  .testimonial[data-variant="photo"] {
+    position: relative;
+    overflow: hidden;
+    min-height: 28rem;
+    justify-content: flex-end;
+  }
+  .testimonial-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 12%;
+  }
+  .testimonial-shade {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to top, rgb(var(--glow) / 0.28), transparent 38%),
+      linear-gradient(to top, rgb(5 7 9 / 0.94) 0%, rgb(5 7 9 / 0.78) 42%, rgb(5 7 9 / 0) 78%);
+    pointer-events: none;
+  }
+  .testimonial[data-variant="photo"] .testimonial-body {
+    flex: none;
+  }
+  .testimonial[data-variant="photo"] .testimonial-author {
+    border-top: 0;
+    padding-top: 0;
+    margin-top: 0;
+  }
+
+  .testimonial-mark {
+    color: var(--text-faint);
+    flex: none;
+  }
+  .testimonial[data-tone="lit"] .testimonial-mark {
+    color: rgb(var(--glow));
+  }
+
+  .testimonial-quote {
+    margin: 0;
+    color: var(--text-strong);
+    font-size: 0.97rem;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: auto;
+    padding-top: 0.9rem;
+    border-top: 1px solid rgb(255 255 255 / 0.06);
+  }
+  .testimonial-who {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .testimonial-name {
+    color: #fff;
+    font-family: var(--arc-font-display);
+    font-size: 0.92rem;
+    font-style: normal;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  .testimonial-role {
+    color: var(--text-soft);
+    font-size: 0.82rem;
+    overflow-wrap: anywhere;
+  }
+
+  .testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
+    gap: 1rem;
+    align-items: stretch;
+  }
+}

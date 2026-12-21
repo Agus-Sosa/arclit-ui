@@ -15,6 +15,11 @@
 @import "./ui/carousel.css";
 @import "./ui/carouselcurved.css";
 @import "./ui/carouselthumbs.css";
+@import "./ui/testimonial.css";
+@import "./ui/timeline.css";
+@import "./ui/otpinput.css";
+@import "./ui/filedropzone.css";
+@import "./ui/chat.css";
 @import "./ui/chip.css";
 @import "./ui/rangeslider.css";
 @import "./ui/numberfield.css";

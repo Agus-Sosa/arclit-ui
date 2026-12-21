@@ -18,6 +18,11 @@ import {
   Calendar,
   Carousel,
   CarouselImage,
+  Testimonial,
+  Timeline,
+  OtpInput,
+  FileDropzone,
+  ChatBubble,
   Card as UiCard,
   Chip,
   DatePicker,
@@ -163,6 +168,16 @@ export default function Resumen() {
               <div className="w-full max-w-[15rem]"><RangeSlider label={d("Precio")} min={10} max={580} step={10} defaultValue={[60, 420]} format={(v) => '$' + v} /></div>
           </Card>
 
+          <Card to="/componentes/codigo-de-verificacion" title={d("Código de verificación")}>
+              <OtpInput length={4} defaultValue="48" label={d("Código de verificación")} />
+          </Card>
+
+          <Card to="/componentes/subida-de-archivos" title={d("Subida de archivos")}>
+              <div className="w-full max-w-[16rem]">
+                <FileDropzone label={d("Adjuntos")} />
+              </div>
+          </Card>
+
           <Card to="/componentes/menu" title={d("Menú desplegable")}>
             <div className="menu" data-open="true" style={{ position: 'relative', top: 'auto', transform: 'none', visibility: 'visible', opacity: 1, minWidth: '11rem' }}>
               <span className="menu-light" data-on="true" style={{ '--top': '0.35rem', '--height': '2.3rem' }} />
@@ -240,6 +255,25 @@ export default function Resumen() {
               <Badge tone="lit" dot pulse>{d("En vivo")}</Badge>
               <Badge tone="outline">{d("Archivado")}</Badge>
             </div>
+          </Card>
+
+          <Card to="/componentes/burbujas-de-chat" title={d("Burbujas de chat")}>
+              <div className="flex w-full max-w-[16rem] flex-col gap-2">
+                <ChatBubble name="Lucía">{d("¿Hablamos mañana?")}</ChatBubble>
+                <ChatBubble from="me" time="10:04" status="read">{d("Dale, mañana.")}</ChatBubble>
+              </div>
+          </Card>
+
+          <Card to="/componentes/linea-de-tiempo" title={d("Línea de tiempo")}>
+              <div className="w-full max-w-[16rem]">
+                <Timeline current={1} label={d("Ejemplo")} items={[{ title: d("Recibido") }, { title: d("Preparando") }, { title: d("Entregado") }]} />
+              </div>
+          </Card>
+
+          <Card to="/componentes/testimonio" title={d("Testimonio")}>
+              <div className="w-full max-w-[16rem]">
+                <Testimonial name={d("Lucía Paz")} role={d("Diseñadora")}>{d("Se siente distinto: la luz marca dónde mirar.")}</Testimonial>
+              </div>
           </Card>
 
           <Card to="/componentes/carrusel" title={d("Carrusel")}>
