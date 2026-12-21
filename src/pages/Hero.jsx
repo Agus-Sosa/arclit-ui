@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
-import { Badge, InstallCommand } from '../ui.jsx'
+import { Badge, Button, InstallCommand } from '../ui.jsx'
 import tablero from '../assets/hero-tablero.webp'
 import tableroEn from '../assets/hero-tablero-en.webp'
 import pkg from '../../package.json'
@@ -26,17 +26,14 @@ export default function Hero() {
       </h1>
       <p className="mx-auto mt-7 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">{h.text}</p>
 
-      <div className="mx-auto mt-10 max-w-sm text-left">
+      <div className="mx-auto mt-10 w-full max-w-xl text-left">
         <InstallCommand />
       </div>
 
-      <Link
-        to="/componentes"
-        className="mt-8 inline-flex items-center gap-2 text-[15px] font-medium text-white transition-colors hover:text-glow"
-      >
+      <Button as={Link} to="/componentes" className="mt-8 gap-2 no-underline">
         {h.cta}
-        <ArrowRight size={16} aria-hidden="true" />
-      </Link>
+        <ArrowRight size={18} aria-hidden="true" />
+      </Button>
     </section>
   )
 }

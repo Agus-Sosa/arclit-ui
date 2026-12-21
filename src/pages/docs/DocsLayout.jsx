@@ -322,10 +322,10 @@ export default function DocsLayout() {
           side="bottom"
           title={sheet === 'docs' ? d("Documentación") : d("Componentes")}
         >
-          <nav aria-label={sheet === 'docs' ? d("Documentación") : d("Componentes")} className="grid grid-cols-2 gap-2 pb-4">
+          <nav aria-label={sheet === 'docs' ? d("Documentación") : d("Componentes")} className="flex flex-col pb-4">
             {(sheet === 'docs' ? docGroups : groups).flatMap((g) => g.items).map((item) =>
               item.subtitle ? (
-                <p key={item.subtitle} className="col-span-2 mt-3 px-1 text-[11px] font-medium tracking-[0.14em] text-muted/70 uppercase">
+                <p key={item.subtitle} className="mt-5 mb-1 border-t border-line px-3 pt-4 text-[11px] font-medium tracking-[0.14em] text-fg/60 uppercase first:mt-0 first:border-t-0 first:pt-0">
                   {d(item.subtitle)}
                 </p>
               ) : (
@@ -333,12 +333,13 @@ export default function DocsLayout() {
                   key={item.to}
                   to={item.to}
                   end={item.end}
+                  ref={(el) => el?.getAttribute('aria-current') === 'page' && requestAnimationFrame(() => el.scrollIntoView({ block: 'center' }))}
                   onClick={() => setSheet(null)}
-                  className={`arc-current flex min-h-11 items-center gap-2 rounded-xl border border-line px-3 py-2 text-[14px] leading-tight text-muted transition-colors hover:bg-white/5 hover:text-fg aria-[current=page]:border-transparent aria-[current=page]:bg-white/10 aria-[current=page]:text-white ${item.end ? 'col-span-2' : ''}`}
+                  className="arc-current relative flex min-h-11 items-center rounded-xl px-3 py-2 text-[15px] leading-tight text-fg/80 transition-colors hover:bg-white/5 hover:text-fg aria-[current=page]:bg-white/10 aria-[current=page]:font-medium aria-[current=page]:text-white"
                 >
                   {({ isActive }) => (
                     <>
-                      <span className={`size-1.5 shrink-0 rounded-full ${isActive ? 'bg-glow' : 'bg-white/15'}`} />
+                      {isActive && <span aria-hidden="true" className="absolute top-2.5 bottom-2.5 left-0 w-[3px] rounded-full bg-glow shadow-[0_0_10px_rgb(var(--glow)/0.8)]" />}
                       {d(item.label)}
                     </>
                   )}

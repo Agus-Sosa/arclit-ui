@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import { Segmented } from '../ui.jsx'
@@ -26,6 +26,13 @@ export default function Examples({ page = false }) {
   const { c, locale } = useSiteLanguage()
   const t = c.examples
   const [id, setId] = useState('landing')
+  const bar = useRef(null)
+  // La opción elegida queda a la vista si la barra se desliza (en un celular).
+  useEffect(() => {
+    const el = bar.current
+    const on = el?.querySelector('[aria-checked="true"]')
+    if (el && on) el.scrollTo({ left: on.offsetLeft - (el.clientWidth - on.offsetWidth) / 2, behavior: 'smooth' })
+  }, [id])
   const examples = ids.map((k) => {
     const [label, title, text, alt] = t.items[k]
     return { id: k, label, title, text, alt, src: shots[locale][k] }
@@ -41,8 +48,13 @@ export default function Examples({ page = false }) {
         <p className="mt-4 text-[17px] leading-relaxed text-muted">
           {t.text}
         </p>
-        <div className="mt-8 flex justify-center">
+        {/* En un celular las cuatro opciones no entran con aire: la barra mantiene su tamaño y se desliza hacia los costados. */}
+        <div
+          ref={bar}
+          className="mx-auto mt-8 w-fit max-w-full overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
           <Segmented
+            className="min-w-max"
             label={t.segmented}
             value={id}
             onChange={setId}

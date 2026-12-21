@@ -56,8 +56,8 @@ export default function BarraLateral() {
 
 <Sidebar … expandOnHover />   // colapsada: se abre al pasar el mouse`}
       >
-        <Preview className="items-start gap-10 py-10">
-          <div className="h-[42rem]">
+        <Preview className="flex-col items-center gap-10 px-3 py-10 sm:flex-row sm:items-start sm:px-8">
+          <div className="h-[42rem] max-w-full">
             <Sidebar
               label={d("Menú de ejemplo, abierta")}
               mark={demoMark}
@@ -69,7 +69,7 @@ export default function BarraLateral() {
               footer={<SidebarUser name={d("Agustín Sosa")} role={d("Administrador")} onClick={() => {}} />}
             />
           </div>
-          <div className="h-[42rem]">
+          <div className="h-[42rem] max-w-full">
             <Sidebar
               label={d("Menú de ejemplo, colapsada")}
               mark={demoMark}
