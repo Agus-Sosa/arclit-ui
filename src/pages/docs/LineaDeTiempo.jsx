@@ -11,7 +11,7 @@ const timelineSource = timelineCode + timelineStyles
 const history = localized(() => ([
   { time: d("18 dic"), dateTime: '2026-12-18', title: d("Versión 0.1.5"), description: d("La isla dinámica pasó a ser parte del paquete.") },
   { time: d("20 dic"), dateTime: '2026-12-20', title: d("Versión 0.1.6"), description: d("Llegaron los carruseles y se arregló el foco de las miniaturas.") },
-  { time: d("Próximamente"), title: d("Versión 0.1.7"), description: d("Línea de tiempo, código de verificación y subida de archivos.") },
+  { time: d("21 dic"), dateTime: '2026-12-21', title: d("Versión 0.1.7"), description: d("Testimonios, línea de tiempo, código de verificación, subida de archivos y burbujas de chat.") },
 ]))
 
 const order = localized(() => ([
