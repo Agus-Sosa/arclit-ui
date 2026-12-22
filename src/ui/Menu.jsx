@@ -2,6 +2,10 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { Button } from './Button.jsx'
 import { cx } from './cx.js'
+import { pickSide } from './placement.js'
+
+const GAP = 8 // entre el botón y el menú
+const MARGIN = 8 // contra el borde de la pantalla
 
 /**
  * Menú desplegable: un botón que abre una lista de opciones. Una sola luz recorre la lista y se queda en la
@@ -19,12 +23,16 @@ import { cx } from './cx.js'
  * Flechas arriba y abajo recorren (saltando las desactivadas y dando la vuelta), Inicio y Fin van a los extremos,
  * Enter o Espacio eligen, Escape cierra y devuelve el foco al botón, y Tab cierra.
  *
+ * Se abre por encima de todo (en la capa superior del navegador), así ningún contenedor con desplazamiento lo recorta,
+ * y si abajo no hay lugar se abre hacia arriba.
+ *
  * Elegir una opción llama a su `onSelect` y cierra el menú.
  */
 export function Menu({ label, items, align = 'start', size, shape, chevron = true, triggerLabel, className, ...props }) {
   const uid = useId()
   const rootRef = useRef(null)
   const triggerRef = useRef(null)
+  const menuRef = useRef(null)
   const itemEls = useRef({})
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(-1) // posición (en `items`) de la opción donde está la luz
@@ -48,6 +56,37 @@ export function Menu({ label, items, align = 'start', size, shape, chevron = tru
   useEffect(() => {
     if (open && active >= 0) itemEls.current[active]?.focus({ preventScroll: true })
   }, [open, active])
+
+  // Abre y cierra el menú en la capa superior, y lo mantiene pegado al botón si la página se mueve.
+  useLayoutEffect(() => {
+    const menu = menuRef.current
+    if (!open) {
+      if (menu.matches(':popover-open')) menu.hidePopover()
+      return undefined
+    }
+    const place = () => {
+      const t = triggerRef.current.getBoundingClientRect()
+      const { offsetWidth: w, offsetHeight: h } = menu
+      const side = pickSide({
+        below: window.innerHeight - t.bottom - GAP - MARGIN,
+        above: t.top - GAP - MARGIN,
+        needed: h,
+        preferred: 'bottom',
+      })
+      const left = align === 'end' ? t.right - w : t.left
+      menu.style.left = `${Math.max(MARGIN, Math.min(left, window.innerWidth - w - MARGIN))}px`
+      menu.style.top = `${Math.max(MARGIN, side === 'bottom' ? t.bottom + GAP : t.top - GAP - h)}px`
+      menu.dataset.side = side
+    }
+    if (!menu.matches(':popover-open')) menu.showPopover()
+    place()
+    window.addEventListener('resize', place)
+    window.addEventListener('scroll', place, true)
+    return () => {
+      window.removeEventListener('resize', place)
+      window.removeEventListener('scroll', place, true)
+    }
+  }, [open, align])
 
   // La luz se coloca sobre la opción activa (mide su posición y su alto).
   useLayoutEffect(() => {
@@ -123,11 +162,12 @@ export function Menu({ label, items, align = 'start', size, shape, chevron = tru
       </Button>
 
       <div
+        ref={menuRef}
         id={`${uid}-menu`}
+        popover="manual"
         role="menu"
         aria-labelledby={`${uid}-trigger`}
         data-open={open}
-        data-align={align}
         className="menu"
         inert={!open}
         onKeyDown={onMenuKeyDown}

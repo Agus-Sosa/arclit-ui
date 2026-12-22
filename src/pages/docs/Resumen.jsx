@@ -238,11 +238,12 @@ export default function Resumen() {
           </Card>
 
           <Card to="/componentes/tabla" title={d("Tabla")}>
-            <div className="pointer-events-none w-full max-w-[17rem]">
+            <div className="pointer-events-none w-[17rem] shrink-0 [zoom:0.55] sm:[zoom:0.6] 2xl:[zoom:0.85]">
               <Table
                 label={d("Ejemplo")}
-                columns={[{ key: 'n', label: d("Producto") }, { key: 'p', label: d("Stock"), align: 'right' }]}
-                rows={[{ id: 1, n: d("Café"), p: 48 }, { id: 2, n: d("Medialuna"), p: 120 }]}
+                columns={[{ key: 'n', label: d("Producto") }, { key: 'p', label: d("Stock"), align: 'right', meter: true }]}
+                defaultSort={{ key: 'p', dir: 'desc' }}
+                rows={[{ id: 1, n: d("Café"), p: 48 }, { id: 2, n: d("Medialuna"), p: 120 }, { id: 3, n: d("Brownie"), p: 14 }]}
                 selectable
                 selected={new Set([2])}
                 onSelectedChange={() => {}}

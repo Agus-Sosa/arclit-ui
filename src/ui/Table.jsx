@@ -1,19 +1,23 @@
-import { useMemo, useState } from 'react'
-import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Search, X } from 'lucide-react'
+import { useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { ChevronLeft, ChevronRight, Search, X } from 'lucide-react'
 import { Checkbox } from './Checkbox.jsx'
 import { cx } from './cx.js'
 import { useLocaleTag, useT } from './Language.jsx'
+import { cellValue, columnMax, meterWidth } from './tableRules.js'
 
 // Para buscar sin importar mayúsculas ni tildes.
 const plain = (text) => String(text ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 
 /**
  * Tabla: filas y columnas de datos. Se puede ordenar tocando el título de una columna y elegir filas con
- * casillas. Una luz marca la fila elegida y un riel se enciende a la izquierda de la que tenés el mouse encima.
+ * casillas. La columna que ordena se enciende: la luz cae desde su título y se apaga hacia abajo. Las filas elegidas que
+ * están seguidas se unen en un solo bloque de luz.
  *
  * Props:
- * - columns:  [{ key, label, align?: 'right', sortable?, sortValue?, searchValue?, primary?, render?: (fila) => nodo }]
+ * - columns:  [{ key, label, align?: 'right', sortable?, sortValue?, searchValue?, primary?, meter?, render?: (fila) => nodo }]
  *             La columna `primary` (por defecto, la primera) es la que se destaca: el resto de las celdas se atenúa.
+ *             Con `meter` cada número lleva debajo una línea de luz, tan larga como su valor comparado con el más grande
+ *             de la columna (o con el número que le pases: `meter: 100`). Es un adorno: el dato lo dice el número
  * - rows:     una lista de objetos; cada uno necesita un `id` (o pasá `getId`)
  * - label:    el nombre accesible de la tabla (obligatorio)
  * - caption:  un título que solo lee el lector de pantalla (opcional)
@@ -47,7 +51,7 @@ export function Table({
   selected,
   onSelectedChange,
   rowLabel,
-  empty = 'No hay nada para mostrar.',
+  empty,
   title,
   description,
   toolbar,
@@ -78,7 +82,7 @@ export function Table({
   const sorted = useMemo(() => {
     const column = sort && columns.find((c) => c.key === sort.key)
     if (!column) return rows
-    const value = (row) => (column.sortValue ? column.sortValue(row) : row[column.key])
+    const value = (row) => cellValue(column, row)
     const out = [...rows].sort((a, b) => {
       const x = value(a)
       const y = value(b)
@@ -96,9 +100,37 @@ export function Table({
     )
   }, [sorted, columns, query])
 
+  // El valor más grande de cada columna con `meter`, mirando todas las filas: la línea no cambia al buscar o paginar.
+  const maxOf = useMemo(
+    () => Object.fromEntries(columns.filter((c) => c.meter).map((c) => [c.key, typeof c.meter === 'number' ? c.meter : columnMax(c, rows)])),
+    [columns, rows],
+  )
+
   const pageCount = pageSize ? Math.max(1, Math.ceil(filtered.length / pageSize)) : 1
   const safePage = Math.min(page, pageCount)
   const visible = pageSize ? filtered.slice((safePage - 1) * pageSize, safePage * pageSize) : filtered
+
+  // Al ordenar, cada fila viaja desde donde estaba hasta su lugar nuevo; las que recién aparecen se encienden.
+  const body = useRef(null)
+  const places = useRef(new Map())
+  const lastSort = useRef(sort)
+  useLayoutEffect(() => {
+    const before = places.current
+    const trs = [...body.current.querySelectorAll('tr[data-row]')]
+    places.current = new Map(trs.map((tr) => [tr.dataset.row, tr.offsetTop]))
+    if (lastSort.current === sort) return
+    lastSort.current = sort
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    trs.forEach((tr) => {
+      const from = before.get(tr.dataset.row)
+      const move = from === undefined ? null : from - tr.offsetTop
+      if (move === 0) return
+      tr.animate(
+        move === null ? [{ opacity: 0 }, { opacity: 1 }] : [{ transform: `translateY(${move}px)` }, { transform: 'none' }],
+        { duration: 380, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+      )
+    })
+  })
 
   const toggleSort = (key) => {
     setPage(1)
@@ -194,11 +226,12 @@ export function Table({
                   aria-sort={active ? (sort.dir === 'asc' ? 'ascending' : 'descending') : undefined}
                 >
                   {column.sortable ? (
-                    <button type="button" className="table-sort" data-active={active} onClick={() => toggleSort(column.key)}>
+                    <button type="button" className="table-sort" data-dir={active ? sort.dir : undefined} onClick={() => toggleSort(column.key)}>
                       {column.label}
                       <span className="table-sort-icons" aria-hidden="true">
-                        <ChevronUp size={12} data-on={active && sort.dir === 'asc'} />
-                        <ChevronDown size={12} data-on={active && sort.dir === 'desc'} />
+                        <i />
+                        <i />
+                        <i />
                       </span>
                     </button>
                   ) : (
@@ -214,27 +247,37 @@ export function Table({
             )}
           </tr>
         </thead>
-        <tbody>
+        <tbody ref={body}>
           {visible.length === 0 && (
             <tr>
               <td className="table-empty" colSpan={columns.length + (selectable ? 1 : 0) + (rowActions ? 1 : 0)}>
-                {query.trim() ? 'Nada coincide con «' + query.trim() + '».' : empty}
+                {query.trim() ? t('table.noMatch', query.trim()) : (empty ?? t('table.empty'))}
               </td>
             </tr>
           )}
-          {visible.map((row) => {
+          {visible.map((row, i) => {
             const id = getId(row)
             const isSelected = current.has(id)
             return (
-              <tr key={id} data-selected={isSelected}>
+              <tr key={id} data-row={id} data-selected={isSelected} style={{ '--i': i }}>
                 {selectable && (
                   <td className="table-check">
                     <Checkbox checked={isSelected} onChange={(checked) => toggleRow(id, checked)} aria-label={t('table.pick', nameOf(row))} />
                   </td>
                 )}
                 {columns.map((column) => (
-                  <td key={column.key} data-align={column.align} className={column.key === primaryKey ? 'table-primary' : undefined}>
+                  <td
+                    key={column.key}
+                    data-align={column.align}
+                    data-sorted={sort?.key === column.key || undefined}
+                    className={column.key === primaryKey ? 'table-primary' : undefined}
+                  >
                     {column.render ? column.render(row) : row[column.key]}
+                    {column.meter && meterWidth(cellValue(column, row), maxOf[column.key]) > 0 && (
+                      <span className="table-meter" aria-hidden="true">
+                        <span style={{ width: `${meterWidth(cellValue(column, row), maxOf[column.key])}%` }} />
+                      </span>
+                    )}
                   </td>
                 ))}
                 {rowActions && (
@@ -256,7 +299,15 @@ export function Table({
               <button type="button" className="table-icon-button" aria-label={t('pagination.prev')} disabled={safePage === 1} onClick={() => setPage(safePage - 1)}>
                 <ChevronLeft size={16} aria-hidden="true" />
               </button>
-              <span className="table-pager-text">
+              {/* Una línea por página, y la actual encendida. Con muchas páginas quedan solo los números. */}
+              {pageCount <= 12 && (
+                <span className="table-pages" aria-hidden="true">
+                  {Array.from({ length: pageCount }, (_, i) => (
+                    <span key={i} data-on={i + 1 === safePage || undefined} />
+                  ))}
+                </span>
+              )}
+              <span className={pageCount <= 12 ? 'sr-only' : 'table-pager-text'}>
                 {safePage} / {pageCount}
               </span>
               <button type="button" className="table-icon-button" aria-label={t('pagination.next')} disabled={safePage === pageCount} onClick={() => setPage(safePage + 1)}>

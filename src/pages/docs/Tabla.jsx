@@ -1,13 +1,14 @@
 import { useState } from 'react'
 import { Archive, Ellipsis, SlidersHorizontal } from 'lucide-react'
 import { Badge, Button, Table } from '../../ui.jsx'
-// El hash del sello es el de los dos archivos del paquete de la tabla, uno detrás del otro.
+// El hash del sello es el de los archivos del paquete de la tabla, uno detrás del otro.
 import tableCode from '../../ui/Table.jsx?raw'
 import tableStyles from '../../ui/table.css?raw'
+import tableRules from '../../ui/tableRules.js?raw'
 import { PageHeader, Preview, Section } from './parts.jsx'
 import { d, localized } from './i18n.js'
 
-const tableSource = tableCode + tableStyles
+const tableSource = tableCode + tableStyles + tableRules
 
 const money = new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 })
 
@@ -33,14 +34,15 @@ const moreProducts = localized(() => ([
 const columns = localized(() => ([
   { key: 'name', label: d("Producto"), sortable: true },
   { key: 'category', label: d("Categoría"), sortable: true },
-  { key: 'stock', label: d("Stock"), sortable: true, align: 'right', render: (row) => (row.stock === 0 ? <Badge>{d("Agotado")}</Badge> : row.stock) },
+  { key: 'stock', label: d("Stock"), sortable: true, align: 'right', meter: true, render: (row) => (row.stock === 0 ? <Badge>{d("Agotado")}</Badge> : row.stock) },
   { key: 'price', label: d("Precio"), sortable: true, align: 'right', render: (row) => money.format(row.price) },
 ]))
 
 const behaviors = localized(() => ([
-  [d("Ordenar"), d("Tocá el título de una columna: un clic ordena de menor a mayor, otro de mayor a menor y un tercero la deja como estaba. Las flechitas se encienden según el sentido, y la columna declara aria-sort.")],
+  [d("Ordenar"), d("Tocá el título de una columna: un clic ordena de menor a mayor, otro de mayor a menor y un tercero la deja como estaba. La columna se enciende y las filas viajan a su lugar nuevo. Las tres líneas del título crecen o se achican según el sentido, y la columna declara aria-sort.")],
   [d("Elegir filas"), d("Con `selectable` aparece una columna de casillas, con una \"elegir todas\" arriba que queda indeterminada si hay algunas. Las filas elegidas se encienden.")],
-  [d("La luz de cada fila"), d("No hay cuadrícula: cada fila es una tira con esquinas suaves. Al pasar el mouse se aclara; la elegida se enciende con un contorno fino de luz.")],
+  [d("La luz de cada fila"), d("Al pasar el mouse se enciende la línea de abajo de la fila. Las elegidas se encienden enteras, y si están seguidas se unen en un solo bloque.")],
+  [d("Cantidades"), d("Con `meter` en una columna, cada número lleva debajo una línea de luz tan larga como su valor, comparado con el más grande de la columna. Con `meter: 100` se compara con ese número. Es un adorno: el lector de pantalla lee solo el número.")],
   [d("Muchas columnas"), d("La tabla se desplaza hacia los costados sin romper la página, y se puede recorrer con el teclado (la región recibe el foco con Tab).")],
   [d("Datos"), d("Cada fila necesita un `id` (o pasá `getId`). Una columna puede traer `render` para mostrar algo propio (una insignia, un botón…) y `sortValue` si lo que se muestra no es lo que se ordena.")],
   [d("Barra y pie"), d("Con `title` (y `description`) la tabla lleva una barra arriba; `toolbar` pone botones a su derecha y `footer` agrega un pie, por ejemplo con el total.")],
@@ -53,19 +55,20 @@ const behaviors = localized(() => ([
 ]))
 
 export default function Tabla() {
-  const [selected, setSelected] = useState(() => new Set([2]))
+  const [selected, setSelected] = useState(() => new Set([2, 3]))
   const [chosen, setChosen] = useState(() => new Set())
 
   return (
     <>
       <PageHeader
         title={d("Tabla")}
-        stamp={{ version: 'v1', name: 'tabla', file: 'src/ui/ (Table.jsx + table.css)', source: tableSource }}
+        stamp={{ version: 'v2', name: 'tabla', file: 'src/ui/ (Table.jsx + table.css + tableRules.js)', source: tableSource }}
       >{d("Filas y columnas de datos. Se ordena tocando un título, se eligen filas con casillas, y la luz marca la elegida.")}</PageHeader>
 
       <Section n="01" title={d("Ordenable")} note={d("Tocá los títulos de las columnas.")} layout="stack"
         code={`const columns = [
   { key: 'name', label: 'Producto', sortable: true },
+  { key: 'stock', label: 'Stock', sortable: true, align: 'right', meter: true },
   { key: 'price', label: 'Precio', sortable: true, align: 'right' },
 ]
 
@@ -74,12 +77,12 @@ export default function Tabla() {
   caption="Productos del local, con su stock y su precio"
   columns={columns}
   rows={products}
-  defaultSort={{ key: 'name', dir: 'asc' }}
+  defaultSort={{ key: 'stock', dir: 'desc' }}
 />`}
       >
         <Preview className="py-10">
           <div className="w-full max-w-2xl">
-            <Table label={d("Productos")} caption={d("Productos del local, con su stock y su precio")} columns={columns()} rows={products()} defaultSort={{ key: 'name', dir: 'asc' }} />
+            <Table label={d("Productos")} caption={d("Productos del local, con su stock y su precio")} columns={columns()} rows={products()} defaultSort={{ key: 'stock', dir: 'desc' }} />
           </div>
         </Preview>
       </Section>

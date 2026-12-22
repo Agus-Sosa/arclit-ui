@@ -14,12 +14,14 @@
   }
 
   .menu {
-    position: absolute;
-    top: calc(100% + 0.5rem);
-    z-index: 60;
+    /* Menu.jsx lo abre en la capa superior y calcula su lugar. Cerrado no ocupa nada. */
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    overflow: visible;
     isolation: isolate;
-    display: grid;
     gap: 2px;
+    color: inherit;
     min-width: 12.5rem;
     padding: 0.35rem;
     border: 1px solid transparent;
@@ -31,25 +33,28 @@
       0 20px 40px -16px rgb(0 0 0 / 0.65),
       0 0 12px rgb(var(--glow) / 0.15);
     opacity: 0;
-    visibility: hidden;
     transform: translateY(-8px) scale(0.97);
     transform-origin: top;
     transition:
       opacity 0.2s ease,
       transform 0.4s cubic-bezier(0.34, 1.4, 0.64, 1),
-      visibility 0s linear 0.2s;
+      display 0.2s allow-discrete,
+      overlay 0.2s allow-discrete;
   }
-  .menu[data-align="start"] {
-    left: 0;
+  .menu[data-side="top"] {
+    transform: translateY(8px) scale(0.97);
+    transform-origin: bottom;
   }
-  .menu[data-align="end"] {
-    right: 0;
-  }
-  .menu[data-open="true"] {
+  .menu:popover-open {
+    display: grid;
     opacity: 1;
-    visibility: visible;
     transform: none;
-    transition-delay: 0s;
+  }
+  @starting-style {
+    .menu:popover-open {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.97);
+    }
   }
 
   /* La luz: el mismo relleno y el mismo arco de un botón seleccionado, pero viajando de opción en opción. */

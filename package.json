@@ -1,6 +1,6 @@
 {
   "name": "arclit",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "type": "module",
   "description": "Componentes de interfaz para React donde la luz marca lo que importa.",
   "author": "Agustín Sosa",
@@ -54,6 +54,7 @@
     "build:lib": "vite build -c vite.lib.config.js",
     "build:registry": "node scripts/build-registry.mjs",
     "capture:hero": "node scripts/capture-hero.mjs",
+    "capture:readme": "node scripts/capture-readme.mjs",
     "test": "node --test",
     "prepublishOnly": "pnpm build:lib && pnpm build:registry && pnpm test"
   },
