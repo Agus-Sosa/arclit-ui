@@ -7,7 +7,7 @@ import { groups } from './docs/DocsLayout.jsx'
 import { useSiteLanguage } from './SiteLanguage.jsx'
 
 // El total sale del menú de la documentación: cuenta todas las páginas de componentes.
-const total = groups.find((g) => g.title === 'Componentes').items.filter((i) => i.to).length
+const total = groups.find((g) => g.title === 'Componentes').items.filter((i) => i.indent).length
 
 // Cada tile ocupa un lugar y un tamaño distinto en la grilla de 6 columnas (desde lg). `span` son clases completas
 // de Tailwind, escritas enteras para que las encuentre.

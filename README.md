@@ -38,10 +38,10 @@ La navegación se importa de `arclit/nav`, incluida la isla dinámica (`Island`)
 
 | Grupo | Componentes |
 |---|---|
-| **Entrada** | Botón, Campo, Área de texto, Casilla, Opciones, Interruptor, Deslizador, Menú desplegable |
-| **Contenido** | Acordeón, Alerta, Avatar, Esqueleto, Separador, Tabla, Tecla, Insignia, Tarjeta, Progreso, Cargando |
-| **Superposiciones** | Modal, Panel lateral, Tooltip, Aviso |
-| **Navegación** | Isla dinámica, Dock inferior, Barra inferior, Barra superior, Barra lateral, Pestañas, Migas, Paginación, Pasos |
+| **Entrada** | Botón, Campo, Área de texto, Casilla, Opciones, Interruptor, Deslizador, Calendario, Campo de fecha, Selector, Campo numérico, Control segmentado, Deslizador de rango, Código de verificación, Subida de archivos, Puntuación, Menú desplegable |
+| **Contenido** | Acordeón, Alerta, Avatar, Esqueleto, Separador, Tabla, Tecla, Insignia, Etiqueta, Tarjeta, Carrusel, Testimonio, Línea de tiempo, Burbujas de chat, Tarjeta de plan, Cifra, Gráficos, Actividad, Estado vacío, Pie de página (con formulario de correo), Progreso, Cargando |
+| **Superposiciones** | Modal, Panel lateral, Tooltip, Aviso, Paleta de comandos, Popover, Recorrido, Campo con búsqueda |
+| **Navegación** | Isla dinámica, Dock inferior, Barra superior, Barra lateral, Barra inferior, Pestañas, Migas, Paginación, Pasos |
 
 Cada componente tiene su página en el sitio de documentación, con todas sus formas y estados, y una sección "Cómo se comporta" que explica el teclado, el foco y la accesibilidad.
 
