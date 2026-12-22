@@ -30,7 +30,7 @@ export default function Copiar() {
         <CodeBlock
           code={`{
   "name": "button",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "files": [{ "path": "Button.jsx", "hash": "f6b148e6…" }],
   "dependencies": [],
   "requires": ["cx", "spinner"],

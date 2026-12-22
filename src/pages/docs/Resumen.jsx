@@ -94,7 +94,7 @@ export default function Resumen() {
         )}
       </div>
 
-      <Section title={d("Entrada")} layout="stack">
+      <Section title={d("Entrada|grupo")} layout="stack">
         <div className={`grid gap-5 sm:grid-cols-2 xl:grid-cols-3 ${all ? '' : '[&>article:nth-child(n+7)]:hidden'}`}>
           <Card to="/componentes/boton" title={d("Botón")}>
             <div className="flex items-center gap-3">

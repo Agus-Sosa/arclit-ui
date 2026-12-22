@@ -97,7 +97,7 @@ export const copy = {
       components: 'Componentes', button: 'Botón', table: 'Tabla', charts: 'Gráficos', palette: 'Paleta de comandos',
       examples: 'Ejemplos', landing: 'Landing', board: 'Tablero', settings: 'Ajustes', agenda: 'Agenda',
       legal: '© 2026 Arclit · React 19 y Tailwind 4',
-      status: 'Versión 0.1.8 · en desarrollo',
+      status: 'Versión 0.1.9 · en desarrollo',
     },
   },
   en: {
@@ -195,7 +195,7 @@ export const copy = {
       components: 'Components', button: 'Button', table: 'Table', charts: 'Charts', palette: 'Command palette',
       examples: 'Examples', landing: 'Landing', board: 'Dashboard', settings: 'Settings', agenda: 'Schedule',
       legal: '© 2026 Arclit · React 19 and Tailwind 4',
-      status: 'Version 0.1.8 · in development',
+      status: 'Version 0.1.9 · in development',
     },
   },
 }
