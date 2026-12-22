@@ -21,6 +21,7 @@ import {
   Testimonial,
   Timeline,
   OtpInput,
+  Rating,
   FileDropzone,
   ChatBubble,
   Card as UiCard,
@@ -170,6 +171,10 @@ export default function Resumen() {
 
           <Card to="/componentes/codigo-de-verificacion" title={d("Código de verificación")}>
               <OtpInput length={4} defaultValue="48" label={d("Código de verificación")} />
+          </Card>
+
+          <Card to="/componentes/puntuacion" title={d("Puntuación")}>
+              <Rating defaultValue={4} label={d("Puntuación")} />
           </Card>
 
           <Card to="/componentes/subida-de-archivos" title={d("Subida de archivos")}>

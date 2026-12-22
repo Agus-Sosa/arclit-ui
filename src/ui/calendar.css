@@ -1,5 +1,5 @@
 /* Calendario. Se carga desde arclit.css con @import. Un mes entero en una tarjeta con el arco de luz:
-   el día elegido se enciende como un botón seleccionado y "hoy" lleva un punto de luz. */
+   el aro del logo rodea el día elegido (encendido) y el de hoy (apagado). */
 @layer components {
   .calendar {
     width: 100%;
@@ -11,26 +11,60 @@
     color: var(--fg);
   }
 
+  /* El borde no se enciende entero con el foco: acá la luz es del día elegido. */
+  .calendar.arc-ring:focus-within::after {
+    opacity: 0;
+  }
+
   .calendar-head {
-    display: flex;
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    margin-bottom: 0.75rem;
+    gap: 0.25rem;
   }
   .calendar-title {
     margin: 0;
     font-family: var(--arc-font-display);
-    font-size: 15px;
+    font-size: 19px;
     font-weight: 700;
-    letter-spacing: 0.01em;
+    letter-spacing: -0.02em;
+  }
+  .calendar-title-year {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  /* El año en doce tramos: el encendido es el mes que se ve. */
+  .calendar-year-line {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 3px;
+    margin: 0.625rem 0 1rem;
+  }
+  .calendar-year-line > span {
+    height: 2px;
+    border-radius: 2px;
+    background: rgb(255 255 255 / 0.09);
+    transition:
+      background-color 0.4s ease,
+      box-shadow 0.4s ease;
+  }
+  .calendar-year-line > span[data-on] {
+    background: rgb(var(--glow-light));
+    box-shadow: 0 0 10px 1px rgb(var(--glow-light) / 0.65);
   }
   /* El título es un botón: al tocarlo se elige el año, después el mes. */
   .calendar-title-button {
     display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    padding: 0.4rem 0.55rem;
+    align-items: baseline;
+    align-content: center;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    min-height: 2.5rem;
+    padding: 0 0.4rem;
     white-space: nowrap;
     border: 0;
     border-radius: var(--r-md);
@@ -45,6 +79,7 @@
     background: rgb(255 255 255 / 0.07);
   }
   .calendar-title-button > svg {
+    align-self: center;
     color: var(--muted);
   }
   .calendar-title-button[aria-expanded="true"] > svg {
@@ -54,29 +89,40 @@
     outline: 2px solid rgb(221 214 254);
     outline-offset: 2px;
   }
-  .calendar-nav-gap {
-    width: 2.25rem;
-    height: 2.25rem;
-  }
+  /* Los meses vecinos, con su nombre. */
   .calendar-nav {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    width: 2.25rem;
-    height: 2.25rem;
+    justify-self: start;
+    gap: 0.2rem;
+    min-width: 2.75rem;
+    height: 2.5rem;
+    margin-left: -0.25rem;
+    padding: 0 0.25rem;
     border: 0;
-    border-radius: 999px;
-    background: var(--btn-off);
-    color: var(--text-soft);
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+    border-radius: var(--r-md);
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--arc-font-sans);
+    font-size: 13px;
     cursor: pointer;
-    transition:
-      color 0.3s ease,
-      background-color 0.3s ease;
+    transition: color 0.2s ease;
+  }
+  .calendar-nav[data-next] {
+    justify-content: flex-end;
+    justify-self: end;
+    margin: 0 -0.25rem 0 0;
+  }
+  /* En un lugar angosto quedan solo las flechas, para que entre el nombre del mes más largo. */
+  @container (max-width: 17.5rem) {
+    .calendar-nav {
+      gap: 0;
+      min-width: 2.25rem;
+      font-size: 0;
+    }
   }
   .calendar-nav:hover:not(:disabled) {
-    color: #fff;
-    background: var(--btn-base-strong);
+    color: rgb(var(--glow-light));
   }
   .calendar-nav:disabled {
     opacity: 0.35;
@@ -94,13 +140,16 @@
     table-layout: fixed;
   }
   .calendar-grid th {
-    padding-bottom: 0.4rem;
+    padding-bottom: 0.35rem;
     color: var(--muted);
-    font-family: var(--arc-font-mono);
-    font-size: 10.5px;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    font-family: var(--arc-font-sans);
+    font-size: 12px;
+    font-weight: 400;
+    text-transform: lowercase;
+    transition: color 0.2s ease;
+  }
+  .calendar-grid th[data-on] {
+    color: rgb(var(--glow-light));
   }
   .calendar-grid abbr {
     text-decoration: none;
@@ -110,7 +159,8 @@
     text-align: center;
   }
 
-  .calendar-day {
+  .calendar-day,
+  .calendar-off {
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -118,32 +168,61 @@
     width: 100%;
     max-width: 2.6rem;
     aspect-ratio: 1;
+  }
+  .calendar-day {
+    padding: 0;
     border: 0;
-    border-radius: var(--r-md);
+    border-radius: 50%;
     background: transparent;
-    color: var(--fg);
-    font-family: var(--arc-font-mono);
-    font-size: 13px;
+    color: #fff;
+    font-family: var(--arc-font-sans);
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
     cursor: pointer;
-    transition:
-      background-color 0.2s ease,
-      color 0.2s ease,
-      box-shadow 0.3s ease;
+    transition: color 0.2s ease;
+  }
+  /* Los días que ya pasaron están más apagados. */
+  .calendar-day[data-past] {
+    color: var(--muted);
   }
   .calendar-day:hover {
-    background: rgb(255 255 255 / 0.07);
+    color: #fff;
   }
-  .calendar-day[data-outside] {
-    color: var(--muted);
-    opacity: 0.55;
+  /* Un lugar de otro mes: una luz apagada. */
+  .calendar-off::before {
+    content: "";
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.13);
+  }
+
+  /* El aro del logo. Está en todos los días y se ve en el de hoy, en el que tiene el mouse y en el elegido. */
+  .calendar-ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .calendar-ring > path {
+    stroke: rgb(var(--glow-light));
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .calendar-day:not([aria-disabled="true"]):hover .calendar-ring > path {
+    opacity: 0.35;
+  }
+  .calendar-day[data-today] .calendar-ring > path {
+    opacity: 0.45;
   }
   .calendar-day[aria-disabled="true"] {
     opacity: 0.3;
     cursor: default;
     text-decoration: line-through;
-  }
-  .calendar-day[aria-disabled="true"]:hover {
-    background: transparent;
   }
 
   /* Mini modal de años y de meses: una tarjeta propia que aparece por fuera del calendario, justo debajo,
@@ -222,8 +301,9 @@
     border-radius: var(--r-md);
     background: transparent;
     color: var(--fg);
-    font-family: var(--arc-font-mono);
-    font-size: 13px;
+    font-family: var(--arc-font-sans);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
     cursor: pointer;
     transition:
       background-color 0.2s ease,
@@ -257,33 +337,83 @@
       0 0 18px -6px rgb(var(--glow) / 0.9);
   }
 
-  /* Hoy: un punto de luz debajo del número. */
+  /* Hoy: el aro apagado y el número en el color de la luz. */
   .calendar-day[data-today] {
     color: rgb(var(--glow-light));
     font-weight: 600;
   }
-  .calendar-day[data-today]::after {
-    content: "";
-    position: absolute;
-    bottom: 5px;
-    left: 50%;
-    width: 4px;
-    height: 4px;
-    margin-left: -2px;
-    border-radius: 999px;
-    background: currentColor;
+
+  /* El día elegido: el aro se dibuja, se enciende e ilumina el número desde abajo. */
+  .calendar-day[data-selected] {
+    background: radial-gradient(circle at 50% 100%, rgb(var(--glow) / 0.95), rgb(var(--glow) / 0.15) 75%);
+    color: #fff;
+    font-weight: 600;
+  }
+  .calendar-day[data-selected] .calendar-ring,
+  .calendar-day[data-selected]:hover .calendar-ring {
+    filter: drop-shadow(0 0 5px rgb(var(--glow-light) / 0.8));
+  }
+  .calendar-day[data-selected] .calendar-ring > path,
+  .calendar-day[data-selected]:not([aria-disabled="true"]):hover .calendar-ring > path {
+    stroke-width: 3.5;
+    stroke-dasharray: 1;
+    opacity: 1;
+    animation: calendar-ring-draw 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  /* El día elegido se enciende por dentro, como un botón seleccionado. */
-  .calendar-day[data-selected] {
-    background: var(--fill-strong);
+  /* Abajo: el día que estás mirando y cuánto falta. */
+  .calendar-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 2.8125rem;
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+  }
+  .calendar-foot > p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.5rem;
+    min-width: 0;
+    margin: 0;
+  }
+  .calendar-distance {
+    color: var(--muted);
+  }
+  .calendar-today {
+    flex: none;
+    height: 2.25rem;
+    margin-right: -0.5rem;
+    padding: 0 0.5rem;
+    border: 0;
+    border-radius: var(--r-md);
+    background: transparent;
+    color: rgb(var(--glow-light));
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.2s ease;
+  }
+  .calendar-today:hover {
     color: #fff;
-    box-shadow:
-      inset 0 0 0 1px rgb(var(--glow-light) / 0.45),
-      0 0 18px -6px rgb(var(--glow) / 0.9);
+  }
+  .calendar-today:focus-visible {
+    outline: 2px solid rgb(221 214 254);
+    outline-offset: -2px;
   }
 }
 
+@keyframes calendar-ring-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
 @keyframes calendar-sheet-in {
   from {
     opacity: 0;
@@ -336,7 +466,14 @@
   .calendar-nav,
   .calendar-day,
   .calendar-pick,
-  .calendar-title-button {
+  .calendar-title-button,
+  .calendar-year-line > span,
+  .calendar-ring > path,
+  .calendar-grid th,
+  .calendar-today {
     transition: none;
+  }
+  .calendar-day[data-selected] .calendar-ring > path {
+    animation: none !important;
   }
 }

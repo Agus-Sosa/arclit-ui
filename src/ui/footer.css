@@ -115,8 +115,121 @@
     background: rgb(var(--glow-light));
     box-shadow: 0 0 10px rgb(var(--glow-light) / 0.8);
   }
+  /* Arriba de todo: el correo o la llamada final, con su propia línea debajo. */
+  .footer-newsletter,
+  .footer-cta {
+    margin-bottom: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .footer-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+  }
+  .footer-cta > :first-child {
+    flex: 1 1 18rem;
+    min-width: 0;
+  }
+  .footer-cta-title {
+    max-width: 36rem;
+    margin: 0;
+    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: #fff;
+    text-wrap: balance;
+  }
+  .footer-cta-description {
+    max-width: 32rem;
+    margin: 0.75rem 0 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .footer-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .footer-brand .footer-social {
+    margin-top: 1.25rem;
+  }
+  .footer-social-link {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid rgb(255 255 255 / 0.1);
+    border-radius: 50%;
+    color: var(--muted);
+    transition:
+      color 0.15s,
+      border-color 0.15s,
+      box-shadow 0.15s;
+  }
+  .footer-social-link:hover {
+    border-color: rgb(var(--glow-light) / 0.5);
+    box-shadow: inset 0 -12px 14px -10px rgb(var(--glow) / 0.9);
+    color: #fff;
+  }
+  .footer-social-link:focus-visible {
+    color: #fff;
+    outline: none;
+    box-shadow: 0 0 0 2px rgb(221 214 254);
+  }
+  .footer-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .footer-center {
+    display: grid;
+    justify-items: center;
+    gap: 1.5rem;
+    text-align: center;
+  }
+  .footer-center .footer-description {
+    margin-top: -0.75rem;
+  }
+  .footer-center .footer-row {
+    justify-content: center;
+  }
+  .footer[data-layout="centered"] .footer-bottom {
+    justify-content: center;
+    gap: 0.5rem 2rem;
+    text-align: center;
+  }
+  .footer-compact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+  }
+  .footer[data-layout="compact"] {
+    padding: 1.5rem 0;
+  }
+  .footer[data-layout="compact"] .footer-brand-name {
+    font-size: 1.125rem;
+  }
+  .footer[data-layout="compact"] .footer-bottom {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    font-size: 13px;
+  }
   @media (prefers-reduced-motion: reduce) {
-    .footer-link {
+    .footer-link,
+    .footer-social-link {
       transition: none;
     }
   }

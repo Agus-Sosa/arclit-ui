@@ -7,7 +7,7 @@ const PATH = 'M11.51 15.99A26 26 0 1 0 52.49 15.99'
 // El aro de luz del logo, en grande. Decorativo (aria-hidden). Se dibuja cuando entra en pantalla.
 // - themed: toma el color de la luz elegida (--glow y --glow-light) en vez del violeta fijo.
 // - className: el tamaño y la posición los pone quien lo usa.
-export default function Ring({ themed = false, className = '' }) {
+export default function Ring({ themed = false, className = '', ...props }) {
   const id = useId().replace(/:/g, '')
   const ref = useRef(null)
   const [lit, setLit] = useState(false)
@@ -37,7 +37,7 @@ export default function Ring({ themed = false, className = '' }) {
   const grad = `${id}-grad`
   const line = { pathLength: 1, d: PATH, strokeLinecap: 'round', className: 'light-ring-line' }
   return (
-    <div ref={ref} className={`light-ring ${className}`} data-lit={lit} data-themed={themed || undefined} aria-hidden="true">
+    <div ref={ref} className={`light-ring ${className}`} data-lit={lit} data-themed={themed || undefined} aria-hidden="true" {...props}>
       <svg viewBox="0 0 64 64" fill="none">
         <defs>
           <linearGradient id={grad} gradientUnits="userSpaceOnUse" x1="0" y1="58" x2="0" y2="10">

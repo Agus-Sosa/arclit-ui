@@ -141,7 +141,8 @@ export function Section({ n, title, note, layout = 'cells', code, children }) {
 export function Preview({ className = '', children }) {
   return (
     <div
-      className={`arc-ring flex min-h-36 items-center justify-center rounded-2xl border border-white/10 bg-black p-8 ${className}`}
+      // El borde del recuadro no se enciende con el foco: la luz es del componente que se muestra.
+      className={`arc-ring flex min-h-36 items-center justify-center rounded-2xl border border-white/10 bg-black p-8 [&::after]:!opacity-0 ${className}`}
     >
       {children}
     </div>

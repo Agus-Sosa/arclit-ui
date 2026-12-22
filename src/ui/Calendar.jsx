@@ -1,5 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react'
+import { distance } from './calendarRules.js'
 import { cx } from './cx.js'
 import { useLocaleTag, useT } from './Language.jsx'
 
@@ -18,8 +19,14 @@ const sameDay = (a, b) => Boolean(a && b) && a.getTime() === b.getTime()
 const clamp = (d, min, max) => (min && d < min ? min : max && d > max ? max : d)
 const capitalize = (text) => text.charAt(0).toUpperCase() + text.slice(1)
 
+// El aro abierto del logo, en un cuadro de 64. Marca el día de hoy (apagado) y el elegido (encendido).
+const RING = 'M11.51 15.99A26 26 0 1 0 52.49 15.99'
+
 /**
  * Calendario: elige un día. Muestra un mes entero y se maneja con el mouse o con el teclado.
+ * El aro del logo rodea el día elegido, y apagado, el de hoy. Los días que ya pasaron se ven más tenues, y los lugares
+ * de otros meses son puntos. Abajo dice qué día es el que estás mirando y cuánto falta.
+ * A los costados del título están los meses vecinos, y la línea de abajo muestra en qué parte del año estás.
  * Tocando el título ("Diciembre de 2026") se abre, por fuera y por encima del calendario, un mini modal para elegir primero el año y después el mes:
  * sirve para llegar rápido a una fecha lejana, como una fecha de nacimiento.
  * - value / defaultValue: el día elegido (un Date, o null). Con `value` lo controlás vos.
@@ -79,6 +86,7 @@ export function Calendar({
   const [focused, setFocused] = useState(() => clamp(selected ?? today, minDay, maxDay))
   const [mode, setMode] = useState('days') // 'days' | 'months' | 'years'
   const [leaving, setLeaving] = useState(null) // el panel que se está cerrando (para animar la salida)
+  const [peek, setPeek] = useState(null) // el día debajo del mouse o con el foco
   const [dir, setDir] = useState(0) // hacia dónde se movió el mes: 1 adelante, -1 atrás
   const prevMode = useRef('days')
   const cells = useRef({})
@@ -146,6 +154,12 @@ export function Calendar({
   const weekdayLong = new Intl.DateTimeFormat(locale, { weekday: 'long' })
   const monthShort = new Intl.DateTimeFormat(locale, { month: 'short' })
   const monthLong = new Intl.DateTimeFormat(locale, { month: 'long' })
+
+  const footDay = new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'short' })
+  const relative = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' })
+  // El botón «Hoy» aparece solo si estás mirando otro mes, y si hoy está dentro de min y max.
+  const away = today.getMonth() !== focused.getMonth() || today.getFullYear() !== focused.getFullYear()
+  const canReturn = away && !(minDay && today < minDay) && !(maxDay && today > maxDay)
 
   const goTo = (date, byKeyboard = false) => {
     keyboard.current = byKeyboard
@@ -230,6 +244,12 @@ export function Calendar({
   const sheet = mode !== 'days' ? mode : leaving
   const closing = mode === 'days' && Boolean(leaving)
 
+  // Lo que se lee en los botones de los costados: el mes vecino, o el año vecino cuando se elige el mes.
+  const near = (dir) => (mode === 'days' ? monthLong.format(dir < 0 ? prevMonthEnd : nextMonthStart) : String(year + dir))
+  const nearShort = (dir) =>
+    mode === 'days' ? capitalize(monthShort.format(dir < 0 ? prevMonthEnd : nextMonthStart).replace('.', '')) : String(year + dir)
+  const looking = peek && peek.getMonth() === focused.getMonth() && peek.getFullYear() === year ? peek : (selected ?? today)
+
   const titleText = mode === 'days' ? capitalize(monthTitle.format(focused)) : mode === 'months' ? String(year) : `${yearFrom} – ${yearTo}`
 
   return (
@@ -241,11 +261,12 @@ export function Calendar({
           <button
             type="button"
             className="calendar-nav"
-            aria-label={mode === 'days' ? prevLabel : prevYearLabel}
+            aria-label={`${mode === 'days' ? prevLabel : prevYearLabel}: ${near(-1)}`}
             disabled={!canStep(-1)}
             onClick={() => step(-1)}
           >
-            <ChevronLeft size={18} aria-hidden="true" />
+            <ChevronLeft size={14} aria-hidden="true" />
+            {nearShort(-1)}
           </button>
         )}
         <p id={titleId} className="calendar-title" aria-live="polite">
@@ -256,7 +277,14 @@ export function Calendar({
             aria-label={`${titleText}. ${mode === 'years' ? backLabel : switchLabel}`}
             onClick={() => show(mode === 'years' ? 'days' : 'years')}
           >
-            {titleText}
+            {mode === 'days' ? (
+              <>
+                {capitalize(monthLong.format(focused))}
+                <span className="calendar-title-year">{year}</span>
+              </>
+            ) : (
+              titleText
+            )}
             <ChevronDown size={14} aria-hidden="true" />
           </button>
         </p>
@@ -266,16 +294,23 @@ export function Calendar({
           <button
             type="button"
             className="calendar-nav"
-            aria-label={mode === 'days' ? nextLabel : nextYearLabel}
+            data-next=""
+            aria-label={`${mode === 'days' ? nextLabel : nextYearLabel}: ${near(1)}`}
             disabled={!canStep(1)}
             onClick={() => step(1)}
           >
-            <ChevronRight size={18} aria-hidden="true" />
+            {nearShort(1)}
+            <ChevronRight size={14} aria-hidden="true" />
           </button>
         )}
       </div>
+      <div className="calendar-year-line" aria-hidden="true">
+        {Array.from({ length: 12 }, (_, m) => (
+          <span key={m} data-on={m === focused.getMonth() || undefined} />
+        ))}
+      </div>
 
-            <table
+      <table
         key={`${year}-${focused.getMonth()}`}
         role="grid"
         aria-labelledby={titleId}
@@ -283,11 +318,12 @@ export function Calendar({
         data-dir={dir || undefined}
         inert={mode !== 'days'}
         onKeyDown={onDaysKeyDown}
+        onPointerLeave={() => setPeek(null)}
       >
         <thead>
           <tr>
             {weeks[0].map((d) => (
-              <th key={d.getDay()} scope="col">
+              <th key={d.getDay()} scope="col" data-on={d.getDay() === looking.getDay() || undefined}>
                 <abbr title={capitalize(weekdayLong.format(d))}>{weekdayShort.format(d).replace('.', '')}</abbr>
               </th>
             ))}
@@ -297,6 +333,13 @@ export function Calendar({
           {weeks.map((week) => (
             <tr key={week[0].getTime()}>
               {week.map((d) => {
+                if (d.getMonth() !== focused.getMonth()) {
+                  return (
+                    <td key={d.getTime()} role="gridcell">
+                      <span className="calendar-off" aria-hidden="true" />
+                    </td>
+                  )
+                }
                 const isSelected = sameDay(d, selected)
                 const disabled = isDisabled(d)
                 return (
@@ -310,10 +353,15 @@ export function Calendar({
                       aria-disabled={disabled || undefined}
                       data-selected={isSelected || undefined}
                       data-today={sameDay(d, today) || undefined}
-                      data-outside={d.getMonth() !== focused.getMonth() || undefined}
+                      data-past={d < today || undefined}
                       className="calendar-day"
                       onClick={() => choose(d)}
+                      onFocus={() => setPeek(d)}
+                      onPointerEnter={(e) => e.pointerType === 'mouse' && setPeek(d)}
                     >
+                      <svg className="calendar-ring" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                        <path d={RING} pathLength="1" />
+                      </svg>
                       {d.getDate()}
                     </button>
                   </td>
@@ -323,6 +371,19 @@ export function Calendar({
           ))}
         </tbody>
       </table>
+
+      <div className="calendar-foot" inert={mode !== 'days'}>
+        {/* Decorativo para el lector de pantalla: cada día ya dice su fecha entera. */}
+        <p aria-hidden="true">
+          <span>{capitalize(footDay.format(looking))}</span>
+          <span className="calendar-distance">{relative.format(...distance(today, looking))}</span>
+        </p>
+        {canReturn && (
+          <button type="button" className="calendar-today" onClick={() => goTo(today, true)}>
+            {t('calendar.today')}
+          </button>
+        )}
+      </div>
 
       {sheet === 'years' && (
         <div

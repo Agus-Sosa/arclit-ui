@@ -35,6 +35,7 @@ import LineaDeTiempo from './pages/docs/LineaDeTiempo.jsx'
 import CodigoDeVerificacion from './pages/docs/CodigoDeVerificacion.jsx'
 import SubidaDeArchivos from './pages/docs/SubidaDeArchivos.jsx'
 import BurbujasDeChat from './pages/docs/BurbujasDeChat.jsx'
+import Puntuacion from './pages/docs/Puntuacion.jsx'
 import CampoNumerico from './pages/docs/CampoNumerico.jsx'
 import TarjetaDePlan from './pages/docs/TarjetaDePlan.jsx'
 import Cifra from './pages/docs/Cifra.jsx'
@@ -142,6 +143,7 @@ function AppBody() {
           <Route path="linea-de-tiempo" element={<LineaDeTiempo />} />
           <Route path="codigo-de-verificacion" element={<CodigoDeVerificacion />} />
           <Route path="subida-de-archivos" element={<SubidaDeArchivos />} />
+          <Route path="puntuacion" element={<Puntuacion />} />
           <Route path="burbujas-de-chat" element={<BurbujasDeChat />} />
           <Route path="campo-numerico" element={<CampoNumerico />} />
           <Route path="tarjeta-de-plan" element={<TarjetaDePlan />} />
@@ -210,7 +212,8 @@ function AppBody() {
         <Route
           path="*"
           element={
-            <div className="mx-auto max-w-7xl px-6 pb-20">
+            // `isolate`: the light goes behind the content but above the page background.
+            <div className="isolate mx-auto max-w-7xl px-6 pb-20">
               <SiteHeader />
               <Home />
             </div>

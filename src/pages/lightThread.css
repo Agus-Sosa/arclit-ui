@@ -1,0 +1,14 @@
+/* The light behind the landing: it covers the screen, stays still while the page scrolls, and never gets clicks. */
+.light-thread {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* With "reduce motion", the still ring that takes its place. */
+.light-anchor-still[data-off] {
+  opacity: 0.12;
+}

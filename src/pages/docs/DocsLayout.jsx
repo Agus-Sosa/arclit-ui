@@ -47,6 +47,7 @@ export const groups = [
       { to: '/componentes/deslizador-de-rango', label: 'Deslizador de rango', indent: true },
       { to: '/componentes/codigo-de-verificacion', label: 'Código de verificación', indent: true },
       { to: '/componentes/subida-de-archivos', label: 'Subida de archivos', indent: true },
+      { to: '/componentes/puntuacion', label: 'Puntuación', indent: true },
       { to: '/componentes/menu', label: 'Menú desplegable', indent: true },
       { subtitle: 'Contenido' },
       { to: '/componentes/acordeon', label: 'Acordeón', indent: true },

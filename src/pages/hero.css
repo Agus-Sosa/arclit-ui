@@ -1,30 +1,67 @@
-/* El hero: el logo en grande. El aro (Ring) rodea el titular. Nada de esto muestra componentes: es solo la idea. */
+/* The hero. On a phone, the ring goes behind the headline. From 64rem on, the text goes on the left and the ring on
+   the right, holding real components: the switch in the middle turns the light of the page on and off. */
 
 .hero {
   position: relative;
-  isolation: isolate;
-  /* Llena la pantalla debajo de la barra de arriba (unos 4.6rem), para que el aro entre entero. */
+  /* Fills the screen under the top bar (about 4.6rem), so the whole ring fits. */
   min-height: calc(100svh - 4.625rem);
 }
 
-.hero-ring {
+/* Phones: moved up a quarter of its height, because the install card is opaque and would cover the ring's bottom. */
+.hero-ring-back {
   position: absolute;
   top: 50%;
   left: 50%;
   z-index: -1;
-  /* Entra entero en la pantalla, con aire arriba y abajo. */
-  width: min(94vw, 84svh, 58rem);
-  translate: -50% -50%;
+  width: min(94vw, 84svh, 40rem);
+  translate: -50% -75%;
 }
 
-/* En el celular el aro usa la misma regla que arriba (centrado detrás del contenido, con un ancho que entra en la
-   pantalla: 94vw), pero subido un poco: la tarjeta del comando de instalación es opaca y, si no, taparía su arco de
-   abajo. Así el aro se ve completo, con el texto por delante. */
-@media (max-width: 40rem) {
-  .hero {
-    overflow-x: clip;
+.hero-stage {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .hero-ring-back {
+    display: none;
+  }
+  .hero-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    justify-self: center;
+    width: min(100%, 78svh, 37rem);
+    aspect-ratio: 1;
   }
   .hero-ring {
-    translate: -50% -75%; /* subido un cuarto de su alto: escala con el tamaño del aro */
+    position: absolute;
+    inset: 0;
   }
+}
+
+/* The pieces around the ring float a little apart from it. */
+.hero-piece {
+  position: absolute;
+  width: max-content;
+  transition: opacity 0.5s ease;
+}
+.hero-stage[data-on="false"] .hero-piece {
+  opacity: 0.35;
+}
+.hero-stage[data-on="false"] .hero-piece:focus-within,
+.hero-stage[data-on="false"] .hero-piece:hover {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-piece {
+    transition: none;
+  }
+}
+
+/* The bubbles are short: they go on one line. */
+.hero-piece .chat-row,
+.hero-piece .chat-stack {
+  max-width: none;
+  white-space: nowrap;
 }

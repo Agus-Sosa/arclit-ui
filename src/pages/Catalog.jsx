@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import {
-  Alert, Avatar, Badge, Button, Calendar, Chip, Field, NumberField, PricingCard, Progress, RangeSlider, Segmented,
-  Switch,
+  Alert, Badge, Button, Calendar, ChatBubble, Chip, Field, OtpInput, PricingCard, RangeSlider, Rating, Segmented, Switch,
 } from '../ui.jsx'
 import { groups } from './docs/DocsLayout.jsx'
 import { useSiteLanguage } from './SiteLanguage.jsx'
@@ -17,7 +16,7 @@ const buildTiles = (c) => [
     label: c.calendar,
     to: '/componentes/calendario',
     span: 'row-span-2 lg:col-span-2',
-    view: <Calendar defaultValue={new Date()} />,
+    view: <div className="w-[20rem] shrink-0 [zoom:0.72]"><Calendar defaultValue={new Date()} /></div>,
   },
   {
     label: c.button,
@@ -91,13 +90,36 @@ const buildTiles = (c) => [
     span: 'lg:col-span-2',
     view: <Alert tone="lit" title={c.alertTitle}>{c.alertText}</Alert>,
   },
+  {
+    label: c.chat,
+    to: '/componentes/burbujas-de-chat',
+    span: 'lg:col-span-2',
+    view: (
+      <div className="flex w-full max-w-[16rem] flex-col gap-2">
+        <ChatBubble name="Lucía">{c.chatThem}</ChatBubble>
+        <ChatBubble from="me">{c.chatMe}</ChatBubble>
+      </div>
+    ),
+  },
+  {
+    label: c.otp,
+    to: '/componentes/codigo-de-verificacion',
+    span: 'lg:col-span-2',
+    view: <OtpInput length={4} defaultValue="48" label={c.otp} />,
+  },
+  {
+    label: c.rating,
+    to: '/componentes/puntuacion',
+    span: 'lg:col-span-2',
+    view: <Rating readOnly value={4.5} size="lg" label={c.rating} />,
+  },
 ]
 
 function Tile({ label, to, span, view }) {
   return (
     <Link
       to={to}
-      className={`group relative flex min-h-0 flex-col overflow-hidden rounded-[14px] bg-surface/70 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.1)] transition-[box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:shadow-[inset_0_0_0_1px_rgb(var(--glow-light)/0.45),0_16px_40px_-22px_rgb(var(--glow)/0.9)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${span}`}
+      className={`group relative flex min-h-0 flex-col overflow-hidden rounded-[14px] bg-surface/90 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.1)] transition-[box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:shadow-[inset_0_0_0_1px_rgb(var(--glow-light)/0.45),0_16px_40px_-22px_rgb(var(--glow)/0.9)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${span}`}
     >
       <div inert className="pointer-events-none flex flex-1 items-center justify-center overflow-hidden px-6 pt-6 pb-14">
         {view}

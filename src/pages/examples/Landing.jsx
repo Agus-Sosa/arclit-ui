@@ -213,6 +213,7 @@ export default function Landing() {
           className="pb-24"
           brand="faro."
           description={L.footerDescription}
+          newsletter={{ ...L.newsletter, onSubmit: () => new Promise((resolve) => setTimeout(resolve, 900)) }}
           columns={footerColumns}
           legal={L.legal}
           status={L.status}

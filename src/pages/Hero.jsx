@@ -1,39 +1,64 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
-import { Badge, Button, InstallCommand } from '../ui.jsx'
+import { Badge, Button, ChatBubble, InstallCommand, Progress, Rating, Switch } from '../ui.jsx'
 import tablero from '../assets/hero-tablero.webp'
 import tableroEn from '../assets/hero-tablero-en.webp'
 import pkg from '../../package.json'
-import Ring from './Ring.jsx'
+import { RingAnchor } from './LightThread.jsx'
 import { useSiteLanguage } from './SiteLanguage.jsx'
 import './hero.css'
 
-export default function Hero() {
+// The hero. `on` is the light of the whole landing: the switch inside the ring controls it.
+export default function Hero({ on, onChange }) {
   const { c } = useSiteLanguage()
   const h = c.hero
 
   return (
-    <section className="hero mx-auto flex w-full max-w-6xl flex-col items-center justify-center px-2 py-16 text-center">
-      {/* El logo en grande, rodeando el titular. */}
-      <Ring className="hero-ring" />
+    <section className="hero grid items-center gap-10 py-16 lg:grid-cols-[1.02fr_1fr] lg:gap-6 lg:py-10">
+      <RingAnchor hero on={on} className="hero-ring-back" />
 
-      <Badge tone="lit" dot pulse size="md">
-        v{pkg.version} · {h.badge}
-      </Badge>
+      <div className="flex min-w-0 flex-col items-center text-center lg:items-start lg:text-left">
+        <Badge tone="lit" dot pulse size="md">
+          v{pkg.version} · {h.badge}
+        </Badge>
 
-      <h1 className="mx-auto mt-7 mb-0 max-w-4xl text-5xl leading-[1.05] text-balance font-semibold tracking-[-0.035em] text-white sm:text-7xl">
-        {h.title}
-      </h1>
-      <p className="mx-auto mt-7 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">{h.text}</p>
+        <h1 className="mt-7 mb-0 max-w-4xl text-5xl leading-[1.03] text-balance font-semibold tracking-[-0.035em] text-white sm:text-7xl lg:text-6xl xl:text-7xl">
+          {h.title}
+        </h1>
+        <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">{h.text}</p>
 
-      <div className="mx-auto mt-10 w-full max-w-xl text-left">
-        <InstallCommand />
+        <div className="mt-10 w-full max-w-xl text-left">
+          <InstallCommand />
+        </div>
+
+        <Button as={Link} to="/componentes" className="mt-8 gap-2 no-underline">
+          {h.cta}
+          <ArrowRight size={18} aria-hidden="true" />
+        </Button>
       </div>
 
-      <Button as={Link} to="/componentes" className="mt-8 gap-2 no-underline">
-        {h.cta}
-        <ArrowRight size={18} aria-hidden="true" />
-      </Button>
+      {/* The ring as a stage: real components, and a switch that turns the light on and off. */}
+      <div className="hero-stage" data-on={on} role="group" aria-label={h.stage}>
+        <RingAnchor hero on={on} className="hero-ring" />
+
+        <div className="flex flex-col items-center gap-4">
+          <Switch checked={on} onChange={onChange} aria-label={h.light} className="scale-150" />
+          <p className="m-0 mt-2 text-[15px] font-medium text-white" aria-hidden="true">{on ? h.lightOn : h.lightOff}</p>
+        </div>
+
+        <div className="hero-piece top-[17%] left-[2%]">
+          <ChatBubble name="Lucía">{h.chatThem}</ChatBubble>
+        </div>
+        <div className="hero-piece top-[31%] right-[1%]">
+          <ChatBubble from="me">{h.chatMe}</ChatBubble>
+        </div>
+        <div className="hero-piece bottom-[21%] left-[1%] rounded-2xl border border-white/10 bg-[#0a0d11] px-4 py-3">
+          <Rating defaultValue={4.5} allowHalf label={h.rating} />
+        </div>
+        <div className="hero-piece right-[2%] bottom-[12%] min-w-52 rounded-2xl border border-white/10 bg-[#0a0d11] px-4 py-3.5">
+          <Progress value={on ? 72 : 0} label={h.progress} showValue size="sm" />
+        </div>
+      </div>
     </section>
   )
 }

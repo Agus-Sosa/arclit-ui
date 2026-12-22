@@ -1,0 +1,95 @@
+/* Puntuación con estrellas. Se carga desde arclit.css. Las estrellas llenas se encienden con la luz del sistema.
+   Para mostrar decimales (solo lectura), una capa llena se recorta al ancho que le toca sobre una estrella apagada. */
+@layer components {
+  .rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
+    vertical-align: middle;
+  }
+
+  .rating-star {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    color: rgb(255 255 255 / 0.22);
+  }
+
+  .rating-button {
+    padding: 0.2rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: transparent;
+    cursor: pointer;
+    transition:
+      color 0.2s ease,
+      transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .rating-button:hover:not(:disabled) {
+    transform: scale(1.12);
+  }
+  .rating-button:focus-visible {
+    outline: 2px solid rgb(221 214 254);
+    outline-offset: 1px;
+  }
+  .rating-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+  }
+
+  /* Encendida: el relleno y un resplandor. */
+  .rating-button[data-lit] {
+    color: rgb(var(--glow-light));
+  }
+  .rating-button[data-lit] svg,
+  .rating-fill svg {
+    fill: currentColor;
+    filter: drop-shadow(0 0 6px rgb(var(--glow) / 0.75));
+  }
+
+  /* Solo lectura: la capa llena va encima, recortada. */
+  .rating-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    overflow: hidden;
+    color: rgb(var(--glow-light));
+  }
+  .rating-fill svg {
+    max-width: none;
+  }
+
+  /* Con medias estrellas: una sola parada de teclado, y todo el grupo se toca. */
+  .rating[data-half] {
+    gap: 0.35rem;
+    padding: 0.2rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+  }
+  .rating[data-half][data-disabled] {
+    cursor: not-allowed;
+    opacity: 0.4;
+  }
+  .rating[data-half]:focus-visible {
+    outline: 2px solid rgb(221 214 254);
+    outline-offset: 1px;
+  }
+  .rating[data-half] .rating-star {
+    cursor: inherit;
+  }
+
+  .rating[data-size="sm"] {
+    gap: 0.05rem;
+  }
+  .rating[data-size="lg"] .rating-button {
+    padding: 0.3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rating-button {
+    transition: none;
+  }
+  .rating-button:hover:not(:disabled) {
+    transform: none;
+  }
+}
