@@ -1,6 +1,6 @@
 {
   "name": "arclit",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "type": "module",
   "description": "Componentes de interfaz para React donde la luz marca lo que importa.",
   "author": "Agustín Sosa",
@@ -59,8 +59,8 @@
   },
   "peerDependencies": {
     "lucide-react": ">=0.400.0",
-    "react": ">=18",
-    "react-dom": ">=18",
+    "react": ">=19",
+    "react-dom": ">=19",
     "react-router-dom": ">=6",
     "@fontsource-variable/inter": "*",
     "@fontsource-variable/jetbrains-mono": "*"

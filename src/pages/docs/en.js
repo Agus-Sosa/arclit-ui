@@ -1784,4 +1784,7 @@ export default {
   "Una dirección que no existe dentro de la documentación vuelve a su inicio, en lugar de mostrar la portada con la isla encima.": "An address that does not exist inside the documentation goes back to its start, instead of showing the landing page with the island on top.",
   "21 dic": "Dec 21",
   "Testimonios, línea de tiempo, código de verificación, subida de archivos y burbujas de chat.": "Testimonials, timeline, verification code, file upload and chat bubbles.",
+  "22 de diciembre de 2026": "December 22, 2026",
+  "Cambiado": "Changed",
+  "Arclit ahora pide React 19 o más nuevo. Varios componentes (acordeón, menús, calendario, carruseles, barra superior, isla, dock y pestañas) usan el atributo inert para que lo cerrado no reciba foco ni lo lea el lector de pantalla, y React 18 no lo escribe en la página. Con React 18 esos componentes se veían bien pero quedaban al alcance del teclado.": "Arclit now requires React 19 or newer. Several components (accordion, menus, calendar, carousels, navbar, island, dock and tabs) use the inert attribute so that closed content does not receive focus or get read by the screen reader, and React 18 does not write it to the page. With React 18 those components looked fine but stayed reachable by keyboard.",
 }
