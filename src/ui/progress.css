@@ -98,20 +98,19 @@
     font-size: 14px;
     font-weight: 500;
   }
-  /* Sin valor, un tramo de luz recorre el arco de una punta a la otra. */
+  /* Sin valor, un tramo de luz recorre el arco de una punta a la otra y vuelve. */
   .lightarc[data-indeterminate="true"] .lightarc-light {
-    stroke-dashoffset: 0.3;
-    animation: progress-arc 1.9s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    animation: progress-arc 1.3s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
   }
   .lightarc[data-indeterminate="true"] :is(.lightarc-head, .lightarc-veils) {
     display: none;
   }
   @keyframes progress-arc {
     from {
-      stroke-dashoffset: 0.24;
+      stroke-dashoffset: 0.1;
     }
     to {
-      stroke-dashoffset: -0.94;
+      stroke-dashoffset: -0.8;
     }
   }
 

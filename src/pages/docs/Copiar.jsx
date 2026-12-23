@@ -50,11 +50,11 @@ export default function Copiar() {
         <p className={text}>{d("Por ejemplo, el Botón. Primero mirá qué necesita:")}</p>
         <CodeBlock code={`cat node_modules/arclit/registry/manifests/button.json`} />
         <p className={text}>
-          {d("Dice que requiere")} <code className={mono}>cx</code> {d("y")} <code className={mono}>spinner</code>{d(", y el spinner a su vez requiere")} <code className={mono}>cx</code> {d("y")} <code className={mono}>language</code>{d(". Copiá todos esos archivos, desde la raíz de tu proyecto, a una misma carpeta, porque se importan entre sí con rutas como")} <code className={mono}>./cx.js</code>:
+          {d("Dice que requiere")} <code className={mono}>cx</code> {d("y")} <code className={mono}>spinner</code>{d(", y el spinner a su vez requiere")} <code className={mono}>arcgeometry</code>, <code className={mono}>cx</code> {d("y")} <code className={mono}>language</code>{d(". Copiá todos esos archivos, desde la raíz de tu proyecto, a una misma carpeta, porque se importan entre sí con rutas como")} <code className={mono}>./cx.js</code>:
         </p>
         <CodeBlock
           code={`mkdir -p src/arclit
-cp node_modules/arclit/registry/components/{Button.jsx,Spinner.jsx,spinner.css,Language.jsx,messages.js,cx.js} src/arclit/`}
+cp node_modules/arclit/registry/components/{Button.jsx,Spinner.jsx,spinner.css,arcGeometry.js,Language.jsx,messages.js,cx.js} src/arclit/`}
         />
         <p className={text}>
           {d("Después importalo desde tu carpeta en lugar de desde el paquete:")}

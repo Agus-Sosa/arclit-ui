@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { Loader2, X } from 'lucide-react'
+import { X } from 'lucide-react'
 import { Button } from './Button.jsx'
+import { Spinner } from './Spinner.jsx'
 import { cx } from './cx.js'
 import { useT } from './Language.jsx'
 
@@ -220,7 +221,7 @@ export function ConfirmModal({
             {cancelLabel}
           </Button>
           <Button onClick={onConfirm} disabled={busy} aria-busy={busy || undefined}>
-            {busy && <Loader2 size={16} className="animate-spin" aria-hidden="true" />}
+            {busy && <Spinner size="sm" color="currentColor" aria-hidden="true" />}
             {busy ? 'Un momento…' : confirmLabel}
           </Button>
         </>

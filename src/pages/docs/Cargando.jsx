@@ -10,7 +10,7 @@ import { d, localized } from './i18n.js'
 const spinnerSource = spinnerCode + spinnerStyles
 
 const variants = localized(() => ([
-  ['ring', d("Aro de Arclit"), d("La luz nace abajo, sube y sale por la abertura")],
+  ['ring', d("Aro de Arclit"), d("Una luz lo recorre de punta a punta y vuelve")],
   ['arc', d("Arco"), d("Un arco de luz que gira")],
   ['dots', d("Puntos"), d("Suben y se encienden en cadena")],
   ['bars', d("Barras"), d("Se estiran como un ecualizador")],
@@ -22,7 +22,7 @@ const behaviors = localized(() => ([
   [d("Estilos"), d("El aro de Arclit, arco, puntos, barras y pulso. Todos usan la luz del sistema, así que cambian con el color del tema.")],
   [d("Color"), d("Con `color` ponés cualquier color CSS. Dentro de un botón toma el color del texto, para que se vea sobre cualquier fondo.")],
   [d("En un botón"), d("Con `loading` el botón muestra el ícono delante del texto, queda inactivo (no se puede apretar dos veces) y avisa aria-busy. Se ve entero, no apagado.")],
-  [d("Movimiento reducido"), d("No se detiene, porque quien lo ve tiene que saber que algo está pasando: gira o parpadea mucho más lento y sin desplazarse. El aro queda entero y solo respira.")],
+  [d("Movimiento reducido"), d("No se detiene, porque quien lo ve tiene que saber que algo está pasando: gira o parpadea mucho más lento y sin desplazarse. En el aro, la luz se queda abajo y solo respira.")],
   [d("Accesibilidad"), d("Es un role=\"status\" con un nombre (`label`, por defecto \"Cargando\") que el lector de pantalla anuncia. El dibujo en sí es decorativo.")],
 ]))
 
@@ -47,7 +47,7 @@ export default function Cargando() {
     <>
       <PageHeader
         title={d("Cargando")}
-        stamp={{ version: 'v2', name: 'cargando', file: 'src/ui/ (Spinner.jsx + spinner.css)', source: spinnerSource }}
+        stamp={{ version: 'v3', name: 'cargando', file: 'src/ui/ (Spinner.jsx + spinner.css)', source: spinnerSource }}
       >{d("Un ícono animado para cuando algo trabaja. Cinco estilos, cuatro tamaños y un botón que lo trae incluido.")}</PageHeader>
 
       <Section n="01" title={d("Estilos")} note={d("Los cinco, en el mismo tamaño.")} layout="stack"

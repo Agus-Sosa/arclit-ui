@@ -2,7 +2,7 @@
 @layer components {
   .spinner {
     --s: 1.75rem;
-    --spin: color-mix(in srgb, rgb(var(--glow)) 35%, rgb(190 228 255));
+    --spin: rgb(var(--glow-light));
     display: inline-grid;
     flex-shrink: 0;
     place-items: center;
@@ -93,10 +93,19 @@
     animation: spinner-ring 1.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
   }
 
-  /* Aro: el del logo. La luz nace abajo, sube por los dos lados y se escapa por la abertura; dos velos finos la siguen. */
+  /* Aro: el del logo, siempre entero y tenue. Una luz lo recorre de una punta a la otra y vuelve, como un péndulo. */
   .spinner[data-variant="ring"] {
-    --spin: rgb(var(--glow-light));
-    --spin-deep: color-mix(in srgb, rgb(var(--glow-light)) 35%, rgb(var(--glow)));
+    --spin-deep: color-mix(in oklch, rgb(var(--glow-light)) 40%, rgb(var(--glow)));
+    --thick: 8;
+  }
+  .spinner[data-variant="ring"][data-size="sm"] {
+    --thick: 10.5;
+  }
+  .spinner[data-variant="ring"][data-size="lg"] {
+    --thick: 4.5;
+  }
+  .spinner[data-variant="ring"][data-size="xl"] {
+    --thick: 3;
   }
   .spinner[data-variant="ring"] svg {
     display: block;
@@ -104,56 +113,51 @@
     height: 100%;
     overflow: visible;
   }
-  .spinner[data-variant="ring"] path {
-    stroke-width: 5;
+  .spinner-track,
+  .spinner-light path {
+    stroke-width: var(--thick);
     stroke-linecap: round;
   }
-  .spinner[data-variant="ring"] .spinner-track {
-    stroke: currentColor;
-    opacity: 0.12;
+  .spinner-track {
+    stroke: var(--spin-deep);
+    opacity: 0.42;
   }
-  .spinner[data-variant="ring"] .spinner-light {
-    filter: drop-shadow(0 0 4px var(--spin-deep));
+  .spinner-light {
+    filter: drop-shadow(0 0 3px var(--spin-deep)) drop-shadow(0 0 8px var(--spin-deep));
   }
-  .spinner[data-variant="ring"] g path {
-    stroke-dasharray: 1 3;
-    stroke-dashoffset: 1.1;
-    animation: spinner-rise 2s cubic-bezier(0.45, 0, 0.4, 1) infinite;
-    animation-delay: calc(var(--i) * 0.13s);
+  /* The outer stretches are deep and the inner ones, pale: the light gets whiter towards its center. */
+  .spinner-light path {
+    stroke: var(--spin-deep);
+    stroke-opacity: 0.34;
   }
-  .spinner[data-variant="ring"] .spinner-veil {
-    opacity: 0.75;
-    transform-origin: 32px 58px;
-    transform: scale(0.8, 0.88) rotate(-4deg);
+  .spinner-light path:nth-child(n + 4) {
+    stroke: var(--spin);
+    stroke-opacity: 0.45;
   }
-  .spinner[data-variant="ring"] .spinner-veil + .spinner-veil {
-    opacity: 0.6;
-    transform: scale(1.14, 0.95) rotate(4deg);
+  .spinner-light path:nth-child(n + 6) {
+    stroke: color-mix(in srgb, var(--spin) 60%, white);
   }
-  .spinner[data-variant="ring"] .spinner-veil path {
-    stroke-width: 1.2;
+  .spinner-veil {
+    fill: var(--spin);
+    fill-opacity: 0.16;
   }
-  .spinner[data-variant="ring"]:is([data-size="lg"], [data-size="xl"]) :is(.spinner-light path, .spinner-track) {
-    stroke-width: 3.4;
+  .spinner-edge {
+    stroke: var(--spin);
+    stroke-width: 0.6;
+    stroke-opacity: 0.85;
   }
-  /* En chico los velos no se distinguen: queda solo el aro, más grueso. */
-  .spinner[data-variant="ring"][data-size="sm"] .spinner-veil {
-    display: none;
-  }
-  .spinner[data-variant="ring"][data-size="sm"] path {
-    stroke-width: 7;
+  /* `--l` is how much of the arc the stretch covers; its center goes from one tip to the other. */
+  .spinner-run {
+    stroke-dasharray: calc(var(--l) * 1px) 3px;
+    animation: spinner-swing 1.15s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
   }
 
-  @keyframes spinner-rise {
-    0% {
-      stroke-dashoffset: 1.1;
+  @keyframes spinner-swing {
+    from {
+      stroke-dashoffset: calc((var(--l) / 2 - 0.05) * 1px);
     }
-    48%,
-    56% {
-      stroke-dashoffset: 0;
-    }
-    100% {
-      stroke-dashoffset: -1.1;
+    to {
+      stroke-dashoffset: calc((var(--l) / 2 - 0.95) * 1px);
     }
   }
   @keyframes spinner-turn {
@@ -208,9 +212,9 @@
     .spinner[data-variant="dots"] i {
       animation-name: spinner-fade;
     }
-    /* El aro queda entero y solo respira. */
-    .spinner[data-variant="ring"] g path {
-      stroke-dashoffset: 0;
+    /* La luz se queda abajo y solo respira. */
+    .spinner-run {
+      stroke-dashoffset: calc((var(--l) / 2 - 0.5) * 1px);
       animation: spinner-fade 2.6s ease-in-out infinite;
     }
     @keyframes spinner-fade {
