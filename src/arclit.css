@@ -253,9 +253,10 @@
   .btn-glow[data-state="focus"]::before {
     opacity: 1;
   }
-  /* Un botón cargando está inactivo pero no "apagado": se ve entero, con su ícono girando. */
+  /* Un botón cargando está inactivo pero no "apagado": se ve entero, con su ícono de carga. */
   .btn-glow[aria-busy="true"]:disabled,
-  .btn-off[aria-busy="true"]:disabled {
+  .btn-off[aria-busy="true"]:disabled,
+  .btn-ghost[aria-busy="true"]:disabled {
     opacity: 1;
     filter: none;
     cursor: progress;
