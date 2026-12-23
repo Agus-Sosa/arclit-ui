@@ -1901,4 +1901,12 @@ export default {
   "Sigue el color de tu luz: cambia solo si cambiás las variables de Arclit.": "It follows the color of your light: it changes by itself when you change Arclit's variables.",
   "Con `value` y `label` se anuncia como un medidor. `valueText` cambia cómo se lee (\"7 de 10 tareas\"). Sin ellos es un dibujo y el lector de pantalla solo lee lo que pusiste adentro.": "With `value` and `label` it is announced as a meter. `valueText` changes how it is read (\"7 of 10 tasks\"). Without them it is a drawing, and the screen reader only reads what you put inside.",
   "El arco aparece en su valor, sin dibujarse.": "The arc appears at its value, without drawing itself.",
+  "LightArc: el arco de luz de Arclit, para rodear lo que importa o mostrar cuánto va. Puede llevar rayos alrededor.": "LightArc: Arclit's light arc, to surround what matters or show how far along it is. It can carry rays around it.",
+  "Progress: con shape arc es el arco de luz, con el porcentaje en el centro.": "Progress: with shape arc it is the light arc, with the percentage in the middle.",
+  "Stat: con meter, un arco en la esquina muestra cuánto va de la meta.": "Stat: with meter, an arc in the corner shows how far along the goal is.",
+  "Spinner: el aro siempre se ve entero y una luz lo recorre de punta a punta y vuelve. Los otros cuatro estilos usan el color de tu luz.": "Spinner: the ring is always whole, and a light runs along it from tip to tip and back. The other four styles use the color of your light.",
+  "EmptyState: el ícono va dentro del arco, que se enciende al apuntar la acción.": "EmptyState: the icon sits inside the arc, which lights up when you point at the action.",
+  "ConfirmModal muestra el aro de Arclit mientras espera.": "ConfirmModal shows the Arclit ring while it waits.",
+  "Button: la variante ghost se ve entera mientras carga, no apagada.": "Button: the ghost variant looks whole while it loads, not dimmed.",
+  "Badge: el tono outline es solo un borde, sin fondo.": "Badge: the outline tone is just a border, with no background.",
 }
