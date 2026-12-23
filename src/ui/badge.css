@@ -33,9 +33,8 @@
     color: #fff;
   }
   .badge[data-tone="outline"] {
-    background:
-      transparent padding-box,
-      linear-gradient(rgb(255 255 255 / 0.22), rgb(255 255 255 / 0.22)) border-box;
+    background: none;
+    border-color: rgb(255 255 255 / 0.22);
     color: var(--text-strong);
   }
 

@@ -12,6 +12,7 @@ const behaviors = localized(() => ([
   [d("La luz"), d("El tramo lleno va del color del sistema a un celeste, y su punta brilla, como la luz que viaja hasta ahí. Al llegar al 100 %, la punta se apaga: ya no hay a dónde viajar.")],
   [d("Determinado"), d("Con `value` de 0 a 100 el ancho se anima con una transición suave. Con `showValue` se escribe el porcentaje.")],
   [d("Indeterminado"), d("Sin `value`, una luz va y viene sobre la pista: sirve cuando no se sabe cuánto falta. Con \"movimiento reducido\", queda quieta.")],
+  [d("En arco"), d("Con `shape=\"arc\"` es el arco de luz: el porcentaje va en el centro y el nombre, debajo. Se anuncia igual que la barra.")],
   [d("Accesibilidad"), d("Usa role=\"progressbar\" con aria-valuenow; en el indeterminado no se declara ningún valor, que es lo correcto. Pasale siempre un `label`.")],
 ]))
 
@@ -90,7 +91,19 @@ export default function Progreso() {
         </Preview>
       </Section>
 
-      <Section n="04" title={d("Cómo se comporta")} layout="stack">
+      <Section n="04" title={d("En arco")} note={d("Para cuando la carga es lo único que hay que mirar.")} layout="stack"
+        code={`<Progress shape="arc" label="Subiendo archivos" value={value} showValue />
+<Progress shape="arc" label="Buscando…" />
+<Progress shape="arc" label="Chico" value={70} size="sm" showValue />`}
+      >
+        <Preview className="flex-wrap items-end gap-12 py-12">
+          <Progress shape="arc" label={d("Subiendo archivos")} value={value} showValue />
+          <Progress shape="arc" label={d("Buscando…")} />
+          <Progress shape="arc" label={d("Chico")} value={70} size="sm" showValue />
+        </Preview>
+      </Section>
+
+      <Section n="05" title={d("Cómo se comporta")} layout="stack">
         <dl className="grid w-full max-w-2xl gap-x-8 gap-y-4 sm:grid-cols-[10rem_1fr]">
           {behaviors().map(([term, text]) => (
             <div key={term} className="contents">

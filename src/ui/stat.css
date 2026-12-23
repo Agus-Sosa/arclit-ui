@@ -51,6 +51,18 @@
     color: rgb(var(--glow-light));
   }
 
+  /* El arco de la meta ocupa la esquina; el nombre y la cifra le dejan lugar. */
+  .stat-meter.lightarc {
+    position: absolute;
+    top: calc(var(--pad) * 0.9);
+    right: var(--pad);
+    width: 3.75rem;
+    color: var(--text-soft);
+  }
+  .stat[data-meter] :is(.stat-head, .stat-value, .stat-hint) {
+    padding-right: 4.5rem;
+  }
+
   .stat-value {
     display: flex;
     align-items: baseline;

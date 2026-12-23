@@ -8,32 +8,24 @@
     text-align: center;
     overflow-wrap: anywhere;
   }
-  /* El halo: tres anillos de líneas finas, apagados. */
-  .empty-halo {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 4.5rem;
-    height: 4.5rem;
-    margin-bottom: 0.75rem;
-    border-radius: 50%;
-    border: 1px solid rgb(255 255 255 / 0.12);
+  /* El arco, apagado: solo la pista. */
+  .empty-arc.lightarc {
+    width: 6.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .empty-arc .lightarc-inside {
     color: #6f7882;
+    transition: color 0.5s ease;
   }
-  .empty-halo::before,
-  .empty-halo::after {
-    content: "";
-    position: absolute;
-    border-radius: 50%;
-    border: 1px dashed rgb(255 255 255 / 0.08);
+  .empty-arc .lightarc-head {
+    display: none;
   }
-  .empty-halo::before {
-    inset: -0.65rem;
+  /* La acción lo enciende. `!important` porque el valor va escrito en el elemento. */
+  .empty:has(.empty-action :is(:hover, :focus-visible)) .empty-arc {
+    --v: 1 !important;
   }
-  .empty-halo::after {
-    inset: -1.4rem;
-    border-style: solid;
-    border-color: rgb(255 255 255 / 0.04);
+  .empty:has(.empty-action :is(:hover, :focus-visible)) .empty-arc .lightarc-inside {
+    color: rgb(var(--glow-light));
   }
   .empty-title {
     margin: 0;

@@ -1,0 +1,132 @@
+/* The light arc. `--v` (0 to 1) is how much of it is lit; everything else follows it. */
+@layer components {
+  .lightarc {
+    --arc-deep: color-mix(in srgb, rgb(var(--glow-light)) 42%, rgb(var(--glow)));
+    --arc-pale: rgb(var(--glow-light));
+    --thick: 1.7;
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 10rem;
+    aspect-ratio: 1;
+  }
+  .lightarc[data-size="sm"] {
+    --thick: 4.5;
+    width: 4rem;
+  }
+  .lightarc[data-size="lg"] {
+    width: 16rem;
+  }
+  .lightarc > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .lightarc-inside {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    max-width: 64%;
+    color: #fff;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .lightarc-stop-a {
+    stop-color: var(--arc-pale);
+  }
+  .lightarc-stop-b {
+    stop-color: var(--arc-deep);
+    stop-opacity: 0.45;
+  }
+  /* What gets measured has to be read at any point, so it doesn't fade towards the tips. */
+  .lightarc[data-measured] .lightarc-stop-b {
+    stop-opacity: 0.95;
+  }
+
+  .lightarc-track {
+    stroke: rgb(255 255 255 / 0.1);
+    stroke-width: var(--thick);
+    stroke-linecap: round;
+  }
+  .lightarc-light {
+    stroke-dasharray: var(--v) 2;
+    stroke-linecap: round;
+    /* At 0, the round end would leave a dot. */
+    opacity: min(1, var(--v) * 100);
+    transition: stroke-dasharray 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: lightarc-draw 1.3s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  @keyframes lightarc-draw {
+    from {
+      stroke-dasharray: 0 2;
+    }
+  }
+  .lightarc-halo {
+    stroke: var(--arc-deep);
+    stroke-width: 7;
+    stroke-opacity: 0.5;
+  }
+  .lightarc-glow {
+    stroke: var(--arc-deep);
+    stroke-width: 3.4;
+    stroke-opacity: 0.9;
+  }
+  .lightarc-line {
+    stroke-width: var(--thick);
+  }
+  .lightarc-veil {
+    fill: var(--arc-pale);
+    fill-opacity: 0.12;
+  }
+  .lightarc-edge {
+    stroke-width: 0.45;
+    stroke-opacity: 0.8;
+  }
+  /* In small, the veils can't be told apart and only blur the line. */
+  .lightarc[data-size="sm"] .lightarc-veils {
+    display: none;
+  }
+  .lightarc[data-size="sm"] .lightarc-glow {
+    stroke-width: 6;
+    stroke-opacity: 0.7;
+  }
+
+  /* The point the light has reached. */
+  .lightarc-head {
+    fill: #fff;
+    opacity: min(1, var(--v) * 100);
+    transform: rotate(calc(var(--v) * var(--sweep)));
+    transform-origin: 50px 50px;
+    filter: drop-shadow(0 0 3px var(--arc-pale));
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: lightarc-travel 1.3s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  @keyframes lightarc-travel {
+    from {
+      transform: rotate(0deg);
+    }
+  }
+
+  .lightarc-rays line {
+    stroke: rgb(255 255 255 / 0.16);
+    stroke-width: 0.8;
+    stroke-linecap: round;
+    transition: stroke 0.5s ease;
+  }
+  .lightarc-rays line[data-lit] {
+    stroke: color-mix(in srgb, var(--arc-pale) 75%, var(--arc-deep));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lightarc-light,
+    .lightarc-head,
+    .lightarc-rays line {
+      transition: none;
+      animation: none;
+    }
+  }
+}

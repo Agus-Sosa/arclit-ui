@@ -59,6 +59,7 @@ export const groups = [
       { to: '/componentes/actividad', label: 'Actividad', indent: true },
       { to: '/componentes/estado-vacio', label: 'Estado vacío', indent: true },
       { to: '/componentes/pie-de-pagina', label: 'Pie de página', indent: true },
+      { to: '/componentes/arco-de-luz', label: 'Arco de luz', indent: true },
       { to: '/componentes/progreso', label: 'Progreso', indent: true },
       { to: '/componentes/cargando', label: 'Cargando', indent: true },
       { subtitle: 'Superposiciones' },

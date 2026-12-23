@@ -40,6 +40,7 @@ export const componentPages = {
   'campo-con-busqueda': lazyPage(() => import('./docs/CampoConBusqueda.jsx')),
   etiqueta: lazyPage(() => import('./docs/Etiqueta.jsx')),
   'deslizador-de-rango': lazyPage(() => import('./docs/DeslizadorDeRango.jsx')),
+  'arco-de-luz': lazyPage(() => import('./docs/ArcoDeLuz.jsx')),
   progreso: lazyPage(() => import('./docs/Progreso.jsx')),
   cargando: lazyPage(() => import('./docs/Cargando.jsx')),
   tarjeta: lazyPage(() => import('./docs/Tarjeta.jsx')),

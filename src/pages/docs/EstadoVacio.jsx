@@ -8,11 +8,11 @@ import { d, localized } from './i18n.js'
 const emptySource = emptyCode + emptyStyles
 
 const behaviors = localized(() => ([
-  [d("La lámpara apagada"), d("El ícono va dentro de un halo dibujado con líneas finas, sin luz. Todo el estado está apagado salvo la acción: la luz está en lo que conviene hacer ahora.")],
+  [d("La lámpara apagada"), d("El ícono va dentro del arco de Arclit, sin luz. Todo el estado está apagado salvo la acción. Al apuntarla, con el mouse o con el teclado, el arco se enciende.")],
   [d("Qué lleva"), d("Un título que dice qué pasa, una frase que invita (opcional) y la acción (opcional). El ícono también es opcional.")],
   [d("Sin acción"), d("Si no hay nada para hacer (una búsqueda sin resultados, por ejemplo), la acción se omite y queda todo apagado.")],
   [d("Textos largos"), d("El título y la frase se parten, incluso una palabra larga sin espacios. El estado nunca ensancha la página.")],
-  [d("Accesibilidad"), d("Es una región (`section`) con el título como encabezado. El ícono y el halo son decorativos.")],
+  [d("Accesibilidad"), d("Es una región (`section`) con el título como encabezado. El ícono y el arco son decorativos.")],
 ]))
 
 export default function EstadoVacio() {
@@ -31,7 +31,7 @@ export default function EstadoVacio() {
         </Preview>
       </Section>
 
-      <Section n="02" title={d("Con acción")} note={d("Lo único encendido es el botón.")} layout="stack"
+      <Section n="02" title={d("Con acción")} note={d("Apuntá el botón: el arco se enciende.")} layout="stack"
         code={'<EmptyState\n  icon={FolderOpen}\n  title="Todavía no hay proyectos"\n  action={<Button>Crear un proyecto</Button>}\n>\n  Un proyecto reúne las tareas de un trabajo.\n</EmptyState>'}
       >
         <Preview className="py-6">

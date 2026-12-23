@@ -1,5 +1,6 @@
 import { useId } from 'react'
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react'
+import { LightArc } from './LightArc.jsx'
 import { smoothPath } from './chartMath.js'
 import { cx } from './cx.js'
 
@@ -22,18 +23,25 @@ function trace(values) {
  * - icon:    un ícono (componente de lucide-react) para la esquina
  * - trend:   lista de números (mínimo 2) para el rastro
  * - trendLabel: lo que dice el rastro para un lector de pantalla ("Subió de 6 a 12 en siete días"). Sin él, queda oculto.
+ * - meter:   de 0 a 100, cuánto va de la meta: un arco de luz en la esquina, con el ícono adentro. Es un dibujo:
+ *            decí la meta con palabras en `hint` ("de 40 entregas").
  * - featured: true -> la tarjeta se enciende. Conviene una sola por pantalla.
  */
-export function Stat({ label, value, delta, deltaTone, hint, icon: Icon, trend, trendLabel, featured = false, className, ...props }) {
+export function Stat({ label, value, delta, deltaTone, hint, icon: Icon, trend, trendLabel, meter, featured = false, className, ...props }) {
   const uid = useId()
   const line = trend && trend.length > 1 ? trace(trend) : null
   const tone = deltaTone ?? (String(delta).trim().startsWith('-') ? 'down' : 'up')
 
   return (
-    <article data-featured={featured || undefined} className={cx('stat', className)} {...props}>
+    <article data-featured={featured || undefined} data-meter={meter != null || undefined} className={cx('stat', className)} {...props}>
       <header className="stat-head">
         <span className="stat-label">{label}</span>
-        {Icon && (
+        {meter != null && (
+          <LightArc value={meter} size="sm" className="stat-meter" aria-hidden="true">
+            {Icon && <Icon size={16} />}
+          </LightArc>
+        )}
+        {Icon && meter == null && (
           <span className="stat-icon" aria-hidden="true">
             <Icon size={16} />
           </span>

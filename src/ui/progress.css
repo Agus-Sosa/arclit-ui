@@ -75,7 +75,51 @@
     }
   }
 
+  /* En arco: el valor adentro y el nombre debajo. */
+  .progress[data-shape="arc"] {
+    justify-items: center;
+    width: max-content;
+    max-width: 100%;
+    text-align: center;
+  }
+  .progress-arc-value {
+    font-size: 1.9rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .progress[data-size="sm"] .progress-arc-value {
+    font-size: 0.8rem;
+    letter-spacing: 0;
+  }
+  .progress-arc-label {
+    color: var(--text-strong);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  /* Sin valor, un tramo de luz recorre el arco de una punta a la otra. */
+  .lightarc[data-indeterminate="true"] .lightarc-light {
+    stroke-dashoffset: 0.3;
+    animation: progress-arc 1.9s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+  .lightarc[data-indeterminate="true"] :is(.lightarc-head, .lightarc-veils) {
+    display: none;
+  }
+  @keyframes progress-arc {
+    from {
+      stroke-dashoffset: 0.24;
+    }
+    to {
+      stroke-dashoffset: -0.94;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
+    .lightarc[data-indeterminate="true"] .lightarc-light {
+      stroke-dashoffset: -0.35;
+      animation: none;
+    }
     .progress-fill {
       transition: none;
     }

@@ -39,6 +39,7 @@ import {
   Kbd,
   Field,
   LineChart,
+  LightArc,
   Progress,
   RadioGroup,
   Skeleton,
@@ -351,6 +352,12 @@ export default function Resumen() {
               brand="faro."
               columns={[{ title: d("Producto"), links: [{ label: d("Resumen") }] }]}
             />
+          </Card>
+
+          <Card to="/componentes/arco-de-luz" title={d("Arco de luz")}>
+            <LightArc value={72} label={d("Avance")} className="!w-36">
+              <span className="text-2xl font-semibold">72%</span>
+            </LightArc>
           </Card>
 
           <Card to="/componentes/progreso" title={d("Progreso")}>
