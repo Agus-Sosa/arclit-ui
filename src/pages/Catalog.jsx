@@ -3,7 +3,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import {
   Alert, Badge, Button, Calendar, ChatBubble, Chip, Field, OtpInput, PricingCard, RangeSlider, Rating, Segmented, Switch,
 } from '../ui.jsx'
-import { groups } from './docs/DocsLayout.jsx'
+import { groups } from './docs/navGroups.js'
 import { useSiteLanguage } from './SiteLanguage.jsx'
 
 // El total sale del menú de la documentación: cuenta todas las páginas de componentes.

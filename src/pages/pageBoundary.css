@@ -1,0 +1,9 @@
+/* The ring waits a moment before showing up: on a good connection the page arrives first and nothing flickers. */
+.page-loading {
+  animation: page-loading 0.3s ease 0.25s both;
+}
+@keyframes page-loading {
+  from {
+    opacity: 0;
+  }
+}

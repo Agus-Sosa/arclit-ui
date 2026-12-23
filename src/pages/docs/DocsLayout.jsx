@@ -7,93 +7,9 @@ import { usePhone } from '../../usePhone.js'
 import SearchPalette from './SearchPalette.jsx'
 import LanguageSwitch from '../LanguageSwitch.jsx'
 import { useSiteLanguage } from '../SiteLanguage.jsx'
+import PageBoundary from '../PageBoundary.jsx'
 import { d } from './i18n.js'
-
-// Un ítem con `subtitle` es un rótulo de subcategoría (no un enlace); los ítems con `indent` quedan debajo de él.
-// La documentación (guías) y los componentes son dos secciones aparte, cada una con su propio menú lateral.
-const docGroups = [
-  {
-    title: 'Documentación',
-    items: [
-      { to: '/documentacion', end: true, label: 'Introducción' },
-      { to: '/documentacion/instalacion', label: 'Instalación' },
-      { to: '/documentacion/luz', label: 'Personalizar la luz' },
-      { to: '/documentacion/accesibilidad', label: 'Teclado y accesibilidad' },
-      { to: '/documentacion/copiar', label: 'Copiar componentes' },
-      { to: '/documentacion/novedades', label: 'Novedades' },
-    ],
-  },
-]
-
-export const groups = [
-  {
-    title: 'Componentes',
-    items: [
-      { to: '/componentes', end: true, label: 'Resumen' },
-      { to: '/componentes/todos', label: 'Todos los componentes' },
-      { subtitle: 'Entrada|grupo' },
-      { to: '/componentes/boton', label: 'Botón', indent: true },
-      { to: '/componentes/campo', label: 'Campo', indent: true },
-      { to: '/componentes/area-de-texto', label: 'Área de texto', indent: true },
-      { to: '/componentes/casilla', label: 'Casilla', indent: true },
-      { to: '/componentes/opciones', label: 'Opciones', indent: true },
-      { to: '/componentes/interruptor', label: 'Interruptor', indent: true },
-      { to: '/componentes/deslizador', label: 'Deslizador', indent: true },
-      { to: '/componentes/calendario', label: 'Calendario', indent: true },
-      { to: '/componentes/campo-de-fecha', label: 'Campo de fecha', indent: true },
-      { to: '/componentes/selector', label: 'Selector', indent: true },
-      { to: '/componentes/campo-numerico', label: 'Campo numérico', indent: true },
-      { to: '/componentes/control-segmentado', label: 'Control segmentado', indent: true },
-      { to: '/componentes/deslizador-de-rango', label: 'Deslizador de rango', indent: true },
-      { to: '/componentes/codigo-de-verificacion', label: 'Código de verificación', indent: true },
-      { to: '/componentes/subida-de-archivos', label: 'Subida de archivos', indent: true },
-      { to: '/componentes/puntuacion', label: 'Puntuación', indent: true },
-      { to: '/componentes/menu', label: 'Menú desplegable', indent: true },
-      { subtitle: 'Contenido' },
-      { to: '/componentes/acordeon', label: 'Acordeón', indent: true },
-      { to: '/componentes/alerta', label: 'Alerta', indent: true },
-      { to: '/componentes/avatar', label: 'Avatar', indent: true },
-      { to: '/componentes/esqueleto', label: 'Esqueleto', indent: true },
-      { to: '/componentes/separador', label: 'Separador', indent: true },
-      { to: '/componentes/tabla', label: 'Tabla', indent: true },
-      { to: '/componentes/tecla', label: 'Tecla', indent: true },
-      { to: '/componentes/insignia', label: 'Insignia', indent: true },
-      { to: '/componentes/etiqueta', label: 'Etiqueta', indent: true },
-      { to: '/componentes/tarjeta', label: 'Tarjeta', indent: true },
-      { to: '/componentes/carrusel', label: 'Carrusel', indent: true },
-      { to: '/componentes/testimonio', label: 'Testimonio', indent: true },
-      { to: '/componentes/linea-de-tiempo', label: 'Línea de tiempo', indent: true },
-      { to: '/componentes/burbujas-de-chat', label: 'Burbujas de chat', indent: true },
-      { to: '/componentes/tarjeta-de-plan', label: 'Tarjeta de plan', indent: true },
-      { to: '/componentes/cifra', label: 'Cifra', indent: true },
-      { to: '/componentes/graficos', label: 'Gráficos', indent: true },
-      { to: '/componentes/actividad', label: 'Actividad', indent: true },
-      { to: '/componentes/estado-vacio', label: 'Estado vacío', indent: true },
-      { to: '/componentes/pie-de-pagina', label: 'Pie de página', indent: true },
-      { to: '/componentes/progreso', label: 'Progreso', indent: true },
-      { to: '/componentes/cargando', label: 'Cargando', indent: true },
-      { subtitle: 'Superposiciones' },
-      { to: '/componentes/modal', label: 'Modal', indent: true },
-      { to: '/componentes/panel', label: 'Panel lateral', indent: true },
-      { to: '/componentes/tooltip', label: 'Tooltip', indent: true },
-      { to: '/componentes/aviso', label: 'Aviso', indent: true },
-      { to: '/componentes/paleta-de-comandos', label: 'Paleta de comandos', indent: true },
-      { to: '/componentes/popover', label: 'Popover', indent: true },
-      { to: '/componentes/recorrido', label: 'Recorrido', indent: true },
-      { to: '/componentes/campo-con-busqueda', label: 'Campo con búsqueda', indent: true },
-      { subtitle: 'Navegación' },
-      { to: '/componentes/navegacion/isla', label: 'Isla dinámica', indent: true },
-      { to: '/componentes/navegacion/dock', label: 'Dock inferior', indent: true },
-      { to: '/componentes/navegacion/barra-superior', label: 'Barra superior', indent: true },
-      { to: '/componentes/navegacion/barra-lateral', label: 'Barra lateral', indent: true },
-      { to: '/componentes/navegacion/barra-inferior', label: 'Barra inferior', indent: true },
-      { to: '/componentes/navegacion/pestanas', label: 'Pestañas con luz', indent: true },
-      { to: '/componentes/navegacion/migas', label: 'Migas de luz', indent: true },
-      { to: '/componentes/navegacion/paginacion', label: 'Paginación', indent: true },
-      { to: '/componentes/navegacion/pasos', label: 'Pasos', indent: true },
-    ],
-  },
-]
+import { docGroups, groups } from './navGroups.js'
 
 /** Atajos al final de cada página: la anterior y la siguiente del menú, en el mismo orden en que aparecen a la izquierda. */
 function PageNav({ groups: navGroups }) {
@@ -293,7 +209,6 @@ export default function DocsLayout() {
       </aside>
 
       <SearchPalette groups={navGroups} heading={inGuides ? d("Documentación") : d("Componentes")} open={searching} onClose={() => setSearching(false)} />
-      {!gallery && <PageIndex />}
 
       {/* En un celular la navegación va abajo: una barra con íconos, y la búsqueda como botón principal. */}
       {phone && (
@@ -359,8 +274,12 @@ export default function DocsLayout() {
       {/* El contenido va centrado en el espacio entre el menú y el índice (arriba queda lugar para la isla, que flota encima). */}
       <main className={gallery ? 'px-6 pt-20 pb-28 md:px-10 md:pt-28 md:pb-20' : 'px-6 pt-6 pb-28 md:px-8 md:pt-24 md:pb-20 lg:px-10 xl:pr-72'}>
         <div className={`mx-auto ${gallery ? 'max-w-6xl' : 'max-w-5xl'}`}>
-          <Outlet key={locale} context={{ openSearch: () => setSearching(true) }} />
-          {!gallery && <PageNav groups={navGroups} />}
+          {/* The index reads the sections of the page, so it waits for it inside the same boundary. */}
+          <PageBoundary key={`${locale}:${pathname}`}>
+            <Outlet context={{ openSearch: () => setSearching(true) }} />
+            {!gallery && <PageNav groups={navGroups} />}
+            {!gallery && <PageIndex />}
+          </PageBoundary>
         </div>
       </main>
     </div>

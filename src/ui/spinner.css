@@ -16,6 +16,9 @@
   .spinner[data-size="lg"] {
     --s: 2.75rem;
   }
+  .spinner[data-size="xl"] {
+    --s: 5.5rem;
+  }
 
   /* Arco: un anillo apagado y, encima, un arco de luz que gira y se desvanece en la cola. */
   .spinner[data-variant="arc"] {
@@ -90,6 +93,69 @@
     animation: spinner-ring 1.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
   }
 
+  /* Aro: el del logo. La luz nace abajo, sube por los dos lados y se escapa por la abertura; dos velos finos la siguen. */
+  .spinner[data-variant="ring"] {
+    --spin: rgb(var(--glow-light));
+    --spin-deep: color-mix(in srgb, rgb(var(--glow-light)) 35%, rgb(var(--glow)));
+  }
+  .spinner[data-variant="ring"] svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .spinner[data-variant="ring"] path {
+    stroke-width: 5;
+    stroke-linecap: round;
+  }
+  .spinner[data-variant="ring"] .spinner-track {
+    stroke: currentColor;
+    opacity: 0.12;
+  }
+  .spinner[data-variant="ring"] .spinner-light {
+    filter: drop-shadow(0 0 4px var(--spin-deep));
+  }
+  .spinner[data-variant="ring"] g path {
+    stroke-dasharray: 1 3;
+    stroke-dashoffset: 1.1;
+    animation: spinner-rise 2s cubic-bezier(0.45, 0, 0.4, 1) infinite;
+    animation-delay: calc(var(--i) * 0.13s);
+  }
+  .spinner[data-variant="ring"] .spinner-veil {
+    opacity: 0.75;
+    transform-origin: 32px 58px;
+    transform: scale(0.8, 0.88) rotate(-4deg);
+  }
+  .spinner[data-variant="ring"] .spinner-veil + .spinner-veil {
+    opacity: 0.6;
+    transform: scale(1.14, 0.95) rotate(4deg);
+  }
+  .spinner[data-variant="ring"] .spinner-veil path {
+    stroke-width: 1.2;
+  }
+  .spinner[data-variant="ring"]:is([data-size="lg"], [data-size="xl"]) :is(.spinner-light path, .spinner-track) {
+    stroke-width: 3.4;
+  }
+  /* En chico los velos no se distinguen: queda solo el aro, más grueso. */
+  .spinner[data-variant="ring"][data-size="sm"] .spinner-veil {
+    display: none;
+  }
+  .spinner[data-variant="ring"][data-size="sm"] path {
+    stroke-width: 7;
+  }
+
+  @keyframes spinner-rise {
+    0% {
+      stroke-dashoffset: 1.1;
+    }
+    48%,
+    56% {
+      stroke-dashoffset: 0;
+    }
+    100% {
+      stroke-dashoffset: -1.1;
+    }
+  }
   @keyframes spinner-turn {
     to {
       transform: rotate(360deg);
@@ -141,6 +207,11 @@
     }
     .spinner[data-variant="dots"] i {
       animation-name: spinner-fade;
+    }
+    /* El aro queda entero y solo respira. */
+    .spinner[data-variant="ring"] g path {
+      stroke-dashoffset: 0;
+      animation: spinner-fade 2.6s ease-in-out infinite;
     }
     @keyframes spinner-fade {
       0%,

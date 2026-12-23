@@ -361,8 +361,9 @@ export default function Resumen() {
           </Card>
 
           <Card to="/componentes/cargando" title={d("Cargando")}>
-            <div className="flex items-center gap-7">
+            <div className="flex flex-wrap items-center justify-center gap-6">
               <Spinner label={d("Cargando")} />
+              <Spinner variant="arc" label={d("Cargando")} />
               <Spinner variant="dots" label={d("Cargando")} />
               <Spinner variant="bars" label={d("Cargando")} />
               <Spinner variant="pulse" label={d("Cargando")} />

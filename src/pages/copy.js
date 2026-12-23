@@ -5,6 +5,11 @@ export const copy = {
   es: {
     lang: { label: 'Idioma', es: 'Español', en: 'English' },
     back: 'Volver a Arclit',
+    pageFailed: {
+      title: 'No pudimos traer esta página',
+      text: 'Puede ser la conexión, o que haya una versión nueva del sitio.',
+      action: 'Recargar',
+    },
     docsTitle: 'Componentes · Arclit',
     guidesTitle: 'Documentación · Arclit',
     landing: {
@@ -97,12 +102,17 @@ export const copy = {
       components: 'Componentes', button: 'Botón', table: 'Tabla', charts: 'Gráficos', palette: 'Paleta de comandos',
       examples: 'Ejemplos', landing: 'Landing', board: 'Tablero', settings: 'Ajustes', agenda: 'Agenda',
       legal: '© 2026 Arclit · React 19 y Tailwind 4',
-      status: 'Versión 0.1.10 · en desarrollo',
+      status: 'Versión 0.1.11 · en desarrollo',
     },
   },
   en: {
     lang: { label: 'Language', es: 'Español', en: 'English' },
     back: 'Back to Arclit',
+    pageFailed: {
+      title: "We couldn't get this page",
+      text: 'It may be your connection, or there may be a new version of the site.',
+      action: 'Reload',
+    },
     docsTitle: 'Components · Arclit',
     guidesTitle: 'Documentation · Arclit',
     landing: {
@@ -195,7 +205,7 @@ export const copy = {
       components: 'Components', button: 'Button', table: 'Table', charts: 'Charts', palette: 'Command palette',
       examples: 'Examples', landing: 'Landing', board: 'Dashboard', settings: 'Settings', agenda: 'Schedule',
       legal: '© 2026 Arclit · React 19 and Tailwind 4',
-      status: 'Version 0.1.10 · in development',
+      status: 'Version 0.1.11 · in development',
     },
   },
 }

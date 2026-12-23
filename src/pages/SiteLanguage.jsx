@@ -1,13 +1,13 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import { Language } from '../ui.jsx'
 import { copy } from './copy.js'
-import { setDocsLocale } from './docs/i18n.js'
+import { loadDictionary, setDocsLocale } from './docs/i18n.js'
 
 const SiteLanguageContext = createContext({ locale: 'es', setLocale: () => {}, c: copy.es })
 const KEY = 'arclit-lang'
 
 // El idioma que se ve al entrar: el que se eligió la última vez o, si no hay, el del navegador.
-const initial = () => {
+export const initialLocale = () => {
   try {
     const saved = localStorage.getItem(KEY)
     if (saved === 'es' || saved === 'en') return saved
@@ -21,7 +21,7 @@ const initial = () => {
  * Da a la portada su idioma ('es' o 'en'): guarda la elección, ajusta el `lang` de la página y le pasa el idioma a los componentes de Arclit que haya adentro.
  */
 export function SiteLanguage({ children }) {
-  const [choice, setLocale] = useState(initial)
+  const [choice, setChoice] = useState(initialLocale)
   const locale = choice
   // La documentación lee el idioma de acá al dibujarse (ver docs/i18n.js).
   setDocsLocale(locale)
@@ -40,7 +40,15 @@ export function SiteLanguage({ children }) {
     }
   }, [locale, choice])
 
-  const value = useMemo(() => ({ locale, setLocale, c: copy[locale] }), [locale])
+  const value = useMemo(
+    () => ({
+      locale,
+      // The page changes once the dictionary is here; if it can't be downloaded, it stays as it was.
+      setLocale: (next) => loadDictionary(next).then(() => setChoice(next), () => {}),
+      c: copy[locale],
+    }),
+    [locale],
+  )
   return (
     <SiteLanguageContext.Provider value={value}>
       <Language locale={locale}>{children}</Language>

@@ -1,10 +1,25 @@
-import en from './en.js'
-
-// Idioma de la documentación. Lo fija DocsLayout antes de dibujar las páginas, y cada cambio de idioma vuelve a
+// Idioma de la documentación. Lo fija SiteLanguage antes de dibujar las páginas, y cada cambio de idioma vuelve a
 // montar la página, así que los textos se leen de acá al dibujarla.
 let locale = 'es'
 export const setDocsLocale = (value) => {
   locale = value
+}
+
+// The English dictionary is big, so only who reads in English downloads it (Spanish is written in the pages).
+let en = {}
+let loading = null
+export const loadDictionary = (to = locale) => {
+  if (to !== 'en') return Promise.resolve()
+  loading ??= import('./en.js').then(
+    (module) => {
+      en = module.default
+    },
+    (error) => {
+      loading = null // the next attempt asks for it again
+      throw error
+    },
+  )
+  return loading
 }
 
 /** Traduce un texto de la documentación. El texto original (en español) es la clave; sin traducción, queda como está. */
