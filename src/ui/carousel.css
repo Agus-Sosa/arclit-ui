@@ -1,6 +1,6 @@
 /* Carrusel de imágenes. Se carga desde arclit.css con @import. La fila usa el desplazamiento nativo con imán a cada
-   diapositiva; la actual (data-active) queda encendida y las demás apagadas. Las flechas y los puntos flotan sobre
-   la imagen, con un fondo oscuro desenfocado para que se lean sobre cualquier foto. */
+   diapositiva; la actual (data-active) queda encendida y las demás apagadas. Las flechas y los puntos van juntos en
+   una píldora oscura abajo, para que nunca choquen con el texto de la foto, que crece hacia arriba. */
 @layer components {
   .carousel {
     --carousel-ratio: 16 / 9;
@@ -23,6 +23,17 @@
   }
   .carousel-track::-webkit-scrollbar {
     display: none;
+  }
+  .carousel-track[data-draggable] {
+    cursor: grab;
+  }
+  /* Mientras se arrastra (y hasta que llega) el imán se apaga: si no, pelearía con la mano. */
+  .carousel-track[data-dragging] {
+    scroll-snap-type: none;
+    user-select: none;
+  }
+  .carousel-track[data-dragging="true"] {
+    cursor: grabbing;
   }
   .carousel-track:focus-visible {
     outline: 2px solid rgb(221 214 254);
@@ -157,47 +168,8 @@
     opacity: 1;
   }
 
-  /* Flechas a los lados, centradas en vertical. */
-  .carousel-arrow {
-    position: absolute;
-    top: 50%;
-    z-index: 2;
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    translate: 0 -50%;
-    border-radius: 999px;
-    border: 1px solid rgb(255 255 255 / 0.18);
-    background: rgb(0 0 0 / 0.55);
-    backdrop-filter: blur(8px);
-    color: #fff;
-    cursor: pointer;
-    transition:
-      border-color 0.25s ease,
-      opacity 0.25s ease;
-  }
-  .carousel-arrow[data-side="prev"] {
-    left: 0.75rem;
-  }
-  .carousel-arrow[data-side="next"] {
-    right: 0.75rem;
-  }
-  .carousel-arrow:hover {
-    border-color: rgb(var(--glow-light) / 0.6);
-  }
-  .carousel-arrow[aria-disabled="true"] {
-    opacity: 0;
-    pointer-events: none;
-  }
-  .carousel-arrow:focus-visible,
-  .carousel-dot:focus-visible {
-    outline: 2px solid rgb(221 214 254);
-    outline-offset: 2px;
-  }
-
-  /* Los puntos, en una píldora oscura abajo al centro. */
-  .carousel-dots {
+  /* La píldora de abajo: una flecha, los puntos y la otra flecha. */
+  .carousel-bar {
     position: absolute;
     bottom: 0.75rem;
     left: 50%;
@@ -207,9 +179,42 @@
     padding: 0 0.4rem;
     translate: -50% 0;
     border-radius: 999px;
-    background: rgb(0 0 0 / 0.5);
+    background: rgb(0 0 0 / 0.55);
     backdrop-filter: blur(8px);
   }
+  .carousel-bar:has(.carousel-arrow) {
+    padding: 0;
+  }
+  .carousel-arrow {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    transition:
+      color 0.25s ease,
+      opacity 0.25s ease;
+  }
+  .carousel-arrow:hover {
+    color: rgb(var(--glow-light));
+  }
+  /* En una punta la flecha se apaga pero queda en su lugar, así lo demás no se corre. */
+  .carousel-arrow[aria-disabled="true"] {
+    color: #fff;
+    opacity: 0.28;
+    cursor: default;
+  }
+  .carousel-arrow:focus-visible,
+  .carousel-dot:focus-visible {
+    outline: 2px solid rgb(221 214 254);
+    outline-offset: -2px;
+  }
+
   /* El botón es más grande que el punto, para que sea fácil de tocar. */
   .carousel-dot {
     display: grid;
@@ -243,27 +248,32 @@
   }
 }
 
-/* En una pantalla angosta la tarjeta se corre para no quedar debajo de las flechas. */
+/* En una pantalla angosta la tarjeta usa todo el ancho. Abierta, ocupa toda la foto, que ahí es baja: la etiqueta y las
+   flechas se guardan hasta cerrarla, y si el texto igual no entra, se desplaza. */
 @media (max-width: 30rem) {
   .carousel-caption.arc-ring {
-    bottom: 3.2rem;
-    left: 3.1rem;
-    max-width: calc(100% - 6.2rem);
-    max-height: calc(100% - 3.8rem);
+    left: 0.75rem;
+    max-width: calc(100% - 1.5rem);
   }
-}
-
-/* En una pantalla angosta las flechas se achican, para no tapar la imagen. */
-@media (max-width: 30rem) {
-  .carousel-arrow {
-    width: 2.25rem;
-    height: 2.25rem;
+  .carousel-caption.arc-ring[data-open] {
+    inset: 0.5rem;
+    grid-template-rows: auto minmax(0, 1fr);
+    max-width: none;
+    max-height: none;
+    background: rgb(15 19 24 / 0.72);
   }
-  .carousel-arrow[data-side="prev"] {
-    left: 0.4rem;
+  .carousel-caption[data-open] .badge {
+    display: none;
   }
-  .carousel-arrow[data-side="next"] {
-    right: 0.4rem;
+  .carousel-caption[data-open] .carousel-more {
+    grid-template-rows: minmax(0, 1fr);
+    min-height: 0;
+  }
+  .carousel-caption[data-open] .carousel-text {
+    pointer-events: auto;
+  }
+  .carousel:has([data-active] .carousel-caption[data-open]) .carousel-bar {
+    visibility: hidden;
   }
 }
 

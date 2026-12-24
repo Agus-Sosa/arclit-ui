@@ -2,13 +2,14 @@ import { Children, useCallback, useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, Info } from 'lucide-react'
 import { Badge } from './Badge.jsx'
 import { cx } from './cx.js'
+import { dragTarget, useDragScroll } from './dragScroll.js'
 import { useT } from './Language.jsx'
 
 const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /**
- * Carrusel de imágenes (o de lo que quieras): una fila de diapositivas que se desliza de a una, con los dedos o con
- * las flechas. Todo está apagado salvo la diapositiva actual, y una luz marca cuál es en los puntos de abajo.
+ * Carrusel de imágenes (o de lo que quieras): una fila de diapositivas que se desliza de a una, con los dedos,
+ * arrastrando con el mouse o con las flechas. Todo está apagado salvo la diapositiva actual, y una luz marca cuál es en los puntos de abajo.
  *
  * Cada hijo es una diapositiva. Para fotos usá <CarouselImage src alt caption />. Se desliza con el desplazamiento nativo
  * del navegador (con imán a cada una), así que el trackpad, el mouse y los toques funcionan sin código extra.
@@ -107,6 +108,12 @@ export function Carousel({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
+  // Con el mouse se arrastra manteniendo el clic. Al soltar, la fila va a la diapositiva que toca y `onScroll` la marca.
+  const drag = useDragScroll(track, {
+    enabled: total > 1,
+    onEnd: (moved) => scrollTo(dragTarget(track.current.scrollLeft / track.current.clientWidth, moved, total)),
+  })
+
   const onKeyDown = (e) => {
     if (e.target !== e.currentTarget) return
     const moves = { ArrowRight: current + 1, ArrowLeft: current - 1, Home: 0, End: total - 1 }
@@ -131,6 +138,7 @@ export function Carousel({
         aria-label={label}
         onScroll={onScroll}
         onKeyDown={onKeyDown}
+        {...drag}
       >
         {slides.map((slide, i) => (
           <div
@@ -147,44 +155,42 @@ export function Carousel({
         ))}
       </div>
 
-      {controls && total > 1 && (
-        <>
-          <button
-            type="button"
-            className="carousel-arrow"
-            data-side="prev"
-            aria-label={t('carousel.prev')}
-            aria-disabled={current === 0 || undefined}
-            onClick={() => goTo(current - 1)}
-          >
-            <ChevronLeft size={20} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            className="carousel-arrow"
-            data-side="next"
-            aria-label={t('carousel.next')}
-            aria-disabled={current === total - 1 || undefined}
-            onClick={() => goTo(current + 1)}
-          >
-            <ChevronRight size={20} aria-hidden="true" />
-          </button>
-        </>
-      )}
-
-      {dots && total > 1 && (
-        <div className="carousel-dots">
-          {slides.map((_, i) => (
+      {(controls || dots) && total > 1 && (
+        <div className="carousel-bar">
+          {controls && (
             <button
-              key={i}
               type="button"
-              className="carousel-dot"
-              data-active={i === current || undefined}
-              aria-label={t('carousel.goTo', i + 1)}
-              aria-current={i === current ? 'true' : undefined}
-              onClick={() => goTo(i)}
-            />
-          ))}
+              className="carousel-arrow"
+              aria-label={t('carousel.prev')}
+              aria-disabled={current === 0 || undefined}
+              onClick={() => goTo(current - 1)}
+            >
+              <ChevronLeft size={18} aria-hidden="true" />
+            </button>
+          )}
+          {dots &&
+            slides.map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                className="carousel-dot"
+                data-active={i === current || undefined}
+                aria-label={t('carousel.goTo', i + 1)}
+                aria-current={i === current ? 'true' : undefined}
+                onClick={() => goTo(i)}
+              />
+            ))}
+          {controls && (
+            <button
+              type="button"
+              className="carousel-arrow"
+              aria-label={t('carousel.next')}
+              aria-disabled={current === total - 1 || undefined}
+              onClick={() => goTo(current + 1)}
+            >
+              <ChevronRight size={18} aria-hidden="true" />
+            </button>
+          )}
         </div>
       )}
     </section>

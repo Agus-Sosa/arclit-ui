@@ -50,6 +50,7 @@ export const groups = [
       { to: '/componentes/etiqueta', label: 'Etiqueta', indent: true },
       { to: '/componentes/tarjeta', label: 'Tarjeta', indent: true },
       { to: '/componentes/carrusel', label: 'Carrusel', indent: true },
+      { to: '/componentes/paneles-de-imagenes', label: 'Paneles de imágenes', indent: true },
       { to: '/componentes/testimonio', label: 'Testimonio', indent: true },
       { to: '/componentes/linea-de-tiempo', label: 'Línea de tiempo', indent: true },
       { to: '/componentes/burbujas-de-chat', label: 'Burbujas de chat', indent: true },

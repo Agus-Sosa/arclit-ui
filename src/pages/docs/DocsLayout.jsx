@@ -139,11 +139,11 @@ export default function DocsLayout() {
 
   return (
     <div className={gallery ? '' : 'md:pl-60 lg:pl-64 xl:pl-80'}>
-      <aside hidden={gallery} className="docs-aside px-6 pt-6 pb-2 md:fixed md:inset-y-0 md:left-0 md:z-40 md:w-60 md:overflow-y-auto md:p-0 lg:w-64 xl:w-80">
+      <aside hidden={gallery} className="docs-aside px-6 pt-6 pb-2 md:fixed md:inset-y-0 md:left-0 md:z-40 md:w-60 md:overflow-y-auto md:p-0 md:[scrollbar-width:thin] lg:w-64 xl:w-80">
         <NavLink
           to="/"
           aria-label={d("Arclit, inicio")}
-          className="hidden h-16 items-center gap-2 px-7 font-display text-lg font-bold tracking-tight md:flex"
+          className="hidden h-16 items-center gap-2 px-5 font-display text-lg font-bold tracking-tight md:flex lg:px-7"
         >
           <img src={`${import.meta.env.BASE_URL}arclit-mark.svg`} alt="" aria-hidden="true" className="size-6" />
           <span>
@@ -155,7 +155,7 @@ export default function DocsLayout() {
           <LanguageSwitch />
         </div>
 
-        <div className="hidden items-center gap-2 px-4 pt-1 pb-2 md:flex">
+        <div className="hidden items-center gap-2 px-2 pt-1 pb-2 md:flex lg:px-4">
           <button
             type="button"
             onClick={() => setSearching(true)}
@@ -172,7 +172,7 @@ export default function DocsLayout() {
 
         <nav
           aria-label={d("Documentación")}
-          className="hidden md:block md:px-4 md:pt-3 md:pb-8"
+          className="hidden md:block md:px-2 md:pt-3 md:pb-8 lg:px-4"
         >
           {navGroups.map((g, i) => (
             <div
@@ -193,7 +193,7 @@ export default function DocsLayout() {
                   key={item.to}
                   to={item.to}
                   end={item.end}
-                  className={`arc-current inline-flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2 text-[15px] whitespace-nowrap text-muted transition-colors hover:bg-white/5 hover:text-fg aria-[current=page]:bg-white/10 aria-[current=page]:text-white md:flex ${item.indent ? 'md:ml-3 md:rounded-l-none md:border-l md:border-white/10 md:pl-4 md:aria-[current=page]:border-glow' : ''}`}
+                  className={`arc-current inline-flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2 text-[15px] text-muted transition-colors hover:bg-white/5 hover:text-fg aria-[current=page]:bg-white/10 aria-[current=page]:text-white md:flex ${item.indent ? 'md:ml-3 md:rounded-l-none md:border-l md:border-white/10 md:pl-4 md:aria-[current=page]:border-glow' : ''}`}
                 >
                   {({ isActive }) => (
                     <>

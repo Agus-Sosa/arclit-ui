@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, Info } from 'lucide-react'
 import { Badge } from './Badge.jsx'
 import { cx } from './cx.js'
+import { useDragScroll } from './dragScroll.js'
 import { useT } from './Language.jsx'
 
 const clamp = (n, min, max) => Math.min(Math.max(n, min), max)
@@ -29,6 +30,7 @@ export function CarouselThumbs({ items, label, index, defaultIndex = 0, onChange
   const [info, setInfo] = useState(false)
   const [current, setCurrent] = useState(clamp(controlled ? index : defaultIndex, 0, Math.max(total - 1, 0)))
   const strip = useRef(null)
+  const main = useRef(null)
   const drag = useRef(null)
   const last = useRef(current)
 
@@ -64,17 +66,43 @@ export function CarouselThumbs({ items, label, index, defaultIndex = 0, onChange
     strip.current?.children[next]?.focus({ preventScroll: true })
   }
 
+  // Al arrastrar la imagen grande, la vecina va apareciendo con la mano; pasa si se suelta después de los 40 px.
+  const paint = (to, amount) => {
+    const images = main.current.querySelectorAll('.thumbs-image')
+    images.forEach((img, i) => {
+      img.style.transition = amount ? 'none' : ''
+      img.style.opacity = !amount ? '' : i === to ? amount : i === current ? 1 - amount * 0.6 : 0
+    })
+  }
   const onPointerDown = (e) => {
     if (e.button !== undefined && e.button !== 0) return
-    drag.current = { x: e.clientX, id: e.pointerId }
+    drag.current = { x: e.clientX, id: e.pointerId, moved: false }
   }
-  const onPointerUp = (e) => {
+  const onPointerMove = (e) => {
     const d = drag.current
-    drag.current = null
     if (!d || d.id !== e.pointerId) return
     const dx = e.clientX - d.x
-    if (Math.abs(dx) > 40) goTo(current + (dx < 0 ? 1 : -1))
+    if (!d.moved) {
+      if (Math.abs(dx) < 6) return
+      d.moved = true
+      main.current.setPointerCapture(e.pointerId)
+      main.current.dataset.dragging = 'true'
+    }
+    const to = current + (dx < 0 ? 1 : -1)
+    paint(to, to < 0 || to >= total ? 0 : Math.min(1, Math.abs(dx) / (main.current.clientWidth * 0.6)))
   }
+  const endDrag = (e, cancelled) => {
+    const d = drag.current
+    if (!d || d.id !== e.pointerId) return
+    drag.current = null
+    if (!d.moved) return
+    paint(-1, 0)
+    delete main.current.dataset.dragging
+    const dx = e.clientX - d.x
+    if (!cancelled && Math.abs(dx) > 40) goTo(current + (dx < 0 ? 1 : -1))
+  }
+
+  const stripDrag = useDragScroll(strip)
 
   const item = items[current] ?? {}
 
@@ -88,10 +116,13 @@ export function CarouselThumbs({ items, label, index, defaultIndex = 0, onChange
       {...props}
     >
       <div
+        ref={main}
         className="thumbs-main arc-ring"
         onPointerDown={onPointerDown}
-        onPointerUp={onPointerUp}
-        onPointerCancel={() => (drag.current = null)}
+        onPointerMove={onPointerMove}
+        onPointerUp={(e) => endDrag(e)}
+        onPointerCancel={(e) => endDrag(e, true)}
+        onLostPointerCapture={(e) => endDrag(e, true)}
       >
         {items.map((it, i) => (
           <img
@@ -105,9 +136,31 @@ export function CarouselThumbs({ items, label, index, defaultIndex = 0, onChange
             draggable={false}
           />
         ))}
-        <p className="thumbs-count" aria-hidden="true">
-          <span>{String(current + 1).padStart(2, '0')}</span> / {String(total).padStart(2, '0')}
-        </p>
+        <div className="thumbs-bar">
+          <button
+            type="button"
+            className="thumbs-arrow"
+            aria-label={t('carousel.prev')}
+            aria-disabled={current === 0 || undefined}
+            onPointerDown={(e) => e.stopPropagation()}
+            onClick={() => goTo(current - 1)}
+          >
+            <ChevronLeft size={18} aria-hidden="true" />
+          </button>
+          <p className="thumbs-count" aria-hidden="true">
+            <span>{String(current + 1).padStart(2, '0')}</span> / {String(total).padStart(2, '0')}
+          </p>
+          <button
+            type="button"
+            className="thumbs-arrow"
+            aria-label={t('carousel.next')}
+            aria-disabled={current === total - 1 || undefined}
+            onPointerDown={(e) => e.stopPropagation()}
+            onClick={() => goTo(current + 1)}
+          >
+            <ChevronRight size={18} aria-hidden="true" />
+          </button>
+        </div>
         {(item.caption || item.eyebrow || item.text) && (
           <div key={current} className="thumbs-caption arc-ring" data-open={info || undefined}>
             <div className="thumbs-caption-head">
@@ -135,29 +188,9 @@ export function CarouselThumbs({ items, label, index, defaultIndex = 0, onChange
             )}
           </div>
         )}
-        <button
-          type="button"
-          className="thumbs-arrow"
-          data-side="prev"
-          aria-label={t('carousel.prev')}
-          aria-disabled={current === 0 || undefined}
-          onClick={() => goTo(current - 1)}
-        >
-          <ChevronLeft size={20} aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          className="thumbs-arrow"
-          data-side="next"
-          aria-label={t('carousel.next')}
-          aria-disabled={current === total - 1 || undefined}
-          onClick={() => goTo(current + 1)}
-        >
-          <ChevronRight size={20} aria-hidden="true" />
-        </button>
       </div>
 
-      <div ref={strip} className="thumbs-strip" role="group" aria-label={label} onKeyDown={onKeyDown}>
+      <div ref={strip} className="thumbs-strip" role="group" aria-label={label} onKeyDown={onKeyDown} {...stripDrag}>
         {items.map((it, i) => (
           <button
             key={`${i}-${it.src}`}

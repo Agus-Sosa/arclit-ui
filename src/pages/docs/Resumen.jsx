@@ -39,6 +39,7 @@ import {
   Kbd,
   Field,
   LineChart,
+  ImagePanels,
   LightArc,
   Progress,
   RadioGroup,
@@ -283,9 +284,21 @@ export default function Resumen() {
               </div>
           </Card>
 
+          <Card to="/componentes/paneles-de-imagenes" title={d("Paneles de imágenes")}>
+            <ImagePanels
+              label={d("Ejemplo")}
+              height="9rem"
+              items={[
+                { src: `${import.meta.env.BASE_URL}ejemplos/paisaje.webp`, alt: d("Un lago de montaña al amanecer, con neblina") },
+                { src: `${import.meta.env.BASE_URL}ejemplos/producto.webp`, alt: d("Unos auriculares negros con reflejos violetas") },
+                { src: `${import.meta.env.BASE_URL}ejemplos/cafe.webp`, alt: d("Un café con espuma y una medialuna sobre una mesa de madera") },
+              ]}
+            />
+          </Card>
+
           <Card to="/componentes/carrusel" title={d("Carrusel")}>
               <div className="w-full max-w-[16rem]">
-                <Carousel label={d("Ejemplo")} controls={false}>
+                <Carousel label={d("Ejemplo")} ratio="1 / 1" controls={false}>
                   <CarouselImage src={`${import.meta.env.BASE_URL}ejemplos/paisaje.webp`} alt="" caption={d("Paisaje")} />
                   <CarouselImage src={`${import.meta.env.BASE_URL}ejemplos/producto.webp`} alt="" caption={d("Producto")} />
                 </Carousel>

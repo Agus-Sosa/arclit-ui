@@ -3,6 +3,7 @@ import assert from 'node:assert'
 import { createServer } from 'vite'
 import { createElement as h } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { dragTarget } from '../src/ui/dragScroll.js'
 
 // Los componentes son .jsx: los carga Vite en modo servidor y se renderizan a HTML.
 let vite, ui
@@ -68,4 +69,32 @@ test('CarouselCurved: una tarjeta por elemento, solo la activa visible para el l
   assert.match(out, /class="curved-panel" role="region" aria-label="Dos"/)
   assert.doesNotThrow(() => html(h(ui.CarouselCurved, { label: 'x', items, defaultIndex: -5 })))
   assert.doesNotThrow(() => html(h(ui.CarouselCurved, { label: 'x', items: [] })))
+})
+
+test('Carousel and CarouselThumbs: the arrows live in one bar with the position, away from the text', () => {
+  const slides = items.map((it) => h(ui.CarouselImage, { key: it.src, src: it.src, alt: it.alt }))
+  const bar = (props) => html(h(ui.Carousel, { label: 'x', ...props }, ...slides)).match(/<div class="carousel-bar">(.*?)<\/div>/)?.[1] ?? ''
+  const parts = (out) => [...out.matchAll(/class="carousel-(arrow|dot)"/g)].map((m) => m[1]).join()
+  assert.strictEqual(parts(bar()), 'arrow,dot,dot,dot,arrow')
+  assert.strictEqual(parts(bar({ dots: false })), 'arrow,arrow')
+  assert.strictEqual(parts(bar({ controls: false })), 'dot,dot,dot')
+  assert.strictEqual(bar({ controls: false, dots: false }), '')
+  const thumbs = html(h(ui.CarouselThumbs, { label: 'x', items })).match(/<div class="thumbs-bar">.*?<\/div>/)[0]
+  assert.strictEqual(count(thumbs, /thumbs-arrow/g), 2)
+  assert.match(thumbs, /thumbs-count/)
+})
+
+test('dragging: a short pull passes one slide, a tiny one goes back, and the ends hold', () => {
+  assert.strictEqual(dragTarget(1.2, 90, 4), 2)
+  assert.strictEqual(dragTarget(0.8, -90, 4), 0)
+  assert.strictEqual(dragTarget(1.05, 20, 4), 1)
+  assert.strictEqual(dragTarget(0.95, -20, 4), 1)
+  assert.strictEqual(dragTarget(3, 40, 4), 3)
+  assert.strictEqual(dragTarget(0, -40, 4), 0)
+})
+
+test('Carousel: it can be dragged only when there is somewhere to go', () => {
+  const slide = (it) => h(ui.CarouselImage, { key: it.src, src: it.src, alt: it.alt })
+  assert.match(html(h(ui.Carousel, { label: 'x' }, ...items.map(slide))), /data-draggable/)
+  assert.doesNotMatch(html(h(ui.Carousel, { label: 'x' }, slide(items[0]))), /data-draggable/)
 })

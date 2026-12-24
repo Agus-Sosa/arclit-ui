@@ -21,6 +21,7 @@ export const componentPages = {
   selector: lazyPage(() => import('./docs/Selector.jsx')),
   'control-segmentado': lazyPage(() => import('./docs/ControlSegmentado.jsx')),
   carrusel: lazyPage(() => import('./docs/Carrusel.jsx')),
+  'paneles-de-imagenes': lazyPage(() => import('./docs/PanelesDeImagenes.jsx')),
   testimonio: lazyPage(() => import('./docs/Testimonio.jsx')),
   'linea-de-tiempo': lazyPage(() => import('./docs/LineaDeTiempo.jsx')),
   'codigo-de-verificacion': lazyPage(() => import('./docs/CodigoDeVerificacion.jsx')),

@@ -18,7 +18,7 @@ const behaviors = localized(() => ([
   [d("Con miniaturas"), d("<CarouselThumbs items> muestra una imagen grande y, debajo, una tira con todas en pequeño. La actual se enciende en la tira; tocar una miniatura la trae arriba. También se cambia con las flechas o arrastrando la imagen grande, y con el teclado desde la tira.")],
   [d("Curvo"), d("<CarouselCurved items> pone las imágenes en un arco: la actual al centro, grande y encendida, y las demás inclinadas hacia ella y apagadas. Se arrastra con el mouse o el dedo; tocar una vecina la trae al centro. Tocar la imagen del centro, o el botón de información, abre un panel con `eyebrow`, `title` y `text`; Escape lo cierra.")],
   [d("Proporción"), d("Con `ratio` elegís la forma de las diapositivas (por defecto `16 / 9`, y también `4 / 3` o `1 / 1`). Con `ratio=\"auto\"` miden lo que necesita su contenido.")],
-  [d("Deslizar"), d("Usa el desplazamiento nativo con imán a cada diapositiva: el dedo, el trackpad y la rueda del mouse andan sin código extra.")],
+  [d("Deslizar"), d("Con el dedo y el trackpad usa el desplazamiento nativo, con imán a cada diapositiva. Con el mouse se arrastra manteniendo el clic: un tirón corto alcanza para pasar, y soltar sobre un botón o un enlace no lo aprieta.")],
   [d("Teclado"), d("Con Tab se llega a la fila. Las flechas izquierda y derecha pasan de una a otra, y Inicio y Fin van a los extremos. Las flechas y los puntos son botones.")],
   [d("El valor"), d("Con `index` y `onChange` lo controlás vos; con `defaultIndex` arranca en otra diapositiva.")],
   [d("Sin controles"), d("`controls={false}` saca las flechas y `dots={false}` saca los puntos. Con una sola diapositiva no se muestra ninguno.")],
@@ -62,7 +62,7 @@ export default function Carrusel() {
         stamp={{ version: 'v1', name: 'carrusel', file: 'src/ui/ (Carousel.jsx + CarouselCurved.jsx + CarouselThumbs.jsx + sus .css)', source: carouselSource }}
       >{d("Imágenes que se deslizan de a una. Todo apagado, salvo la actual.")}</PageHeader>
 
-      <Section n="01" title={d("Con imágenes")} note={d("Deslizá, usá las flechas o tocá un punto.")} layout="stack"
+      <Section n="01" title={d("Con imágenes")} note={d("Arrastrá, usá las flechas o tocá un punto.")} layout="stack"
         code={`import { Carousel, CarouselImage } from 'arclit'
 
 <Carousel label="Galería de ejemplo">
