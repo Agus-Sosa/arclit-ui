@@ -32,6 +32,7 @@ export function CarouselThumbs({ items, label, index, defaultIndex = 0, onChange
   const strip = useRef(null)
   const main = useRef(null)
   const drag = useRef(null)
+  const ignoreClick = useRef(false)
   const last = useRef(current)
 
   const goTo = (i) => setCurrent(clamp(i, 0, total - 1))
@@ -75,6 +76,7 @@ export function CarouselThumbs({ items, label, index, defaultIndex = 0, onChange
     })
   }
   const onPointerDown = (e) => {
+    ignoreClick.current = false
     if (e.button !== undefined && e.button !== 0) return
     drag.current = { x: e.clientX, id: e.pointerId, moved: false }
   }
@@ -85,6 +87,7 @@ export function CarouselThumbs({ items, label, index, defaultIndex = 0, onChange
     if (!d.moved) {
       if (Math.abs(dx) < 6) return
       d.moved = true
+      ignoreClick.current = true
       main.current.setPointerCapture(e.pointerId)
       main.current.dataset.dragging = 'true'
     }
@@ -100,6 +103,14 @@ export function CarouselThumbs({ items, label, index, defaultIndex = 0, onChange
     delete main.current.dataset.dragging
     const dx = e.clientX - d.x
     if (!cancelled && Math.abs(dx) > 40) goTo(current + (dx < 0 ? 1 : -1))
+  }
+
+  // Se puede empezar a arrastrar sobre un botón: con el dedo, en una foto baja, casi siempre hay uno cerca. Soltar ahí
+  // no lo aprieta.
+  const onClickCapture = (e) => {
+    if (!ignoreClick.current) return
+    ignoreClick.current = false
+    e.stopPropagation()
   }
 
   const stripDrag = useDragScroll(strip)
@@ -119,10 +130,12 @@ export function CarouselThumbs({ items, label, index, defaultIndex = 0, onChange
         ref={main}
         className="thumbs-main arc-ring"
         onPointerDown={onPointerDown}
+        onClickCapture={onClickCapture}
         onPointerMove={onPointerMove}
         onPointerUp={(e) => endDrag(e)}
         onPointerCancel={(e) => endDrag(e, true)}
-        onLostPointerCapture={(e) => endDrag(e, true)}
+        // Con el dedo, la foto tocada también avisa cuando le pasa la captura a este elemento: ese aviso no cuenta.
+        onLostPointerCapture={(e) => e.target === e.currentTarget && endDrag(e, true)}
       >
         {items.map((it, i) => (
           <img
@@ -142,7 +155,6 @@ export function CarouselThumbs({ items, label, index, defaultIndex = 0, onChange
             className="thumbs-arrow"
             aria-label={t('carousel.prev')}
             aria-disabled={current === 0 || undefined}
-            onPointerDown={(e) => e.stopPropagation()}
             onClick={() => goTo(current - 1)}
           >
             <ChevronLeft size={18} aria-hidden="true" />
@@ -155,7 +167,6 @@ export function CarouselThumbs({ items, label, index, defaultIndex = 0, onChange
             className="thumbs-arrow"
             aria-label={t('carousel.next')}
             aria-disabled={current === total - 1 || undefined}
-            onPointerDown={(e) => e.stopPropagation()}
             onClick={() => goTo(current + 1)}
           >
             <ChevronRight size={18} aria-hidden="true" />
@@ -174,7 +185,6 @@ export function CarouselThumbs({ items, label, index, defaultIndex = 0, onChange
                   className="thumbs-info"
                   aria-expanded={info}
                   aria-label={info ? t('carousel.closeDetails') : t('carousel.details')}
-                  onPointerDown={(e) => e.stopPropagation()}
                   onClick={() => setInfo((v) => !v)}
                 >
                   <Info size={15} aria-hidden="true" />

@@ -1935,4 +1935,9 @@ export default {
   "Cada panel es un botón: con Tab se llega y con Enter se abre. Las flechas, Inicio y Fin se mueven y abren a la vez.": "Each panel is a button: Tab reaches it and Enter opens it. The arrows, Home and End move and open at once.",
   "Es un grupo con nombre (`label`, obligatorio) y cada botón dice si está abierto. El texto de los cerrados no se lee.": "It is a named group (`label`, required) and each button says whether it is open. The text of the closed ones is not read.",
   "Los paneles cambian de golpe, sin deslizarse.": "The panels change at once, without sliding.",
+  "24 de diciembre de 2026": "December 24, 2026",
+  "ImagePanels: una fila de fotos donde una se abre y se enciende, y las demás esperan apagadas. En poco espacio pasa a ser una columna.": "ImagePanels: a row of photos where one opens and lights up, and the others wait in the dark. In little space it becomes a column.",
+  "Carousel se arrastra con el mouse, manteniendo el clic. CarouselThumbs también: la foto siguiente aparece mientras movés, y la tira de miniaturas se arrastra.": "Carousel can be dragged with the mouse, holding the button. So can CarouselThumbs: the next photo shows up as you move, and the strip of thumbnails can be dragged.",
+  "Carousel y CarouselThumbs: las flechas pasan de los costados de la foto a los lados de los puntos o del número. En una punta se apagan, pero no desaparecen.": "Carousel and CarouselThumbs: the arrows move from the sides of the photo to the sides of the dots or the number. At either end they dim, but don't disappear.",
+  "En Carousel y CarouselThumbs, las flechas ya no tapan el texto abierto, y en el celular ese texto entra completo.": "In Carousel and CarouselThumbs, the arrows no longer cover the open text, and on a phone that text fits whole.",
 }

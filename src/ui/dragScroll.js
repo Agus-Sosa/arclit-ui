@@ -68,7 +68,8 @@ export function useDragScroll(row, { onEnd, enabled = true } = {}) {
     },
     onPointerUp: end,
     onPointerCancel: end,
-    onLostPointerCapture: end, // whatever takes the mouse away, the row never stays halfway
+    // Whatever takes the mouse away, the row never stays halfway.
+    onLostPointerCapture: (event) => event.target === event.currentTarget && end(event),
     onScrollEnd: () => row.current?.dataset.dragging === 'settling' && release(),
     onDragStart: (event) => drag.current && event.preventDefault(),
     onClickCapture: (event) => {
